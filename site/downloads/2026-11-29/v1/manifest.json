@@ -1,0 +1,28 @@
+{
+ "contract_version": 2,
+ "registry_version": "v1",
+ "snapshot_date": "2026-11-29",
+ "row_count": 40829,
+ "tiers": {
+  "A": 34889,
+  "B": 502,
+  "C": 5438
+ },
+ "licence_verdicts": {
+  "open": 6490,
+  "restricted": 1649,
+  "unknown": 32690
+ },
+ "access_status": {
+  "open": 28815,
+  "registration": 3275,
+  "restricted": 1237,
+  "ungettable": 70,
+  "unknown": 7432
+ },
+ "files": {
+  "registry.json": "faafbb467c573b194f2a973ee759134dc1aadff6f6a49d89ac9689e7588c57fb",
+  "registry.csv": "ba7a586b91ce9126abd7171ed54de5a10fa617d2e36f15a20bc257ab62859384",
+  "method.md": "22e5b8f77a5c21a204f0e710769b36dd8dda0bd70c53544fd715a547657895ff"
+ }
+}

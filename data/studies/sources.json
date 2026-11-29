@@ -237,14 +237,16 @@
   "source_row_id": "732dade6f2d578d7",
   "title": "Chronicling America (Historic American Newspapers, Library of Congress)",
   "url": "https://www.loc.gov/collections/chronicling-america/",
-  "licence_verdict": "open",
+  "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://www.loc.gov/legal/",
-  "use": "derived_only",
-  "what": "1952 newspaper pages",
-  "why": "rights in each item are left to the user; date, publication and a link to the page only",
+  "use": "linked_only",
+  "what": "digitised newspaper pages",
+  "why": "terms unknown; link only; counts of its pages are not shown yet",
   "cases": [
-   "washington_1952"
+   "washington_1952",
+   "rendlesham_1980",
+   "phoenix_1997"
   ],
   "records_included": {}
  },

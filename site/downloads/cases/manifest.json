@@ -1,7 +1,7 @@
 {
  "contract_version": 1,
  "export": "unified_v1",
- "snapshot_date": "2026-11-25",
+ "snapshot_date": "2026-11-29",
  "cases": {
   "washington_1952": {
    "records": 1458,
@@ -19,7 +19,7 @@
    "sky_positions": 1518,
    "satellite_instants": 72,
    "soundings_summarised": 53,
-   "press_items": 382
+   "press_items": 300
   },
   "rendlesham_1980": {
    "records": 1149,
@@ -75,10 +75,10 @@
   "rendlesham_1980/satellites.json": "2d2bc0af6adc0be86c4896c255f2776b74619029780660f95261b8c1e9f2d5a1",
   "rendlesham_1980/sky_positions.json": "012ac880a3c4097fbc59d3cfed0ca5a4c3ebfd779ef1df5efb3eb7463c22d34a",
   "rendlesham_1980/soundings.json": "543dc2b26b643fba094df2988ed21bc9fcd01e99fe0be001915d428d46dc5aa2",
-  "schema.md": "089ac4a42bb6475e5a4966dc772a052c0adb37166b191121aad8e95730fab11f",
-  "sources.json": "fc4aa417e2a79860eb2541184f1dac1ecfa53f1a09941477cf5d8948c6e9b70e",
-  "washington_1952/case.json": "64a135acd5c40386e5d05633b4ab120ecec58bd93ea3054c4323a628062ca06b",
-  "washington_1952/press_1952.json": "0fbf458b38cb4100a28ef1cd0289a4ce73db8d278289151b1f4c3b4b7da5f8d5",
+  "schema.md": "d1e61a1f22a2c3fb2a4c4425e7bfee0f17eee2dd5a10404ba1d2d7468a604963",
+  "sources.json": "35a44f5568418c44a99f21b7ea18fad75af972549353ab09c66c9b28b650afce",
+  "washington_1952/case.json": "c4858f301e8323b9313b4b643e606ba2290a08593c20b239a59d5648b727cd02",
+  "washington_1952/press_1952.json": "1106ac6498b152a2d407bde61ebd3ccdd6ad30b6c340519dc4de583405b2e979",
   "washington_1952/records/airfields.jsonl": "15bd907c9b3c6744fc12021014808052ea6e800aa11d36e702e0188e632d63aa",
   "washington_1952/records/earthquakes.jsonl": "6a908f245b345f9ad584b9bf7580c28898cd1272ada6e90340442d5cc6665771",
   "washington_1952/records/launches.jsonl": "d8d6d94d5fb90ee8fc4de1cd9ee15a0fa9c384056adb53b0978d1ca8dc97b67b",

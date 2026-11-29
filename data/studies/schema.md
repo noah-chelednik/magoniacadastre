@@ -52,13 +52,12 @@ foreign contributions); and no wording of a third party is reproduced. Everythin
     publication or wire dateline, the page, the number of papers printing a wire story (as the wire collection counts it)
     and the number of days it was printed. The items were found by keyword searches in the searchers' own words; some may concern
     other subjects. No topic is assigned to any item.
-  - Newspaper pages from the Library of Congress leave the rights in each item to the user: only the date, the publication
-    and a link to the page are given.
 - Links only. The hourly solar wind compilation and the daily sunspot group counts include indices or observations made
   outside NASA and NOAA, so their terms are not known: no record is copied and no value is derived from them. Also the
   stations of the US station archives named above as links only, the Dst index (no commercial use of the indices), the magnetic observatory hourly values (commercial use only
   by agreement), the 1968 University of Colorado study (copies only whole, unmodified and non-commercial), the NICAP case pages
-  (terms unknown; only the dates and hours used for the periods come from them), and every source not held.
+  (terms unknown; only the dates and hours used for the periods come from them), the digitised newspaper pages of the
+  Library of Congress (terms unknown; counts of these pages are not shown yet), and every source not held.
 
 ## A copied record
 

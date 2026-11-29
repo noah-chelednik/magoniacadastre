@@ -122,14 +122,6 @@ No record of these sources is copied: only counts, ranges, dates or values compu
 - Credit: CelesTrak SATCAT satellite catalogue, <https://celestrak.org/satcat/> (no credit is required; it is given as a courtesy)
 - Files: `data/studies/phoenix_1997/case.json`, `data/studies/phoenix_1997/satellites.json`, `data/studies/rendlesham_1980/case.json`, `data/studies/rendlesham_1980/satellites.json`, `data/studies/washington_1952/case.json`, `data/studies/washington_1952/satellites.json`, `site/data/dossier/reentry/`
 
-### Chronicling America (Historic American Newspapers, Library of Congress)
-
-- Registry row: `732dade6f2d578d7`
-- Licence: open; no licence name is given in the row
-- Terms page: <https://www.loc.gov/legal/>
-- Credit: Chronicling America (Historic American Newspapers, Library of Congress), <https://www.loc.gov/collections/chronicling-america/> (no credit is required; it is given as a courtesy)
-- Files: `data/studies/washington_1952/press_1952.json`
-
 ### GHCN-Daily
 
 - Registry row: `1f54eb254f8d95ef`
