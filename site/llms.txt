@@ -2,7 +2,7 @@
 
 > A dated register of sources: where accounts of unusual experiences are kept, and the weather, sky and earth records that help place and date them, each with its access and its terms of use.
 
-This snapshot was surveyed on 29 November 2026 and holds 40,829 rows, one per source. Each row says what the source is, where it is kept, what places and years it covers, how it can be reached, and a dated reading of its terms (open, restricted or unknown). A row holds none of the source's content. Unknown is an honest answer: many sources do not state terms for their data.
+This snapshot was surveyed on 30 November 2026 and holds 62,484 rows, one per source. Each row says what the source is, where it is kept, what places and years it covers, how it can be reached, and a dated reading of its terms (open, restricted or unknown). A row holds none of the source's content. Unknown is an honest answer: many sources do not state terms for their data.
 
 ## Licence
 
@@ -15,18 +15,21 @@ This snapshot was surveyed on 29 November 2026 and holds 40,829 rows, one per so
 - https://magoniacadastre.org/downloads/v1/registry.part-001.json
 - https://magoniacadastre.org/downloads/v1/registry.part-002.csv
 - https://magoniacadastre.org/downloads/v1/registry.part-002.json
+- https://magoniacadastre.org/downloads/v1/registry.part-003.csv
 - https://magoniacadastre.org/downloads/v1/registry.part-003.json
+- https://magoniacadastre.org/downloads/v1/registry.part-004.json
+- https://magoniacadastre.org/downloads/v1/registry.part-005.json
 - https://magoniacadastre.org/downloads/v1/registry-parts.json: the list of the registry files, with the rows, size and SHA-256 of each, and the SHA-256 of each whole file
 - https://magoniacadastre.org/downloads/v1/manifest.json: the snapshot date, the counts and the checksums
 - https://magoniacadastre.org/downloads/SHA256SUMS.txt: every download's SHA-256
-- https://magoniacadastre.org/downloads/<date>/: every snapshot's files under its own date (v1/ and cases/, with a SHA256SUMS.txt of its own); this snapshot is at https://magoniacadastre.org/downloads/2026-11-29/
+- https://magoniacadastre.org/downloads/<date>/: every snapshot's files under its own date (v1/ and cases/, with a SHA256SUMS.txt of its own); this snapshot is at https://magoniacadastre.org/downloads/2026-11-30/
 - https://magoniacadastre.org/downloads/cases/washington_1952.zip: Washington, D.C., July and August 1952
 - https://magoniacadastre.org/downloads/cases/rendlesham_1980.zip: Rendlesham Forest, Suffolk, December 1980
 - https://magoniacadastre.org/downloads/cases/phoenix_1997.zip: Phoenix, Arizona, 13 March 1997
 
 ## How to cite
 
-Chelednik, Noah. The Magonia Cadastre, snapshot of 29 November 2026 (40,829 rows). https://magoniacadastre.org/. ORCID iD https://orcid.org/0009-0005-4480-4785. Rows released under CC0 1.0.
+Chelednik, Noah. The Magonia Cadastre, snapshot of 30 November 2026 (62,484 rows). https://magoniacadastre.org/. ORCID iD https://orcid.org/0009-0005-4480-4785. Rows released under CC0 1.0.
 
 Cite the snapshot by its date: rows change between snapshots. A row's identifier never changes and is never given to another source.
 

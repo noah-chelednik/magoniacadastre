@@ -1,6 +1,7 @@
-/* The Magonia Cadastre: the dossier for a place and a moment. Reads the static indexes under data/dossier/ of this site
-   only, computes the sky with the sky module of this site, fills the tested query links for the date and place, and
-   draws the dossier. Nothing is stored and nothing is sent anywhere. Every value shown names its source. */
+/* The Magonia Cadastre: the dossier for a place and a moment. Reads the static indexes of this site only (one edition's
+   directory, named by the page), computes the sky with the sky module of this site, fills the tested query links for the
+   date and place, and draws the dossier. Nothing is stored and nothing is sent anywhere. Every value shown names its
+   source. */
 (function (root) {
   'use strict';
 
@@ -11,15 +12,21 @@
   var POINTS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
   var PLANETS = ['mercury', 'venus', 'mars', 'jupiter', 'saturn'];
   var KINDS = ['dataset', 'catalogue', 'archive', 'periodical', 'register', 'service'];
+  var DAY_MS = 86400000;
+  var NEAR_KM = 1000;   /* launches within this distance of the point are listed apart from the rest */
   function finite(x) { return typeof x === 'number' && isFinite(x); }
   function pad(n, w) { var s = String(Math.abs(n)); while (s.length < w) { s = '0' + s; } return (n < 0 ? '-' : '') + s; }
   function own(o, k) { return o !== null && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k); }
+  /* thousands grouped with commas, as en-GB writes them (a fixed rule, the same in every browser) */
+  function group(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  /* a signed number with the minus sign U+2212, as tables print it */
+  function signed(x, d) { return finite(x) ? x.toFixed(d === undefined ? 1 : d).replace(/^-/, '\u2212') : ''; }
 
   /* ---- time ---------------------------------------------------------------------------------------------------- */
-  function utcMs(y, mo, d, h, mi) {
+  function utcMs(y, mo, d, h, mi, s) {
     var t = new Date(0);
     t.setUTCFullYear(y, mo - 1, d);
-    t.setUTCHours(h || 0, mi || 0, 0, 0);
+    t.setUTCHours(h || 0, mi || 0, s || 0, 0);
     return t.getTime();
   }
   function parseMoment(s) {
@@ -40,17 +47,32 @@
     var t = new Date(ms);
     return isoDate(ms) + 'T' + pad(t.getUTCHours(), 2) + ':' + pad(t.getUTCMinutes(), 2) + 'Z';
   }
+  function hm(ms) { var t = new Date(ms); return pad(t.getUTCHours(), 2) + ':' + pad(t.getUTCMinutes(), 2); }
   function hhmm(iso) { var m = /T(\d\d:\d\d)/.exec(String(iso || '')); return m ? m[1] : ''; }
   function dayText(ms) { var t = new Date(ms); return t.getUTCDate() + ' ' + MONTH_NAMES[t.getUTCMonth()] + ' ' + t.getUTCFullYear(); }
+  /* local mean solar time at a longitude: UTC plus 4 minutes for each degree east */
+  function solarMs(ms, lon) { return ms + Math.round(lon * 4 * 60000); }
+  function solarText(ms, lon) { return hm(solarMs(ms, lon)); }
+  function monthAdd(ym, k) {
+    var y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1 + k;
+    y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+    return pad(y, 4) + '-' + pad(m + 1, 2);
+  }
 
-  /* Era labels: a year before year 1 is written N BC/BCE; a span crossing year 1 adds AD/CE to its later end. */
-  function yearText(y) { return y < 0 ? (-y) + ' BC/BCE' : String(y); }
+  /* Era labels: a year before year 1 is written N BC/BCE, a year from 1 to 999 N AD/CE, year 0 as the source gives
+     it (no such year in this reckoning), and thousands grouped from 10,000; a span crossing year 1 adds AD/CE to its later
+     end. */
+  function yearText(y) {
+    if (y === 0) { return 'year 0 (as the source gives it)'; }
+    var a = Math.abs(y), n = a >= 10000 ? group(a) : String(a);
+    return y < 0 ? n + ' BC/BCE' : (y < 1000 ? n + ' AD/CE' : n);
+  }
   function spanText(lo, hi) {
     var a = lo === null || lo === undefined ? null : lo;
     var b = hi === 'present' ? 'present' : (hi === null || hi === undefined ? null : hi);
     if (a === null && b === null) { return 'years not stated'; }
     if (a === null && b === 'present') { return 'start not stated, to present'; }
-    var bt = b === null ? 'an end not stated' : (b === 'present' ? 'present' : (a !== null && a < 0 && b > 0 ? b + ' AD/CE' : yearText(b)));
+    var bt = b === null ? 'an end not stated' : (b === 'present' ? 'present' : (a !== null && a < 0 && b >= 1000 ? yearText(b) + ' AD/CE' : yearText(b)));
     var at = a === null ? 'a start not stated' : yearText(a);
     return at + ' to ' + bt;
   }
@@ -73,7 +95,7 @@
       var t = new Date(ms), y = t.getUTCFullYear(), mo = t.getUTCMonth() + 1, d = t.getUTCDate();
       v.date = isoDate(ms); v.year = pad(y, 4); v.yy = pad(y % 100, 2); v.month = pad(mo, 2); v.mon = MON[mo - 1];
       v.day = pad(d, 2); v.month_n = String(mo); v.day_n = String(d); v.yyyymmdd = pad(y, 4) + pad(mo, 2) + pad(d, 2);
-      v.date_next = isoDate(ms + 86400000);
+      v.date_next = isoDate(ms + DAY_MS);
     }
     if (finite(lat) && finite(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) {
       var h = finite(half) ? half : 1.0;
@@ -103,6 +125,14 @@
     } catch (e) { return null; }
     return u;
   }
+  /* the fixed address patterns of the copied layers: an airfield's page at OurAirports, a fireball list page at its
+     network's own host; anything else is not linked */
+  function airfieldUrl(ident) {
+    return typeof ident === 'string' && /^[A-Za-z0-9-]{1,16}$/.test(ident) ?
+      'https://ourairports.com/airports/' + encodeURIComponent(ident) + '/' : null;
+  }
+  var FIREBALL_HOSTS = { spmn: /^https:\/\/www\.spmn\.uji\.es\/[A-Za-z0-9\/_.-]{1,120}$/, en: /^https:\/\/meteor\.asu\.cas\.cz\/[A-Za-z0-9\/_.-]{1,160}$/ };
+  function fireballUrl(src, u) { return own(FIREBALL_HOSTS, src) && FIREBALL_HOSTS[src].test(String(u || '')) ? u : null; }
   function needsStation(pattern) { return /\{station\}/.test(String(pattern)); }
   function inSpan(lo, hi, y) {
     if (lo !== null && lo !== undefined && y < +lo) { return false; }
@@ -112,6 +142,7 @@
 
   /* ---- geometry ----------------------------------------------------------------------------------------------------- */
   function rad(x) { return x * Math.PI / 180; }
+  /* haversine on a sphere of 6371.0088 km, the formula of the spine's own distances */
   function distanceKm(lat1, lon1, lat2, lon2) {
     var a = Math.sin(rad(lat2 - lat1) / 2), b = Math.sin(rad(lon2 - lon1) / 2);
     var h = a * a + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * b * b;
@@ -197,6 +228,15 @@
     });
     return out;
   }
+  /* how closely a region file's key places the point: a part of a country 0, a country 1, a continent or wider region 2,
+     a hemisphere or latitude band 3, the whole world 4 */
+  function precisionOf(key) {
+    if (/^s-/.test(key)) { return 0; }
+    if (/^[A-Z]{2}$/.test(key)) { return 1; }
+    if (key === 'r-Northern Hemisphere' || key === 'r-Southern Hemisphere' || /^b-/.test(key)) { return 3; }
+    if (/^r-/.test(key)) { return 2; }
+    return 4;
+  }
   function sourcesFor(year, docs, meta, date, lat, lon) {
     var seen = {}, covers = [], partial = [], undated = [];
     docs.forEach(function (doc) {
@@ -208,11 +248,16 @@
       }
       doc.rows.forEach(function (r, i) {
         var id = r[0];
-        if (own(seen, id)) { if (seen[id].via.indexOf(r[12]) < 0) { seen[id].via.push(r[12]); } return; }
+        if (own(seen, id)) {
+          if (seen[id].via.indexOf(r[12]) < 0) { seen[id].via.push(r[12]); }
+          seen[id].precision = Math.min(seen[id].precision, precisionOf(doc.key));
+          return;
+        }
         var lo = finite(r[7]) ? r[7] : null, hi = r[8] === 'present' ? meta.snapshot_year : (finite(r[8]) ? r[8] : null);
         var ent = { id: id, title: r[1], kind: r[2], access: r[3], verdict: r[4], licence: r[5], url: r[6],
           start: r[7], end: r[8], language: r[9], tier: r[10], places: Array.isArray(r[11]) ? r[11] : [], via: [r[12]],
-          region: doc.key, links: [], stations: [] };
+          region: doc.key, links: [], stations: [], precision: precisionOf(doc.key),
+          width: lo !== null && hi !== null ? hi - lo : null };
         var group = null;
         if (lo !== null && hi !== null) {
           if (pool !== null && !pool[i]) { return; }
@@ -233,11 +278,15 @@
         group.push(ent);
       });
     });
-    /* sources of accounts first (tier B, then C), under their own heading, then the context datasets (tier A) by
-       kind; within each group, sources with a tested link for this date first, then by title */
+    /* sources of accounts first (tier B, then C), under their own heading, then the context datasets (tier A) by kind;
+       within each group by fit: a tested link for this date first, then how closely the row's place fits the point,
+       then the narrowest stated span, then the title */
     function rank(a, b) {
       var la = a.links.length ? 0 : 1, lb = b.links.length ? 0 : 1;
       if (la !== lb) { return la - lb; }
+      if (a.precision !== b.precision) { return a.precision - b.precision; }
+      var wa = a.width === null ? Infinity : a.width, wb = b.width === null ? Infinity : b.width;
+      if (wa !== wb) { return wa < wb ? -1 : 1; }
       var ta = String(a.title).toLowerCase(), tb = String(b.title).toLowerCase();
       return ta < tb ? -1 : (ta > tb ? 1 : 0);
     }
@@ -247,18 +296,18 @@
         if (e.tier === 'B' || e.tier === 'C') { acc[e.tier].push(e); } else { (g[e.kind] = g[e.kind] || []).push(e); }
       });
       var out = [];
-      if (acc.B.length) { out.push({ kind: 'sources of accounts, core: tier B', rows: acc.B.sort(rank) }); }
-      if (acc.C.length) { out.push({ kind: 'sources of accounts, the long tail: tier C', rows: acc.C.sort(rank) }); }
+      if (acc.B.length) { out.push({ kind: 'sources of accounts, core: tier B', tier: 'B', rows: acc.B.sort(rank) }); }
+      if (acc.C.length) { out.push({ kind: 'sources of accounts, the long tail: tier C', tier: 'C', rows: acc.C.sort(rank) }); }
       var order = KINDS.filter(function (k) { return own(g, k); });
       Object.keys(g).forEach(function (k) { if (order.indexOf(k) < 0) { order.push(k); } });
-      return out.concat(order.map(function (k) { return { kind: 'context ' + k + 's', rows: g[k].sort(rank) }; }));
+      return out.concat(order.map(function (k) { return { kind: 'context ' + k + 's', tier: 'A', rows: g[k].sort(rank) }; }));
     }
     return { covers: byKind(covers), partial: byKind(partial), undated: byKind(undated),
       counts: { covers: covers.length, partial: partial.length, undated: undated.length },
       linked: covers.concat(partial, undated).filter(function (e) { return e.links.length > 0; }).length };
   }
 
-  /* ---- stations ------------------------------------------------------------------------------------------------------ */
+  /* ---- stations and airfields ------------------------------------------------------------------------------------------ */
   function stationsNear(lat, lon, km, year, tiles, meta) {
     var nets = meta.networks.map(function (n) { return { net: n, operating: [], undated: [], closed: 0, unlisted: 0 }; });
     tiles.forEach(function (t) {
@@ -291,45 +340,162 @@
       g.operating.sort(function (a, b) { return a.km - b.km; });
       g.undated.sort(function (a, b) { return a.km - b.km; });
     });
-    return nets;
+    return nets.filter(function (g) { return !g.net.airfields; });
+  }
+  /* the airfields of the OurAirports list (present-day) within the radius, nearest first */
+  function airfieldsNear(lat, lon, km, docs) {
+    var out = { within: [], closed: 0, withheld: 0 };
+    docs.forEach(function (d) {
+      if (!d) { return; }
+      if (finite(d.withheld)) { out.withheld += d.withheld; }
+      (d.airfields || []).forEach(function (a) {
+        if (!finite(a[4]) || !finite(a[5])) { return; }
+        var k = distanceKm(lat, lon, a[4], a[5]);
+        if (k > km) { return; }
+        out.within.push(airfield(a, k));
+        if (a[2]) { out.closed += 1; }
+      });
+    });
+    out.within.sort(function (a, b) { return a.km - b.km; });
+    return out;
+  }
+  function airfield(a, k) {
+    return { ident: a[0], type: a[1], closed: a[2] === true, name: a[3], lat: a[4], lon: a[5], country: a[6], region: a[7],
+      town: a[8], icao: a[9], iata: a[10], gps: a[11], local: a[12], military: a[13] === true, km: k };
+  }
+  function nearestAirfields(lat, lon, docs, n) {
+    var all = [];
+    docs.forEach(function (d) {
+      (d && d.airfields || []).forEach(function (a) {
+        if (finite(a[4]) && finite(a[5])) { all.push(airfield(a, distanceKm(lat, lon, a[4], a[5]))); }
+      });
+    });
+    all.sort(function (a, b) { return a.km - b.km; });
+    return all.slice(0, n);
   }
 
   /* ---- spine ----------------------------------------------------------------------------------------------------------- */
   function kpNear(ms, docs) {
     var out = [];
     [-1, 0, 1].forEach(function (k) {
-      var day = isoDate(ms + k * 86400000), doc = docs[day.slice(0, 4)];
-      var vals = doc && own(doc, day) ? doc[day] : null;
+      var day = isoDate(ms + k * DAY_MS), doc = docs[day.slice(0, 4)];
+      var vals = doc && doc.kp && own(doc.kp, day) ? doc.kp[day] : null;
       if (!vals) { return; }
-      var d0 = parseMoment(day);
+      var d0 = parseMoment(day), pre = (doc.prelim || []).indexOf(day) >= 0;
       vals.forEach(function (v, i) {
-        if (finite(v)) { out.push({ start: d0 + i * 3 * 3600000, value: v, day: day }); }
+        if (finite(v)) { out.push({ start: d0 + i * 3 * 3600000, value: v, day: day, prelim: pre }); }
       });
     });
     return out;
   }
-  function launchesNear(ms, docs) {
+  function siteOf(sites, code) {
+    if (!code) { return null; }
+    var c = String(code), s = own(sites, c) ? sites[c] : (own(sites, c.replace(/\?$/, '')) ? sites[c.replace(/\?$/, '')] : null);
+    return s ? { short: s[0], name: s[1], lat: s[2], lon: s[3], error: s[4] } : null;
+  }
+  function launchEntry(e, date, ms, lat, lon, sites) {
+    var t = e[0] ? parseMoment(date + 'T' + e[0]) : null;
+    var km = finite(e[10]) && finite(e[11]) ? distanceKm(lat, lon, e[10], e[11]) : null;
+    return { date: date, time: e[0], precision: e[1], id: e[2], vehicle: e[3], flight: e[4], mission: e[5], category: e[6],
+      outcome: e[7], site: e[8], pad: e[9], plat: e[10], plon: e[11], error: e[12], point: km === null ? null : e[13],
+      uncertain: e[14] === true, km: km, siteInfo: siteOf(sites, e[8]), hours: t === null || ms === null ? null : (ms - t) / 3600000 };
+  }
+  function launchesNear(ms, docs, lat, lon, sites) {
     var out = { day: [], before: [], month: [] };
-    var today = isoDate(ms), yday = isoDate(ms - 86400000);
+    var today = isoDate(ms), yday = isoDate(ms - DAY_MS);
     [[yday, out.before], [today, out.day]].forEach(function (p) {
       var doc = docs[p[0].slice(0, 4)];
       if (doc && own(doc.d, p[0])) {
-        doc.d[p[0]].forEach(function (e) {
-          var t = e[0] ? parseMoment(p[0] + 'T' + e[0]) : null;
-          p[1].push({ date: p[0], time: e[0], precision: e[1], id: e[2], vehicle: e[3], flight: e[4], mission: e[5],
-            category: e[6], outcome: e[7], site: e[8], hours: t === null ? null : (ms - t) / 3600000 });
-        });
+        doc.d[p[0]].forEach(function (e) { p[1].push(launchEntry(e, p[0], ms, lat, lon, sites)); });
       }
     });
     var mdoc = docs[today.slice(0, 4)];
     if (mdoc && own(mdoc.m, today.slice(0, 7))) {
-      mdoc.m[today.slice(0, 7)].forEach(function (e) {
-        out.month.push({ date: today.slice(0, 7), time: null, precision: e[1], id: e[2], vehicle: e[3], flight: e[4],
-          mission: e[5], category: e[6], outcome: e[7], site: e[8], hours: null });
-      });
+      mdoc.m[today.slice(0, 7)].forEach(function (e) { var x = launchEntry(e, today.slice(0, 7), null, lat, lon, sites); out.month.push(x); });
     }
     return out;
   }
+  /* the window a catalogue time stands for, [start, end) in ms: the unit holding the value, widened by one unit on each
+     side when the catalogue marks it uncertain (the catalogue's own reading of a vague date) */
+  var WIDTH_MIN = { second: 1 / 60, minute: 1, centiday: 14.4, hour: 60, deciday: 144, day: 1440 };
+  function vagueWindow(key, utc, precision, uncertain) {
+    if (precision === 'month') {
+      var a = uncertain ? monthAdd(key, -1) : key, b = monthAdd(key, uncertain ? 2 : 1);
+      return [parseMoment(a + '-01'), parseMoment(b + '-01')];
+    }
+    var d = parseMoment(key);
+    if (d === null || !own(WIDTH_MIN, precision)) { return null; }
+    if (utc) {
+      var m = /^(\d\d):(\d\d)(?::(\d\d))?$/.exec(utc);
+      if (m) { d = d + (+m[1]) * 3600000 + (+m[2]) * 60000 + (m[3] ? +m[3] * 1000 : 0); }
+    }
+    var w = Math.round(WIDTH_MIN[precision] * 60000);
+    return uncertain ? [d - w, d + 2 * w] : [d, d + w];
+  }
+  var REENTRY_TYPES = { P: 'payload', R: 'rocket stage', C: 'component', D: 'debris' };
+  /* the catalogued re-entries and landings whose time window meets the two UTC days (the day before and the day of the
+     moment); attached objects (status A...) grouped under the object they came down with */
+  function reentriesNear(ms, docs, lat, lon, meanings) {
+    var date = isoDate(ms), from = parseMoment(isoDate(ms - DAY_MS)), to = parseMoment(date) + DAY_MS;
+    var hits = [], seenKey = {};
+    function look(key, list) {
+      (list || []).forEach(function (e, i) {
+        var w = vagueWindow(key, e[0], e[1], e[2]);
+        if (!w || w[1] <= from || w[0] >= to) { return; }
+        var id = key + '|' + i + '|' + e[3];
+        if (own(seenKey, id)) { return; }
+        seenKey[id] = true;
+        var km = finite(e[10]) && finite(e[11]) ? distanceKm(lat, lon, e[10], e[11]) : null;
+        var type = String(e[6] || '').trim().charAt(0);
+        hits.push({ key: key, utc: e[0], precision: e[1], uncertain: e[2] === true, jcat: e[3], satcat: e[4], piece: e[5],
+          type: own(REENTRY_TYPES, type) ? REENTRY_TYPES[type] : 'object', name: e[7], status: e[8],
+          statusText: own(meanings || {}, String(e[8] || '').replace(/\?$/, '')) ? meanings[String(e[8]).replace(/\?$/, '')] : (e[8] || 'not given'),
+          dest: e[9], km: km, parent: e[12], state: e[13], mass: e[14], window: w, month: e[1] === 'month' });
+      });
+    }
+    for (var k = -2; k <= 1; k++) {
+      var day = isoDate(ms + k * DAY_MS), doc = docs[day.slice(0, 4)];
+      if (doc && doc.d) { look(day, doc.d[day]); }
+    }
+    var months = {};
+    [-1, 0, 1].forEach(function (k) { months[monthAdd(isoDate(ms - DAY_MS).slice(0, 7), k)] = true; months[monthAdd(date.slice(0, 7), k)] = true; });
+    Object.keys(months).sort().forEach(function (mo) { var doc = docs[mo.slice(0, 4)]; if (doc && doc.m) { look(mo, doc.m[mo]); } });
+    hits.sort(function (a, b) { return a.window[0] - b.window[0] || String(a.name).localeCompare(String(b.name)); });
+    var groups = [], byParent = {};
+    hits.forEach(function (h) {
+      if (/^A/.test(String(h.status || '')) && h.parent) {
+        if (!own(byParent, h.parent)) { byParent[h.parent] = { parent: h.parent, items: [] }; groups.push(byParent[h.parent]); }
+        byParent[h.parent].items.push(h);
+      } else {
+        groups.push({ parent: null, items: [h] });
+      }
+    });
+    return { hits: hits, groups: groups };
+  }
+  /* the fireballs listed on the two UTC days (the night before the moment as well), and those whose list number names
+     one of these days though they are filed under another */
+  function fireballsNear(ms, docs) {
+    var out = [], seenKey = {};
+    [isoDate(ms - DAY_MS), isoDate(ms)].forEach(function (day) {
+      var doc = docs[day.slice(0, 4)];
+      if (!doc) { return; }
+      [[doc.d, false], [doc.c, true]].forEach(function (p) {
+        ((p[0] || {})[day] || []).forEach(function (e) {
+          var id = e[11] + '|' + e[3] + '|' + (e[4] || e[8] || '') + '|' + (e[0] || '');
+          if (own(seenKey, id)) { return; }
+          seenKey[id] = true;
+          out.push({ utc: e[0], precision: e[1], error: e[2], src: e[3], number: e[4], magnitude: e[5], origin: e[6],
+            area: e[7], title: e[8], url: fireballUrl(e[3], e[9]), other: e[10], printed: e[11], byNumber: p[1] });
+        });
+      });
+    });
+    out.sort(function (a, b) { return (a.printed + (a.utc || '')).localeCompare(b.printed + (b.utc || '')); });
+    return out;
+  }
+  /* the regions the fireball lists held here cover, roughly: the Spanish network (Spain, Portugal, the Balearic and
+     Canary Islands and the seas around them) and the European network (central Europe) */
+  var FIREBALL_AREAS = { spmn: [26, 45, -19, 6], en: [45, 56, 4, 25] };
+  function inArea(src, lat, lon) { var b = FIREBALL_AREAS[src]; return lat >= b[0] && lat <= b[1] && lon >= b[2] && lon <= b[3]; }
 
   /* ---- weather tiles -------------------------------------------------------------------------------------------------- */
   var SIZES = { uint8: 1, int8: 1, uint16: 2, int16: 2, uint32: 4, int32: 4 };
@@ -374,7 +540,7 @@
       if (Math.abs(h.cells[i][0] - c[0]) < 1e-6 && Math.abs(h.cells[i][1] - c[1]) < 1e-6) { idx = i; break; }
     }
     if (idx < 0) { return null; }
-    var day = Math.round((parseMoment(isoDate(ms)) - parseMoment(h.first_day)) / 86400000);
+    var day = Math.round((parseMoment(isoDate(ms)) - parseMoment(h.first_day)) / DAY_MS);
     if (day < 0 || day >= h.n_days) { return null; }
     var vals = {};
     h.fields.forEach(function (f) { vals[f.name] = { value: tileValue(tile, f.name, idx, day), unit: f.unit }; });
@@ -391,32 +557,34 @@
     return Promise.resolve(bytes);
   }
 
+  var SEE_GAPS = 'Not held for this date (see Gaps).';
+  var FAILED = 'Could not load (see Gaps).';
   var WX_SETS = ['tiles', 'marine'];
   function weatherModel(wx, wxSets, blobs, heldMonth, lat, lon, ms, date, held) {
-    if (!wx) { return { status: 'none', note: 'Daily weather by region is not yet available on this site.' }; }
+    if (!wx) { return { status: 'none', short: SEE_GAPS, note: 'Daily weather by region is not yet available on this site.' }; }
     var month = date.slice(0, 7);
     if (!heldMonth) {
-      return { status: 'not_yet_held', note: 'Daily weather for ' + month + ' is not yet held on this site; it is not zero, it is not loaded yet' +
+      return { status: 'not_yet_held', short: SEE_GAPS, note: 'Daily weather for ' + month + ' is not yet held on this site; it is not zero, it is not loaded yet' +
         (held ? '. In this edition it is held for ' + held + '; more months are added with each update.' : '.') };
     }
     if (wxSets.length && blobs.some(function (b) { return !b; })) {
-      return { status: 'unavailable', note: 'A weather tile for this place could not be loaded; weather is not available here.' };
+      return { status: 'unavailable', short: FAILED, note: 'A weather tile for this place could not be loaded; weather is not available here.' };
     }
     var values = {}, cell = null, sets = [];
     for (var i = 0; i < wxSets.length; i++) {
       var v;
       try { v = weatherAt(readTile(blobs[i]), lat, lon, ms); } catch (e) {
-        return { status: 'unavailable', note: 'A weather tile for this place could not be read; weather is not available here.' };
+        return { status: 'unavailable', short: FAILED, note: 'A weather tile for this place could not be read; weather is not available here.' };
       }
       if (!v) { continue; }
       cell = v.cell; sets.push(wxSets[i].set);
       Object.keys(v.values).forEach(function (k) { values[k] = v.values[k]; });
     }
     if (!cell) {
-      return { status: 'none', note: 'No weather cell is held for this place (the grid keeps land and coast cells, and sea cells for waves, from 1940).' };
+      return { status: 'none', short: SEE_GAPS, note: 'No weather cell is held for this place (the grid keeps land and coast cells, and sea cells for waves, from 1940).' };
     }
     var any = Object.keys(values).some(function (k) { return values[k].value !== null; });
-    if (!any) { return { status: 'none', note: 'No weather value is held for this cell on ' + date + '.' }; }
+    if (!any) { return { status: 'none', short: SEE_GAPS, note: 'No weather value is held for this cell on ' + date + '.' }; }
     return { status: 'held', values: { cell: cell, values: values }, sets: sets, date: date };
   }
 
@@ -425,6 +593,44 @@
     return [-60, -30, 0, 30, 60].map(function (m) { return { minutes: m, sky: Sky.sky(ms + m * 60000, lat, lon) }; });
   }
   function bodyName(k) { return k.charAt(0).toUpperCase() + k.slice(1); }
+  function kmText(km) { return group(Math.round(km)) + ' km'; }
+  var POINT_WORDS = { pad: 'launch point', site: 'site position', 'ascent pad': 'where the rocket was released',
+    'ascent site': 'where the rocket was released' };
+  function launchPlace(e) {
+    var name = e.siteInfo ? (e.siteInfo.name || e.siteInfo.short) : null;
+    var s = (name ? name + ' (' + e.site + ')' : (e.site || 'site not given'));
+    return s + (e.km === null ? ', position not given' : ', ' + kmText(e.km) + ' from the point to the ' + POINT_WORDS[e.point]);
+  }
+  function launchLine(e, dayOfMoment) {
+    return e.id + ' ' + e.vehicle + (e.time ? ' at ' + e.time + ' UTC on ' + e.date : ' on ' + e.date + ', hour not given' +
+      (dayOfMoment ? '' : ', so it may or may not lie within the 24 hours (time uncertain)')) + '; ' + launchPlace(e);
+  }
+  function windowText(h) {
+    if (h.month) { return 'in ' + MONTH_NAMES[+h.key.slice(5, 7) - 1] + ' ' + h.key.slice(0, 4) + (h.uncertain ? ' or the month either side' : '') + ', day not given'; }
+    if (h.precision === 'day' && !h.uncertain) { return 'on ' + h.key + ', time not given'; }
+    if ((h.precision === 'second' || h.precision === 'minute') && !h.uncertain) { return 'at ' + h.utc + ' UTC on ' + h.key; }
+    var a = h.window[0], b = h.window[1] - 1;
+    return 'between ' + isoDate(a) + ' ' + hm(a) + ' and ' + isoDate(b) + ' ' + hm(b) + ' UTC (the catalogue gives it to the ' +
+      (h.precision === 'day' ? 'day' : h.precision) + (h.uncertain ? ', marked uncertain' : '') + ')';
+  }
+  function reentryPlace(h) {
+    return h.km !== null ? 'came down ' + kmText(h.km) + ' from the point' :
+      (h.dest ? 'place given as ' + h.dest : 'place not given');
+  }
+  function reentryLine(g) {
+    var h = g.items[0];
+    if (g.parent) {
+      return g.items.length + ' object' + (g.items.length === 1 ? '' : 's') + ' that came down attached to ' + g.parent + ' (' +
+        g.items.map(function (x) { return x.name; }).join(', ') + ') ' + windowText(h) + '; ' + reentryPlace(h);
+    }
+    return h.name + ' (' + h.type + ', ' + h.statusText + ') ' + windowText(h) + '; ' + reentryPlace(h);
+  }
+  function fireballLine(f) {
+    var t = f.utc ? f.utc + ' UTC' + (finite(f.error) ? ' (give or take ' + f.error + ' s)' : '') : (f.precision === 'night' ? 'the night starting that date' : 'time not given');
+    return (f.src === 'spmn' ? (f.number || 'fireball') + ' on ' + f.printed + ' at ' + t +
+      (finite(f.magnitude) ? ', absolute magnitude ' + signed(f.magnitude, 1) : '') + (f.area ? ', visible from ' + f.area : '') :
+      (f.title || 'fireball') + ' (' + f.printed + ')') + (f.byNumber ? ' (its number names ' + f.other + ', it is listed under ' + f.printed + ')' : '');
+  }
 
   function envelope(model, meta) {
     var items = [], sky = model.sky.now, low = [];
@@ -443,59 +649,79 @@
       : (sky.sun.alt_apparent < -0.833 ? 'in civil twilight' : 'in daylight');
     items.push({
       item: 'A bright planet or the Moon low in the sky (0 to 20 degrees up within an hour of the moment)',
-      status: low.length ? 'present' : 'not seen',
+      status: low.length ? 'present' : 'not found',
       value: low.length ? low.map(function (l) {
         var x = l.at.pos, when = l.at.minutes === 0 ? 'at the moment' :
           (Math.abs(l.at.minutes) + ' minutes ' + (l.at.minutes < 0 ? 'before' : 'after') + ' the moment');
-        return l.name + ', magnitude ' + x.mag.toFixed(1) + ', ' + x.alt_apparent.toFixed(1) +
+        return l.name + ', magnitude ' + signed(x.mag, 1) + ', ' + signed(x.alt_apparent, 1) +
           ' degrees up at azimuth ' + Math.round(x.az) + ' (' + compass(x.az) + ') ' + when;
       }).join('; ') + '; ' + dark : 'no planet of magnitude 1 or brighter and not the Moon; ' + dark,
       source: { text: 'computed on this page (Meeus methods)' }
     });
+    function notHeld(layer) { return layer.status === 'unavailable' ? 'failed' : 'no data'; }
     var L = model.events.launches;
     if (L.status === 'held') {
       /* a launch with no hour on the day before may lie inside the 24 hours or outside them: it is kept, flagged as time
-         uncertain, never dropped */
+         uncertain, never dropped; the launches are given nearest first, those within 1,000 km apart */
       var near = [], hourless = [];
       L.day.concat(L.before).forEach(function (e) {
         if (e.hours === null) { (e.date === isoDate(model.ms) ? near : hourless).push(e); }
         else if (e.hours >= 0 && e.hours <= 24) { near.push(e); }
       });
-      var shown = near.map(function (e) {
-        return e.id + ' ' + e.vehicle + (e.time ? ' at ' + e.time + ' UTC on ' + e.date : ' on ' + e.date + ', hour not given') +
-          (e.site ? ', site ' + e.site : '');
-      });
-      if (L.withheld) { shown.push(L.withheld + ' launch records of these two days not shown here (see the source)'); }
-      /* launches known only to the month, withheld ones of the month, or a day before the held dates: the day is not
-         fully known, so absence is never claimed */
-      var unsure = hourless.map(function (e) {
-        return e.id + ' ' + e.vehicle + ' on ' + e.date + ', hour not given, so it may or may not lie within the 24 hours ' +
-          '(time uncertain)' + (e.site ? ', site ' + e.site : '');
-      });
+      function byKm(a, b) { return (a.km === null ? Infinity : a.km) - (b.km === null ? Infinity : b.km); }
+      near.sort(byKm); hourless.sort(byKm);
+      var close = near.filter(function (e) { return e.km !== null && e.km <= NEAR_KM; }), far = near.filter(function (e) { return close.indexOf(e) < 0; });
+      var shown = [];
+      if (close.length) { shown.push('within 1,000 km: ' + close.map(function (e) { return launchLine(e, true); }).join('; ')); }
+      if (far.length) { shown.push((close.length ? 'elsewhere: ' : 'none within 1,000 km; elsewhere: ') + far.map(function (e) { return launchLine(e, true); }).join('; ')); }
+      /* launches known only to the month, withheld ones (of the two days or the month: their times are not shown, so they
+         count as neither present nor absent), or a day before the held dates: the day is not fully known, so absence is
+         never claimed */
+      var unsure = hourless.map(function (e) { return launchLine(e, false); });
+      if (L.withheld) { unsure.push(L.withheld + ' launch record' + (L.withheld > 1 ? 's' : '') + ' of these two days withheld here, time not shown (see the source)'); }
       if (L.month.length) { unsure.push(L.month.length + ' launch' + (L.month.length > 1 ? 'es' : '') + ' in this month, day not known'); }
-      if (L.withheldMonth) { unsure.push(L.withheldMonth + ' launch records of this month, day not known, not shown here'); }
+      if (L.withheldMonth) { unsure.push(L.withheldMonth + ' launch record' + (L.withheldMonth > 1 ? 's' : '') + ' of this month withheld here, day not known (see the source)'); }
       if (L.beforeUnknown) { unsure.push('launch dates before ' + meta.launch.dates[0] + ' are not held, so the day before is not covered'); }
       items.push({ item: 'A launch in the 24 hours before the moment (or that UTC day when the hour is not given; one the day before with no hour is flagged as time uncertain)',
-        status: shown.length ? 'present' : (unsure.length ? 'uncertain' : 'not seen'),
+        status: shown.length ? 'present' : (unsure.length ? 'uncertain' : 'not found'),
         value: shown.concat(unsure).length ? shown.concat(unsure).join('; ') +
           (unsure.length && !shown.length ? '; launch dates for this period are not fully known' : '')
           : 'no launch listed for these days in the loaded list',
         source: { row: meta.launch.source } });
     } else {
-      items.push({ item: 'A launch that day', status: 'no data', value: L.note, source: { row: meta.launch.source } });
+      items.push({ item: 'A launch that day', status: notHeld(L), value: L.short, source: { row: meta.launch.source } });
     }
     var R = model.events.reentries;
-    items.push({ item: 'A re-entry that day or the day before (counts only; the catalogue gives no time or ground point)',
-      status: R.status !== 'held' ? 'no data' : (R.day + (R.before || 0) > 0 ? 'present' : (R.before === null ? 'no data' : 'not seen')),
-      value: R.status !== 'held' ? R.note : R.day + ' re-entered on ' + R.date + ', ' +
-        (R.before === null ? 'the day before not available' : R.before + ' the day before'),
-      source: { row: meta.reentry.source } });
+    var rItem = 'A re-entry or landing of a catalogued object that day or the day before (the catalogue\'s decay times; whether anything was visible from the point is not known)';
+    if (R.status === 'held') {
+      var exact = R.groups.filter(function (g) { return !g.items[0].month; }), vague = R.groups.filter(function (g) { return g.items[0].month; });
+      var vals = exact.map(reentryLine);
+      if (vague.length) { vals.push(vague.length + ' dated only to the month: ' + vague.map(reentryLine).join('; ')); }
+      if (R.withheld) { vals.push(R.withheld + ' catalogue entr' + (R.withheld > 1 ? 'ies' : 'y') + ' of these two days withheld here (see the source)'); }
+      if (R.withheldNear) { vals.push(R.withheldNear + ' catalogue entr' + (R.withheldNear > 1 ? 'ies' : 'y') + ' of a neighbouring day or month withheld here, which may fall within these days (see the source)'); }
+      items.push({ item: rItem, status: exact.length ? 'present' : (vague.length || R.withheld || R.withheldNear ? 'uncertain' : 'not found'),
+        value: vals.length ? vals.join('; ') : 'no re-entry or landing listed for these two days in the catalogue held',
+        source: { row: meta.reentry.source } });
+    } else {
+      items.push({ item: rItem, status: notHeld(R), value: R.short, source: { row: meta.reentry.source } });
+    }
+    var F = model.events.fireballs;
+    var fItem = 'A fireball listed by a regional network that night (Spain and central Europe only)';
+    if (F.status === 'held') {
+      items.push({ item: fItem, status: F.list.length ? 'present' : 'not found',
+        value: F.list.length ? F.list.map(fireballLine).join('; ') :
+          'none listed for these two days by the ' + F.covering.join(' or the ') + '; a day with none listed is not evidence that none fell',
+        source: { row: F.covering[0] === 'Spanish network' ? meta.fireball.source : meta.fireball_en.source } });
+    } else {
+      items.push({ item: fItem, status: notHeld(F), value: F.short, source: null });
+    }
     var K = model.events.kp;
-    items.push({ item: 'The geomagnetic index Kp near the moment (for an aurora)',
-      status: K.status === 'held' ? 'present' : 'no data',
-      value: K.status === 'held' ? 'Kp reached ' + K.max.toFixed(1) + ' within 6 hours of the moment (the scale runs from 0 to 9). ' +
+    items.push({ item: 'The geomagnetic index Kp within 6 hours of the moment (for an aurora)',
+      status: K.status === 'held' ? 'present' : notHeld(K),
+      value: K.status === 'held' ? 'Kp reached ' + K.max.toFixed(1) + ' within 6 hours of the moment (the scale runs from 0 to 9)' +
+        (K.prelim ? '; preliminary values, not yet definitive' : '') + '. ' +
         'How far toward the equator an aurora reached depends on the geomagnetic latitude of the place, which this site does not compute.'
-        : K.note,
+        : K.short,
       source: { row: meta.kp.source } });
     var W = model.weather;
     if (W.status === 'held') {
@@ -508,13 +734,12 @@
       if (hs !== null) { bits.push('wave height ' + hs.toFixed(1) + ' m'); }
       items.push({ item: 'The weather that day (context only; a regional daily average, not the local weather at the point or hour)',
         status: bits.length ? 'present' : 'no data',
-        value: bits.length ? bits.join(', ') + ': UTC daily values for the 2 degree cell centred on ' + W.values.cell[0] + ', ' +
-          W.values.cell[1] : 'no cloud, precipitation or wave value for the day', source: { row: meta.weather.source } });
+        value: bits.length ? bits.join(', ') + ': UTC daily values for the 2 degree cell centred on ' + signed(W.values.cell[0], 0) + ', ' +
+          signed(W.values.cell[1], 0) : 'no cloud, precipitation or wave value for the day', source: { row: meta.weather.source } });
     } else {
-      items.push({ item: 'The weather that day', status: 'no data', value: W.note, source: { row: meta.weather.source } });
+      items.push({ item: 'The weather that day', status: notHeld(W), value: W.short, source: { row: meta.weather.source } });
     }
-    items.push({ item: 'A satellite pass or a fireball', status: 'no data',
-      value: 'satellite passes and fireball lists are not yet held on this site', source: null });
+    items.push({ item: 'A satellite pass', status: 'no data', value: SEE_GAPS, source: null });
     return items;
   }
 
@@ -528,6 +753,7 @@
       ' operating at some time in ' + decadeText(year) + ' in the 1 degree squares reaching within the radius. ' + UNLISTED_WHY;
   }
 
+  /* every layer not held, or not loaded, is stated here once in full; the sections point here */
   function gaps(model, meta) {
     var g = [];
     var y = model.year;
@@ -536,25 +762,31 @@
     } else if (model.place.countries.length === 0) {
       g.push('No airfield lies within about 3 degrees of the point, so no country was found; only world-wide and regional sources are listed.');
     }
-    if (model.events.launches.status !== 'held') { g.push(model.events.launches.note); }
-    if (model.events.reentries.status !== 'held') { g.push(model.events.reentries.note); }
-    if (model.events.kp.status !== 'held') { g.push(model.events.kp.note); }
+    var kinds = ['launches', 'reentries', 'fireballs', 'kp'];
+    kinds.forEach(function (k) { if (model.events[k].status !== 'held') { g.push(model.events[k].note); } });
     if (model.weather.status !== 'held') { g.push(model.weather.note); }
     var op = 0, und = 0, unl = 0;
     model.watch.forEach(function (n) { op += n.operating.length; und += n.undated.length; unl += n.unlisted; });
     if (model.missing.tiles) {
       g.push(model.missing.tiles + ' station files could not be loaded, so the station list is not available in full.');
     } else if (op === 0) {
-      g.push('No listed station with stated years was operating within ' + model.radius + ' km in ' + y + '.' +
+      g.push('No listed station with stated years was operating within ' + model.radius + ' km in ' + yearText(y) + '.' +
         (unl ? ' ' + unlistedLine(unl, model.watch, y) : ''));
     } else if (unl) { g.push(unlistedLine(unl, model.watch, y)); }
+    if (model.missing.airfields) {
+      g.push(model.missing.airfields + ' airfield files could not be loaded, so the airfield list is not available in full.');
+    }
     if (model.withheldStations) {
-      g.push(model.withheldStations + ' station entries in the map squares searched are not shown (their list entries did not pass the checks of this site).');
+      g.push(model.withheldStations === 1 ? 'One additional station entry in this area is unavailable.' : model.withheldStations + ' additional station entries in this area are unavailable.');
+    }
+    if (model.airfields && model.airfields.within.length) {
+      g.push('The airfield list is of today: whether its ' + model.airfields.within.length + ' airfields within ' + model.radius +
+        ' km existed in ' + yearText(y) + ' is not known, and an airfield closed before the list began may be missing.');
     }
     model.watch.forEach(function (n) {
       if (!n.net.dated && n.undated.length) {
         g.push(n.net.title + ': its list gives no operating years, so whether its ' + n.undated.length +
-          ' nearby entries existed in ' + y + ' is not known.');
+          ' entries within ' + model.radius + ' km existed in ' + yearText(y) + ' is not known.');
       }
     });
     var why = {};
@@ -565,15 +797,15 @@
     if (model.missing.regions) {
       g.push(model.missing.regions + ' registry region files could not be loaded, so the source list is not available in full.');
     } else if (model.place.unavailable) {
-      g.push('Whether a registry source covers ' + y + ' for this region is not known without the place lookup.');
-    } else if (model.sources.counts.covers === 0) { g.push('No registry source with stated years covers ' + y + ' for this region.'); }
+      g.push('Whether a registry source covers ' + yearText(y) + ' for this region is not known without the place lookup.');
+    } else if (model.sources.counts.covers === 0) { g.push('No registry source with stated years covers ' + yearText(y) + ' for this region.'); }
     if (meta.rows_without_place) {
       g.push(meta.rows_without_place + ' registry rows state no place and ' + meta.unplaced_rows +
         ' name only places this page cannot put on the map (seas, cities and historical regions), so they are listed for no ' +
         'point; find them by searching the registry.');
     }
-    if (y < 1875 || y > 2100) { g.push('The sky computation is checked only near 1952, 1980 and 1997; for ' + y + ' it is less certain.'); }
-    g.push('Satellite passes, fireballs and meteor showers are not yet held.');
+    if (y < 1875 || y > 2100) { g.push('The sky computation is checked only for 1952, 1980 and 1997; for ' + yearText(y) + ' it is less certain.'); }
+    g.push('Satellite passes and meteor showers are not yet held.');
     return g;
   }
 
@@ -595,14 +827,27 @@
       model.place = grid ? placeOf(lat, lon, grid) : { countries: [], continent: null, ring: null, unavailable: true };
       model.keys = regionKeys(lat, lon, model.place, meta);
       var tiles = tilesFor(lat, lon, km).filter(function (t) { return meta.station_tiles.indexOf(t) >= 0; });
+      var ap = meta.airports || { tiles: [] };
+      var apTiles = tilesFor(lat, lon, km).filter(function (t) { return (ap.tiles || []).indexOf(t) >= 0; });
+      /* the years whose files hold this moment's days and months: two days before to one after, and the months either
+         side (the catalogue's uncertain dates reach that far) */
       var years = {};
-      [ms - 86400000, ms, ms + 86400000].forEach(function (t) { years[isoDate(t).slice(0, 4)] = true; });
-      var ys = Object.keys(years);
-      function yearDocs(kind, list) {
-        return Promise.all(ys.map(function (y) {
-          return list.indexOf(+y) >= 0 ? io.json(kind + '/' + y + '.json') : Promise.resolve(null);
-        })).then(function (docs) { var o = {}; ys.forEach(function (y, i) { o[y] = docs[i]; }); return o; });
+      [ms - 2 * DAY_MS, ms - DAY_MS, ms, ms + DAY_MS].forEach(function (t) { years[isoDate(t).slice(0, 4)] = true; });
+      var mm = isoDate(ms - DAY_MS).slice(0, 7);
+      [monthAdd(mm, -1), monthAdd(date.slice(0, 7), 1)].forEach(function (x) { years[x.slice(0, 4)] = true; });
+      var ys = Object.keys(years).sort();
+      function yearDocs(kind, list, only) {
+        var want = ys.filter(function (y) { return !only || only.indexOf(y) >= 0; });
+        return Promise.all(want.map(function (y) {
+          return (list || []).indexOf(+y) >= 0 ? io.json(kind + '/' + y + '.json') : Promise.resolve(null);
+        })).then(function (docs) { var o = {}; want.forEach(function (y, i) { o[y] = docs[i]; }); return o; });
       }
+      var dayYears = {};
+      [ms - DAY_MS, ms, ms + DAY_MS].forEach(function (t) { dayYears[isoDate(t).slice(0, 4)] = true; });
+      dayYears = Object.keys(dayYears);
+      /* the fireball year files the two networks share: their own list of years (an older edition gave each network's) */
+      var fireballYears = (meta.fireball_files || {}).years ||
+        ((meta.fireball || {}).years || []).concat((meta.fireball_en || {}).years || []);
       /* the weather: the land and coast tile and the sea tile of the cell's 10 degree square and decade, each loaded only
          when the month is held for that set (a month not yet held is never read as zero) */
       var wx = meta.weather && meta.weather.product, wxSets = [], wxHeldMonth = false;
@@ -619,72 +864,135 @@
       return Promise.all([
         Promise.all(model.keys.map(function (k) { return io.json('reg/' + meta.regions[k].file); })),
         Promise.all(tiles.map(function (t) { return io.json('st/' + t + '.json'); })),
-        yearDocs('launch', meta.launch.years), yearDocs('reentry', meta.reentry.years), yearDocs('kp', meta.kp.years),
+        yearDocs('launch', meta.launch.years, dayYears), yearDocs('reentry', meta.reentry.years),
+        yearDocs('kp', meta.kp.years, dayYears),
         Promise.all(wxSets.map(function (w) {
           return Promise.resolve(io.bin(w.path)).then(function (b) { return b ? gunzip(b, io) : null; }, function () { return null; });
-        }))
+        })),
+        meta.launch.years && meta.launch.years.length ? io.json('launch/sites.json') : Promise.resolve({}),
+        yearDocs('fireball', fireballYears, dayYears),
+        Promise.all(apTiles.map(function (t) { return io.json('ap/' + t + '.json'); }))
       ]).then(function (p) {
         /* a list counts as checked only when its file loaded; a file that did not load is data not available, never zero */
         model.missing = { regions: p[0].filter(function (d) { return !d; }).length,
-          tiles: p[1].filter(function (d) { return !d; }).length };
+          tiles: p[1].filter(function (d) { return !d; }).length, airfields: p[8].filter(function (d) { return !d; }).length };
         model.sources = sourcesFor(year, p[0], meta, date, lat, lon);
         model.watch = stationsNear(lat, lon, km, year, p[1], meta);
         model.withheldStations = p[1].reduce(function (a, d) { return a + (d && finite(d.withheld) ? d.withheld : 0); }, 0);
-        var yd = isoDate(ms - 86400000);
+        model.airfields = ap.source ? airfieldsNear(lat, lon, km, p[8]) : null;
+        var yd = isoDate(ms - DAY_MS);
         function covered(dates) { return dates && dates[0] && dates[0] <= date && date <= dates[1]; }
-        function loaded(docs, list) {
-          return [date, yd].every(function (d) { return list.indexOf(+d.slice(0, 4)) < 0 || !!docs[d.slice(0, 4)]; });
+        function loaded(docs, list, need) {
+          return need.every(function (y) { return (list || []).indexOf(+y) < 0 || !!docs[y]; });
         }
-        var ld = meta.launch.dates;
+        function span(d) { return d && d[0] ? d[0] + ' to ' + d[1] : 'no date'; }
+        /* the years of a layer's span whose files are missing from this edition: their records are not held, never
+           read as a year with nothing listed */
+        function notHeldYears(layer, need) {
+          var nh = (layer && layer.not_held) || [];
+          return need.filter(function (y, i) { return nh.indexOf(+y) >= 0 && need.indexOf(y) === i; }).sort();
+        }
+        function yearsText(ys) { return ys.length > 1 ? ys.slice(0, -1).join(', ') + ' and ' + ys[ys.length - 1] : ys[0]; }
+        var ld = meta.launch.dates, lnh = notHeldYears(meta.launch, [date.slice(0, 4), yd.slice(0, 4)]);
+        model.events = {};
         if (!covered(ld)) {
-          model.events = { launches: { status: 'none', day: [], before: [], month: [],
-            note: 'Launches are held from ' + (ld && ld[0]) + ' to ' + (ld && ld[1]) + ' (GCAT); not available for this date.' } };
-        } else if (!loaded(p[2], meta.launch.years)) {
-          model.events = { launches: { status: 'unavailable', day: [], before: [], month: [],
-            note: 'The launch list for this date could not be loaded; launches are not available here.' } };
+          model.events.launches = { status: 'none', day: [], before: [], month: [], short: SEE_GAPS,
+            note: 'Launches are held from ' + span(ld) + ' (GCAT); not available for this date.' };
+        } else if (lnh.length) {
+          model.events.launches = { status: 'none', notHeld: lnh, day: [], before: [], month: [], short: SEE_GAPS,
+            note: 'The launch records of ' + yearsText(lnh) + ' are not held in this edition, so launches for this date are not known.' };
+        } else if (!loaded(p[2], meta.launch.years, [date.slice(0, 4), yd.slice(0, 4)]) || !p[6]) {
+          model.events.launches = { status: 'unavailable', day: [], before: [], month: [], short: FAILED,
+            note: 'The launch list for this date could not be loaded; launches are not available here.' };
         } else {
-          var L = launchesNear(ms, p[2]); L.status = 'held';
+          var L = launchesNear(ms, p[2], lat, lon, p[6]); L.status = 'held';
           var wd = p[2][date.slice(0, 4)].w || {}, wb = (p[2][yd.slice(0, 4)] || {}).w || {};
           if (yd < ld[0]) { L.before = []; L.beforeUnknown = true; }
           L.withheld = (wd[date] || 0) + (wb[yd] || 0);
           L.withheldMonth = wd[date.slice(0, 7)] || 0;
-          model.events = { launches: L };
+          model.events.launches = L;
         }
         var rdates = meta.reentry.dates;
-        if (!covered(rdates)) {
-          model.events.reentries = { status: 'none', note: 'Re-entry counts are held from ' + (rdates && rdates[0]) + ' to ' +
-            (rdates && rdates[1]) + '; not available for this date.' };
-        } else if (!loaded(p[3], meta.reentry.years)) {
-          model.events.reentries = { status: 'unavailable', note: 'The re-entry counts for this date could not be loaded; not available here.' };
+        var rneed = Object.keys(p[3]), rnh = notHeldYears(meta.reentry, rneed);
+        if (!meta.reentry.source || !covered(rdates)) {
+          model.events.reentries = { status: 'none', short: SEE_GAPS, note: 'Re-entries and landings are held from ' + span(rdates) +
+            ' (GCAT); not available for this date.' };
+        } else if (rnh.length) {
+          model.events.reentries = { status: 'none', notHeld: rnh, short: SEE_GAPS, note: 'The re-entry and landing records of ' +
+            yearsText(rnh) + ' are not held in this edition, so re-entries and landings for this date are not known.' };
+        } else if (!loaded(p[3], meta.reentry.years, rneed)) {
+          model.events.reentries = { status: 'unavailable', short: FAILED, note: 'The re-entry list for this date could not be loaded; re-entries are not available here.' };
         } else {
-          var rd = p[3][date.slice(0, 4)], rb = p[3][yd.slice(0, 4)];
-          model.events.reentries = { status: 'held', date: date, day: own(rd, date) ? rd[date] : 0,
-            before: yd < rdates[0] ? null : (own(rb, yd) ? rb[yd] : 0) };
+          var RR = reentriesNear(ms, p[3], lat, lon, meta.reentry.status_meaning);
+          RR.status = 'held';
+          /* withheld entries count as neither present nor absent: those of the two days, and those of the neighbouring
+             days and the months the lookup reads (their windows may reach these days), each counted */
+          var wOf = function (k) { var doc = p[3][k.slice(0, 4)]; return doc && doc.w && finite(doc.w[k]) ? doc.w[k] : 0; };
+          RR.withheld = wOf(yd) + wOf(date);
+          var near = [isoDate(ms - 2 * DAY_MS), isoDate(ms + DAY_MS)], mos = {};
+          [-1, 0, 1].forEach(function (k) { mos[monthAdd(yd.slice(0, 7), k)] = true; mos[monthAdd(date.slice(0, 7), k)] = true; });
+          RR.withheldNear = near.concat(Object.keys(mos)).reduce(function (a, k) { return a + wOf(k); }, 0);
+          model.events.reentries = RR;
         }
-        var kpFailed = ys.some(function (y) { return meta.kp.years.indexOf(+y) >= 0 && !p[4][y]; });
+        /* fireballs: only the regional lists held, each for its own span and region */
+        var fbs = [['spmn', meta.fireball, 'Spanish network'], ['en', meta.fireball_en, 'European Fireball Network']].filter(function (x) {
+          return x[1] && x[1].source;
+        });
+        /* a list covers the moment when either of its two UTC days lies in the list's span */
+        var covering = fbs.filter(function (x) {
+          var dd = x[1].dates;
+          return dd && dd[0] && dd[0] <= date && yd <= dd[1] && inArea(x[0], lat, lon);
+        });
+        if (!fbs.length) {
+          model.events.fireballs = { status: 'none', list: [], short: SEE_GAPS, note: 'Fireball lists are not held in this edition.' };
+        } else if (!covering.length) {
+          model.events.fireballs = { status: 'none', list: fireballsNear(ms, p[7]), short: SEE_GAPS,
+            note: 'Fireballs: the lists held cover ' + fbs.map(function (x) { return 'the ' + x[2] + ' (' + (x[0] === 'spmn' ? 'Spain and the lands and seas around it' : 'central Europe') + ', ' + span(x[1].dates) + ')'; }).join(' and ') +
+            '; this point or date lies outside them, so whether a fireball was recorded here is not known.' };
+        } else if (covering.some(function (x) { return notHeldYears(x[1], [date.slice(0, 4), yd.slice(0, 4)]).length; })) {
+          var fnh = notHeldYears(meta.fireball_files || covering[0][1], [date.slice(0, 4), yd.slice(0, 4)]);
+          model.events.fireballs = { status: 'none', notHeld: fnh, list: [], short: SEE_GAPS, note: 'The fireball list records of ' +
+            yearsText(fnh) + ' are not held in this edition, so fireballs for this date are not known.' };
+        } else if (!loaded(p[7], fireballYears, [date.slice(0, 4), yd.slice(0, 4)])) {
+          model.events.fireballs = { status: 'unavailable', list: [], short: FAILED, note: 'The fireball list for this date could not be loaded; fireballs are not available here.' };
+        } else {
+          var keep = covering.map(function (x) { return x[0]; });
+          model.events.fireballs = { status: 'held', list: fireballsNear(ms, p[7]).filter(function (f) { return keep.indexOf(f.src) >= 0; }),
+            covering: covering.map(function (x) { return x[2]; }) };
+        }
+        var kpFailed = dayYears.some(function (y) { return (meta.kp.years || []).indexOf(+y) >= 0 && !p[4][y]; });
         var kp = kpNear(ms, p[4]).filter(function (k) { return Math.abs(k.start + 5400000 - ms) <= 6 * 3600000 + 5400000; });
         if (kp.length) {
           var mx = Math.max.apply(null, kp.map(function (k) { return k.value; }));
-          var dayVals = p[4][date.slice(0, 4)] && own(p[4][date.slice(0, 4)], date) ? p[4][date.slice(0, 4)][date] : null;
-          model.events.kp = { status: 'held', near: kp, max: mx, day: dayVals };
+          var kd = p[4][date.slice(0, 4)];
+          var dayVals = kd && kd.kp && own(kd.kp, date) ? kd.kp[date] : null;
+          model.events.kp = { status: 'held', near: kp, max: mx, day: dayVals, ap: kd && kd.ap && own(kd.ap, date) ? kd.ap[date] : null,
+            prelim: kp.some(function (k) { return k.prelim; }) };
         } else if (kpFailed) {
-          model.events.kp = { status: 'unavailable', note: 'The geomagnetic index file for this date could not be loaded; Kp is not available here.' };
+          model.events.kp = { status: 'unavailable', short: FAILED, note: 'The geomagnetic index file for this date could not be loaded; Kp is not available here.' };
         } else {
-          model.events.kp = { status: 'none', note: 'The geomagnetic index Kp is not yet held for ' + date +
-            (meta.kp.held ? '; in this edition it is held only for ' + meta.kp.held + ', around the studies' : '') +
-            '. More days are added with each update.' };
+          model.events.kp = { status: 'none', short: SEE_GAPS, note: 'The geomagnetic index Kp is not held for ' + date +
+            (meta.kp.held ? '; it is held from ' + meta.kp.held : '') + '.' };
         }
         model.weather = weatherModel(wx, wxSets, p[5], wxHeldMonth, lat, lon, ms, date, meta.weather && meta.weather.held);
         model.envelope = envelope(model, meta);
         model.gaps = gaps(model, meta);
-        return model;
+        /* no airfield within the radius: the nearest ones of the wider block, so the page can say how far the nearest is */
+        if (!model.airfields || model.airfields.within.length || model.missing.airfields) { return model; }
+        var wide = tilesFor(lat, lon, NEAR_KM).filter(function (t) { return (ap.tiles || []).indexOf(t) >= 0 && apTiles.indexOf(t) < 0; });
+        return Promise.all(wide.map(function (t) { return io.json('ap/' + t + '.json'); })).then(function (more) {
+          model.airfields.nearest = nearestAirfields(lat, lon, p[8].concat(more), 5);
+          return model;
+        });
       });
     });
   }
 
   var api = { fill: fill, linkValues: linkValues, parseMoment: parseMoment, isoDate: isoDate, yearText: yearText,
     spanText: spanText, licenceText: licenceText, unlistedLine: unlistedLine, distanceKm: distanceKm, tilesFor: tilesFor, tileName: tileName, placeOf: placeOf,
-    regionKeys: regionKeys, sourcesFor: sourcesFor, stationsNear: stationsNear,
+    regionKeys: regionKeys, sourcesFor: sourcesFor, stationsNear: stationsNear, airfieldsNear: airfieldsNear,
+    vagueWindow: vagueWindow, reentriesNear: reentriesNear, fireballsNear: fireballsNear, airfieldUrl: airfieldUrl,
+    fireballUrl: fireballUrl, solarText: solarText, signed: signed, group: group, precisionOf: precisionOf,
     readTile: readTile, weatherAt: weatherAt, weatherCell: weatherCell, compass: compass, dossier: dossier };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   root.MagDossier = api;
@@ -692,25 +1000,40 @@
   /* ---- the page ---------------------------------------------------------------------------------------------------------- */
   var app = typeof document !== 'undefined' ? document.getElementById('dossier-app') : null;
   if (!app || !root.fetch || !root.MagSky) { return; }
-  var DATA = app.getAttribute('data-src') || 'data/dossier/';
+  /* the edition's own directory, as the page names it; any other value falls back to nothing loadable */
+  var SRC = app.getAttribute('data-src') || '';
+  var DATA = /^data\/snap\/[0-9a-f]{16}\/dossier\/[0-9a-f]{16}\/$/.test(SRC) ? SRC : null;
   var cache = {};
-  var GROUP_MOST = 50;   /* rows shown at first in one group of the source list */
+  var PAGE = 50;        /* rows a page of a long list holds */
+  function groupMost() {   /* rows shown at first in one group: fewer on a phone */
+    return root.matchMedia && root.matchMedia('(max-width: 600px)').matches ? 10 : 20;
+  }
   var FETCH_OPTS = { credentials: 'omit', redirect: 'error' };
   var SAFE_PATH = /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:json|bin\.gz)$/;
+  var gone = false;     /* a file of this edition is no longer on the site: a newer edition replaced it */
+  function get(p) {
+    if (!DATA || !SAFE_PATH.test(p)) { return Promise.resolve(null); }
+    return root.fetch(DATA + p, FETCH_OPTS).then(function (r) {
+      if (r.status === 404) { gone = true; }
+      return r.ok ? r : null;
+    });
+  }
   var io = {
     sky: root.MagSky,
-    /* only files under this site's dossier directory, sent without credentials, never followed through a redirect */
+    /* only files under this edition's directory, sent without credentials, never followed through a redirect; a file
+       that failed is not kept, so the next request tries it again */
     json: function (p) {
       if (!own(cache, p)) {
-        cache[p] = !SAFE_PATH.test(p) ? Promise.resolve(null) : root.fetch(DATA + p, FETCH_OPTS).then(function (r) { return r.ok ? r.json() : null; })
-          .catch(function () { return null; });
+        cache[p] = get(p).then(function (r) { return r ? r.json() : null; }).then(function (v) {
+          if (v === null) { delete cache[p]; }
+          return v;
+        }, function () { delete cache[p]; return null; });
       }
       return cache[p];
     },
     bin: function (p) {
-      if (!SAFE_PATH.test(p)) { return Promise.resolve(null); }
-      return root.fetch(DATA + p, FETCH_OPTS).then(function (r) {
-        return r.ok ? r.arrayBuffer().then(function (b) { return new Uint8Array(b); }) : null;
+      return get(p).then(function (r) {
+        return r ? r.arrayBuffer().then(function (b) { return new Uint8Array(b); }) : null;
       }).catch(function () { return null; });
     }
   };
@@ -719,6 +1042,7 @@
     go: $('d-go'), form: $('d-form'), map: $('d-map'), mark: $('d-mark'), status: $('d-status'), out: $('d-out'), sky: $('d-sky'),
     events: $('d-events'), weather: $('d-weather'), watch: $('d-watch'), sources: $('d-sources'), envelope: $('d-envelope'),
     gaps: $('d-gaps'), summary: $('d-summary'), summaryWhat: $('d-summary-what'), summaryList: $('d-summary-list') };
+  var BASE_TITLE = document.title || 'A place and a moment';
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -737,21 +1061,24 @@
   }
   function rowLink(id, text) { return link('registry.html#row-' + id, text); }
   function clear(n) { while (n.firstChild) { n.removeChild(n.firstChild); } }
-  function fmtN(n) { return Number(n).toLocaleString('en-GB'); }
+  function fmtN(n) { return group(Math.round(Number(n))); }
+  function text(parent, t) { parent.appendChild(document.createTextNode(t)); }
   function sourceLine(parent, row, extra) {
     var p = add(parent, el('p', 'd-src'));
-    p.appendChild(document.createTextNode('Source: '));
+    text(p, 'Source: ');
     if (row) {
       p.appendChild(rowLink(row.id, row.title));
-      p.appendChild(document.createTextNode('; licence ' + licenceText(row.licence_verdict, row.licence_label) + '.'));
+      text(p, '; licence ' + licenceText(row.licence_verdict, row.licence_label) + '.');
     } else {
-      p.appendChild(document.createTextNode('not held.'));
+      text(p, 'not held.');
     }
-    if (extra) { p.appendChild(document.createTextNode(' ' + extra)); }
+    if (extra) { text(p, ' ' + extra); }
     return p;
   }
-  /* a table's scroll box is a named region a keyboard can reach, as on the plates built with the site */
-  function table(parent, head, rows, caption, name) {
+  /* a table's scroll box is a named region a keyboard can reach, as on the plates built with the site; numeric columns
+     (their indexes in num) are set right and in figures of one width */
+  function table(parent, head, rows, caption, name, num) {
+    num = num || [];
     var wrap = add(parent, el('div', 'table-wrap'));
     wrap.setAttribute('role', 'region');
     wrap.setAttribute('aria-label', caption || name || head.join(', '));
@@ -759,12 +1086,12 @@
     var t = add(wrap, el('table', 'd-table'));
     if (caption) { add(t, el('caption', null, caption)); }
     var tr = add(add(t, el('thead')), el('tr'));
-    head.forEach(function (h) { var th = add(tr, el('th', null, h)); th.scope = 'col'; });
+    head.forEach(function (h, i) { var th = add(tr, el('th', num.indexOf(i) >= 0 ? 'num' : null, h)); th.scope = 'col'; });
     var tb = add(t, el('tbody'));
     rows.forEach(function (r) {
       var row = add(tb, el('tr'));
-      r.forEach(function (c) {
-        var td = add(row, el('td'));
+      r.forEach(function (c, i) {
+        var td = add(row, el('td', num.indexOf(i) >= 0 ? 'num' : null));
         if (c && c.nodeType) { td.appendChild(c); } else { td.textContent = c === null || c === undefined ? '' : String(c); }
       });
     });
@@ -776,16 +1103,61 @@
     if (open) { d.open = true; }
     return d;
   }
+  /* a fold whose contents are built the first time it is opened, so a long dossier stays quick to draw */
+  function lazyFold(parent, summary, build) {
+    var d = more(parent, summary);
+    var built = false;
+    d.addEventListener('toggle', function () {
+      if (d.open && !built) { built = true; build(d); }
+    });
+    return d;
+  }
+  /* a long list: its first rows, then on request pages of 50 with Previous and Next; the new page's heading takes the
+     focus, so a keyboard or screen reader lands on what changed */
+  function paged(parent, items, render, noun) {
+    var box = add(parent, el('div', 'd-paged'));
+    var first = groupMost();
+    if (items.length <= first + 5) { render(box, items); return box; }
+    render(box, items.slice(0, first));
+    var wrap = add(box, el('p', 'more-wrap'));
+    var btn = add(wrap, el('button', null, 'Show the other ' + fmtN(items.length - first) + ' ' + noun));
+    btn.type = 'button';
+    btn.addEventListener('click', function () { show(0); });
+    function show(k) {
+      clear(box);
+      var n = Math.ceil(items.length / PAGE), lo = k * PAGE, hi = Math.min(items.length, lo + PAGE);
+      var head = add(box, el('p', 'd-page-head', 'Page ' + (k + 1) + ' of ' + n + ': ' + noun + ' ' + fmtN(lo + 1) + ' to ' +
+        fmtN(hi) + ' of ' + fmtN(items.length)));
+      head.setAttribute('tabindex', '-1');
+      render(box, items.slice(lo, hi));
+      var nav = add(box, el('div', 'd-pager'));
+      if (k > 0) { pageButton(nav, 'Previous page', function () { show(k - 1); }); }
+      if (k < n - 1) { pageButton(nav, 'Next page', function () { show(k + 1); }); }
+      if (typeof head.focus === 'function') { head.focus(); }
+    }
+    return box;
+  }
+  function pageButton(parent, label, fn) {
+    var b = add(parent, el('button', null, label));
+    b.type = 'button';
+    b.addEventListener('click', fn);
+    return b;
+  }
   function deg(x, d) { return finite(x) ? x.toFixed(d === undefined ? 1 : d) : ''; }
   function placeText(lat, lon) {
     return deg(Math.abs(lat), 4) + (lat < 0 ? ' S, ' : ' N, ') + deg(Math.abs(lon), 4) + (lon < 0 ? ' W' : ' E');
   }
+  function heading(parent, tag, id, t) {
+    var h = add(parent, el(tag, null, t));
+    if (id) { h.id = id; h.setAttribute('tabindex', '-1'); }
+    return h;
+  }
 
   var SVGNS = 'http://www.w3.org/2000/svg';
-  function svgEl(tag, attrs, text) {
+  function svgEl(tag, attrs, t) {
     var n = document.createElementNS(SVGNS, tag);
     Object.keys(attrs).forEach(function (k) { n.setAttribute(k, String(attrs[k])); });
-    if (text) { n.textContent = text; }
+    if (t) { n.textContent = t; }
     return n;
   }
   /* the sky disc: zenith at the centre, horizon at the rim, north at the top and east on the left, as seen looking up (the
@@ -810,8 +1182,8 @@
     function hit(a, b) { return a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]; }
     var DIRS = [[1, 0], [-1, 0], [0, -1], [0, 1], [0.8, -0.8], [0.8, 0.8], [-0.8, -0.8], [-0.8, 0.8]];
     groups.forEach(function (g) {
-      var lead = g[0], text = g.map(function (q) { return q.name; }).join(', ');
-      var w = LABEL_CHAR * text.length, best = null;
+      var lead = g[0], t = g.map(function (q) { return q.name; }).join(', ');
+      var w = LABEL_CHAR * t.length, best = null;
       var others = dots.filter(function (d) { return g.indexOf(d.q) < 0; }).map(function (d) { return d.r; });
       [3, 12, 22].some(function (gap) {
         var rr = lead.r + gap;
@@ -822,7 +1194,7 @@
           var base = dv[1] === 0 ? ay + 4 : (dv[1] < 0 ? ay : ay + 9);
           var rect = [x0, base - 9, x0 + w, base + 2];
           var inside = rect[0] >= box[0] && rect[2] <= box[2] && rect[1] >= box[1] && rect[3] <= box[3];
-          var hits = taken.concat(others).filter(function (t) { return hit(rect, t); }).length;
+          var hits = taken.concat(others).filter(function (x) { return hit(rect, x); }).length;
           var score = [inside ? 0 : 1, hits, gap];
           if (!best || score[0] < best.score[0] || (score[0] === best.score[0] && (score[1] < best.score[1] ||
               (score[1] === best.score[1] && score[2] < best.score[2])))) {
@@ -837,10 +1209,11 @@
       if (best.far) {
         leader = [lead.x, lead.y, Math.min(Math.max(lead.x, best.rect[0]), best.rect[2]), Math.min(Math.max(lead.y, best.rect[1]), best.rect[3])];
       }
-      out.push({ text: text, x: best.x, y: best.y, anchor: best.anchor, leader: leader });
+      out.push({ text: t, x: best.x, y: best.y, anchor: best.anchor, leader: leader });
     });
     return out;
   }
+  var STAR_MAG = 1.0;   /* stars this bright or brighter are drawn on the disc */
   function skyDisc(parent, sky) {
     var fig = add(parent, el('figure', 'chart sky d-sky'));
     var C = 110, R = 95, box = [-40, -8, 260, 228];
@@ -869,85 +1242,160 @@
     put('Sun', sky.sun, 'sky-sun', 5, 0);
     put('Moon', sky.moon, 'sky-moon', 4, 1);
     PLANETS.forEach(function (p, k) { put(bodyName(p), sky.planets[p], 'sky-planet', 2.5, 2 + k * 0.01); });
-    /* stars only when the sky is dark (the Sun more than 6 degrees below the horizon) */
-    if (dark) { sky.stars.forEach(function (st) { if (st.mag <= 1.0) { put(bodyName(st.name), st, 'sky-body', 1.2, 3 + st.mag / 10); } }); }
+    /* stars only when the sky is dark (the Sun more than 6 degrees below the horizon), and only the brightest */
+    if (dark) { sky.stars.forEach(function (st) { if (st.mag <= STAR_MAG) { put(bodyName(st.name), st, 'sky-body', 1.2, 3 + st.mag / 10); } }); }
     placeLabels(mergeClose(pts, 7), box, avoid).forEach(function (l) {
       if (l.leader) { s.appendChild(svgEl('line', { x1: l.leader[0].toFixed(1), y1: l.leader[1].toFixed(1), x2: l.leader[2].toFixed(1), y2: l.leader[3].toFixed(1), 'class': 'sky-leader' })); }
       s.appendChild(svgEl('text', { x: l.x.toFixed(1), y: l.y.toFixed(1), 'class': 'sky-name', 'text-anchor': l.anchor }, l.text));
     });
     desc.textContent = said.length ? said.join('; ') + '.' : 'No body of the list above the horizon.';
     add(fig, el('figcaption', null, 'Bodies above the horizon at the moment, apparent positions; zenith at the centre, rings at 30 and 60 degrees up. ' +
-      'North at the top and east on the left, as seen looking up.' + (dark ? '' : ' Stars are drawn only when the Sun is more than 6 degrees below the horizon.')));
+      'North at the top and east on the left, as seen looking up. Stars of magnitude ' + STAR_MAG.toFixed(1) + ' or brighter are drawn, and only ' +
+      'when the Sun is more than 6 degrees below the horizon; the list of stars below gives every one of the 16 brightest above the horizon.'));
   }
 
   function drawSky(m) {
     var box = els.sky, sky = m.sky.now;
     clear(box);
     var tw = sky.twilight;
-    add(box, el('p', null, 'At ' + m.time.replace('T', ' ').replace('Z', ' UTC') + ' (' + dayText(m.ms) + ') at ' +
-      placeText(m.lat, m.lon) + ': ' + tw.state + '; the Sun ' + deg(Math.abs(sky.sun.alt_apparent)) + ' degrees ' +
-      (sky.sun.alt_apparent >= 0 ? 'above' : 'below') + ' the horizon. Moon: ' + sky.moon.phase_text + '.'));
-    skyDisc(box, sky);
+    add(box, el('p', 'd-sky-head', 'At ' + m.time.replace('T', ' ').replace('Z', ' UTC') + ' (' + dayText(m.ms) + '; ' +
+      solarText(m.ms, m.lon) + ' local mean solar time) at ' + placeText(m.lat, m.lon) + ': ' + tw.state + '; the Sun ' +
+      deg(Math.abs(sky.sun.alt_apparent)) + ' degrees ' + (sky.sun.alt_apparent >= 0 ? 'above' : 'below') + ' the horizon. Moon: ' +
+      sky.moon.phase_text + '.'));
+    var pair = add(box, el('div', 'sky-pair'));
+    skyDisc(pair, sky);
+    var side = add(pair, el('div', 'sky-table'));
     var rows = [['Sun', sky.sun], ['Moon', sky.moon]];
     PLANETS.forEach(function (p) { rows.push([bodyName(p), sky.planets[p]]); });
-    table(box, ['Body', 'Altitude, degrees', 'Azimuth, degrees', 'Magnitude', 'Above the horizon'], rows.map(function (r) {
-      return [r[0], deg(r[1].alt_apparent), deg(r[1].az, 0) + ' ' + compass(r[1].az), deg(r[1].mag), r[1].alt_apparent > 0 ? 'yes' : 'no'];
-    }), 'Apparent altitude (with standard refraction) and azimuth from north through east');
+    table(side, ['Body', 'Altitude, degrees', 'Azimuth, degrees', 'Magnitude', 'Above the horizon'], rows.map(function (r) {
+      return [r[0], signed(r[1].alt_apparent), deg(r[1].az, 0) + ' ' + compass(r[1].az), signed(r[1].mag), r[1].alt_apparent > 0 ? 'yes' : 'no'];
+    }), 'Apparent altitude (with standard refraction) and azimuth from north through east', null, [1, 3]);
     var ev = tw.events, trow = [];
+    function when(iso) { var t = parseMoment(String(iso).slice(0, 16)); return t === null ? hhmm(iso) + ' UTC' : hhmm(iso) + ' UTC (' + solarText(t, m.lon) + ')'; }
     [['sunrise_sunset', 'Sunrise and sunset'], ['civil', 'Civil dawn and dusk'], ['nautical', 'Nautical dawn and dusk'],
       ['astronomical', 'Astronomical dawn and dusk']].forEach(function (k) {
       var e = ev[k[0]];
-      trow.push([k[1], e.rise ? hhmm(e.rise) + ' UTC' : (e.all_day === 'above' ? 'all day above' : 'none'),
-        e.set ? hhmm(e.set) + ' UTC' : (e.all_day === 'below' ? 'all day below' : 'none')]);
+      trow.push([k[1], e.rise ? when(e.rise) : (e.all_day === 'above' ? 'all day above' : 'none'),
+        e.set ? when(e.set) : (e.all_day === 'below' ? 'all day below' : 'none')]);
     });
-    table(box, ['The Sun', 'Morning', 'Evening'], trow, 'The local solar day at this longitude');
+    table(box, ['The Sun', 'Morning, UTC (local mean solar time)', 'Evening, UTC (local mean solar time)'], trow,
+      'The solar day at this longitude; local mean solar time is UTC plus 4 minutes for each degree east', null, [1, 2]);
     var stars = sky.stars.filter(function (s) { return s.alt_apparent > 0; });
     var d = more(box, stars.length + ' of the 16 brightest stars above the horizon');
     table(d, ['Star', 'Altitude', 'Azimuth', 'Magnitude'], stars.map(function (s) {
-      return [bodyName(s.name), deg(s.alt_apparent), deg(s.az, 0) + ' ' + compass(s.az), deg(s.mag)];
-    }), 'The brightest stars above the horizon');
+      return [bodyName(s.name), signed(s.alt_apparent), deg(s.az, 0) + ' ' + compass(s.az), signed(s.mag)];
+    }), 'The brightest stars above the horizon', null, [1, 3]);
     add(box, el('p', 'd-src', 'Source: computed in your browser from published methods (Meeus, Astronomical Algorithms, 1998; Delta T after Espenak and Meeus, 2006); within 0.05 degree of a modern ephemeris on the study dates.'));
+  }
+
+  var GCAT_CREDIT = 'Data from GCAT (J. McDowell, planet4589.org/space/gcat), CC BY 4.0.';
+  var GFZ_CREDIT = 'Kp and Ap: GFZ Helmholtz Centre for Geosciences, Geomagnetic Observatory Niemegk, CC BY 4.0; Matzka and others (2021), doi 10.5880/Kp.0001.';
+  var SPMN_CREDIT = 'Listado de Bólidos de la Red Española de Investigación sobre Bólidos y Meteoritos del CSIC (Red SPMN-CSIC, coordinated from the Instituto de Ciencias del Espacio, CSIC-IEEC)';
+  var EN_CREDIT = 'European Fireball Network, Meteor physics group Ondřejov, Astronomical Institute of the Czech Academy of Sciences, exceptional fireballs list, CC BY 4.0';
+  var AIRPORT_CREDIT = 'Airport data from OurAirports (ourairports.com), public domain.';
+  function kpStrip(parent, vals, date) {
+    var fig = add(parent, el('figure', 'chart d-kp'));
+    var W = 240, H = 90, bw = 26;
+    var s = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': 'd-kp-t' });
+    fig.appendChild(s);
+    s.appendChild(svgEl('title', { id: 'd-kp-t' }, 'Kp for each 3 hours of ' + date + ' UTC: ' + vals.map(function (v) { return finite(v) ? v.toFixed(1) : 'not given'; }).join(', ')));
+    s.appendChild(svgEl('line', { x1: 10, y1: 70, x2: 10 + 8 * (bw + 2), y2: 70, 'class': 'd-kp-axis' }));
+    vals.forEach(function (v, i) {
+      var x = 12 + i * (bw + 2);
+      if (finite(v)) { var h = v / 9 * 60; s.appendChild(svgEl('rect', { x: x, y: (70 - h).toFixed(1), width: bw, height: h.toFixed(1), 'class': 'd-kp-bar' })); }
+      s.appendChild(svgEl('text', { x: x + bw / 2, y: 84, 'text-anchor': 'middle', 'class': 'd-kp-text' }, pad(i * 3, 2)));
+    });
+    add(fig, el('figcaption', null, 'Kp for each 3 hours of the UTC day ' + date + ' (bars to scale, 0 to 9; hours UTC below).'));
   }
 
   function drawEvents(m) {
     var box = els.events, meta = m.meta, L = m.events.launches;
     clear(box);
-    add(box, el('h3', null, 'Launches'));
-    if (L.status !== 'held') { add(box, el('p', 'empty', L.note)); }
+    heading(box, 'h3', 'h-launches', 'Launches');
+    if (L.status !== 'held') { add(box, el('p', 'empty', L.short)); }
     else {
-      var list = L.before.concat(L.day);
-      if (!list.length && !L.month.length && !L.withheld && !L.withheldMonth && !L.beforeUnknown) { add(box, el('p', 'empty', 'No launch is listed on ' + isoDate(m.ms - 86400000) + ' or ' + m.date + '.')); }
+      var list = L.before.concat(L.day).sort(function (a, b) { return (a.km === null ? Infinity : a.km) - (b.km === null ? Infinity : b.km); });
+      if (!list.length && !L.month.length && !L.withheld && !L.withheldMonth && !L.beforeUnknown) { add(box, el('p', 'empty', 'No launch is listed on ' + isoDate(m.ms - DAY_MS) + ' or ' + m.date + '.')); }
       if (L.withheld || L.withheldMonth) {
-        add(box, el('p', 'note', (L.withheld + L.withheldMonth) + ' launch records of these days or this month are not shown here; see the source.'));
+        add(box, el('p', 'note', (L.withheld + L.withheldMonth) + ' launch record' + (L.withheld + L.withheldMonth > 1 ? 's' : '') + ' of these days or this month withheld here; see the source.'));
       }
-      if (list.length) {
-        table(box, ['Date', 'Time, UTC', 'Launch', 'Vehicle', 'Mission', 'Category', 'Outcome', 'Site'], list.map(function (e) {
-          return [e.date, e.time || 'not given', e.id, e.vehicle, e.mission || e.flight || '', e.category || '', e.outcome || '', e.site || ''];
-        }), 'Launches the day before and the day of the moment (UTC days)');
-      }
+      var rowsOf = function (xs) {
+        return xs.map(function (e) {
+          return [e.date, e.time || 'not given', e.id, e.vehicle, e.mission || e.flight || '', e.outcome || '', siteCell(e)];
+        });
+      };
+      var close = list.filter(function (e) { return e.km !== null && e.km <= NEAR_KM; }), far = list.filter(function (e) { return close.indexOf(e) < 0; });
+      var head = ['Date', 'Time, UTC', 'Launch', 'Vehicle', 'Mission', 'Outcome', 'Site (distance, km)'];
+      if (close.length) { table(box, head, rowsOf(close), 'Launches within 1,000 km of the point, the day before and the day of the moment (UTC days)'); }
+      if (far.length) { table(box, head, rowsOf(far), (close.length ? 'Launches elsewhere' : 'No launch within 1,000 km; launches elsewhere') + ', the day before and the day of the moment (UTC days), nearest first'); }
       if (L.month.length) {
         var dm = more(box, L.month.length + (L.month.length === 1 ? ' launch' : ' launches') + ' dated only to the month');
-        table(dm, ['Month', 'Launch', 'Vehicle', 'Site'], L.month.map(function (e) { return [e.date, e.id, e.vehicle, e.site || '']; }),
+        table(dm, ['Month', 'Launch', 'Vehicle', 'Site (distance, km)'], L.month.map(function (e) { return [e.date, e.id, e.vehicle, siteCell(e)]; }),
           'Launches dated only to the month');
       }
-      add(box, el('p', 'note', 'Outcome and site are GCAT abbreviations; the catalogue held here gives no site coordinates.'));
+      add(box, el('p', 'note', 'The outcome is GCAT\'s abbreviation (S success, F failure, and so on). The distance runs from the point to the launch point where GCAT gives the pad, to the site position otherwise (GCAT calls it approximate for a site of many pads), and to where the rocket was released for an air launch.'));
     }
-    sourceLine(box, meta.launch.source);
-    add(box, el('h3', null, 'Re-entries'));
+    sourceLine(box, meta.launch.source, GCAT_CREDIT);
+    heading(box, 'h3', 'h-reentries', 'Re-entries and landings');
     var R = m.events.reentries;
-    add(box, el('p', R.status === 'held' ? null : 'empty', R.status === 'held' ? 'Catalogued objects that re-entered: ' + R.day + ' on ' + R.date +
-      ', ' + (R.before === null ? 'the day before not available' : R.before + ' the day before') + '. The catalogue gives the day only: no time and no ground point.' : R.note));
-    sourceLine(box, meta.reentry.source, 'Counts derived from the catalogue; its records are not copied.');
-    add(box, el('h3', null, 'Geomagnetic index Kp'));
+    if (R.status !== 'held') { add(box, el('p', 'empty', R.short)); }
+    else {
+      if (!R.groups.length && !R.withheld && !R.withheldNear) { add(box, el('p', 'empty', 'No re-entry or landing is listed for ' + isoDate(m.ms - DAY_MS) + ' or ' + m.date + ' in the catalogue held.')); }
+      else if (!R.groups.length) { add(box, el('p', 'empty', 'No re-entry or landing can be shown for ' + isoDate(m.ms - DAY_MS) + ' or ' + m.date + '; the withheld entries below leave this not fully known.')); }
+      else {
+        table(box, ['When (UTC)', 'Object', 'Type', 'Status', 'Place'], R.groups.map(function (g) {
+          var h = g.items[0];
+          return [windowText(h), g.parent ? g.items.length + ' attached to ' + g.parent + ': ' + g.items.map(function (x) { return x.name; }).join(', ') : h.name + (h.piece ? ' (' + h.piece + ')' : ''),
+            h.type, h.statusText, reentryPlace(h)];
+        }), 'Catalogued objects that came down on the day before or the day of the moment, by the catalogue\'s decay time');
+      }
+      if (R.withheld) { add(box, el('p', 'note', R.withheld + ' catalogue entr' + (R.withheld > 1 ? 'ies' : 'y') + ' of these two days withheld here; see the source.')); }
+      if (R.withheldNear) { add(box, el('p', 'note', R.withheldNear + ' catalogue entr' + (R.withheldNear > 1 ? 'ies' : 'y') + ' of a neighbouring day or month withheld here, which may fall within these days; see the source.')); }
+      add(box, el('p', 'note', 'A time is the catalogue\'s decay time for the object, with the precision the catalogue gives; it says nothing about whether anything was visible from the point. A place is given only where the catalogue gives one; objects that came down attached to another are listed together under it.'));
+    }
+    sourceLine(box, meta.reentry.source, GCAT_CREDIT);
+    heading(box, 'h3', 'h-fireballs', 'Fireballs');
+    var F = m.events.fireballs;
+    if (F.status === 'held' || F.list.length) {
+      if (F.status !== 'held') { add(box, el('p', 'empty', F.short + ' Listed elsewhere on these days, for reference:')); }
+      if (!F.list.length) { add(box, el('p', 'empty', 'None listed on ' + isoDate(m.ms - DAY_MS) + ' or ' + m.date + ' by the ' + F.covering.join(' or the ') + '.')); }
+      else {
+        table(box, ['Date', 'Time, UTC', 'Fireball', 'Absolute magnitude', 'Visible from', 'List'], F.list.map(function (f) {
+          return [f.printed + (f.byNumber ? ' (number names ' + f.other + ')' : ''), f.utc ? f.utc + (finite(f.error) ? ' (give or take ' + f.error + ' s)' : '') : (f.precision === 'night' ? 'the night starting that date' : 'not given'),
+            f.src === 'spmn' ? (f.number || '') + (f.origin ? ' (' + f.origin + ')' : '') : (f.title || ''), finite(f.magnitude) ? signed(f.magnitude, 1) : '',
+            f.area || '', f.url ? link(f.url, f.src === 'spmn' ? 'the list page' : 'the list entry') : ''];
+        }), 'Fireballs listed on the day before and the day of the moment', null, [3]);
+      }
+    } else { add(box, el('p', 'empty', F.short)); }
+    add(box, el('p', 'note', 'These lists are regional: the Spanish network covers Spain and the lands and seas around it, and the European Fireball Network list names central Europe\'s brightest. A day with none listed is not evidence that none fell. Origin and regions are the list\'s own Spanish words.'));
+    var fp = add(box, el('p', 'd-src'));
+    if (meta.fireball && meta.fireball.source) {
+      text(fp, 'Source: '); fp.appendChild(rowLink(meta.fireball.source.id, meta.fireball.source.title));
+      text(fp, '. Credit: ' + SPMN_CREDIT + ', '); fp.appendChild(link('https://www.spmn.uji.es/', 'www.spmn.uji.es')); text(fp, '. ');
+    }
+    if (meta.fireball_en && meta.fireball_en.source) {
+      text(fp, 'Source: '); fp.appendChild(rowLink(meta.fireball_en.source.id, meta.fireball_en.source.title));
+      text(fp, '. Credit: ' + EN_CREDIT + ', '); fp.appendChild(link('https://meteor.asu.cas.cz/en/exceptional_fireballs/', 'its list')); text(fp, '.');
+    }
+    if (!fp.firstChild) { text(fp, 'Source: not held.'); }
+    heading(box, 'h3', 'h-kp', 'Geomagnetic index Kp');
     var K = m.events.kp;
     if (K.status === 'held') {
-      table(box, ['3 hours from, UTC', 'Kp'], K.near.map(function (k) { return [isoMinute(k.start).replace('T', ' ').replace('Z', ''), k.value.toFixed(2)]; }),
-        'Kp in the 3 hour intervals within 6 hours of the moment');
-      add(box, el('p', null, 'Highest Kp near the moment: ' + K.max.toFixed(2) + '. Kp is one index for the whole planet; this site does not compute the geomagnetic latitude of the place.'));
+      if (K.day) { kpStrip(box, K.day, m.date); }
+      table(box, ['3 hours from, UTC', 'Kp'], K.near.map(function (k) { return [isoMinute(k.start).replace('T', ' ').replace('Z', ''), k.value.toFixed(2) + (k.prelim ? ' (preliminary)' : '')]; }),
+        'Kp in the 3 hour intervals within 6 hours of the moment', null, [1]);
+      add(box, el('p', null, 'Highest Kp within 6 hours of the moment: ' + K.max.toFixed(2) + (finite(K.ap) ? '; daily Ap ' + K.ap : '') +
+        '. Kp is one index for the whole planet; this site does not compute the geomagnetic latitude of the place.' +
+        (K.prelim ? ' Some values are preliminary and may still change.' : '')));
     } else {
-      add(box, el('p', 'empty', K.note));
+      add(box, el('p', 'empty', K.short));
     }
-    sourceLine(box, meta.kp.source);
+    sourceLine(box, meta.kp.source, GFZ_CREDIT);
+  }
+  function siteCell(e) {
+    var name = e.siteInfo ? (e.siteInfo.name || e.siteInfo.short) : null;
+    var t = (name ? name + ' (' + e.site + ')' : (e.site || 'not given'));
+    return t + (e.km === null ? ': position not given' : ': ' + fmtN(e.km) + ' (' + POINT_WORDS[e.point] + ')');
   }
 
   var WX_NAMES = { cloud: 'Cloud cover, day mean', precip: 'Precipitation, day total',
@@ -970,60 +1418,95 @@
   function drawWeather(m) {
     var box = els.weather, W = m.weather, wp = m.meta.weather && m.meta.weather.product;
     clear(box);
-    if (W.status !== 'held') { add(box, el('p', 'empty', W.note)); }
+    if (W.status !== 'held') { add(box, el('p', 'empty', W.short)); }
     else {
       var rows = [], vals = W.values.values;
       WX_ORDER.forEach(function (k) {
         if (!own(vals, k)) { return; }
         var v = vals[k], u = WX_UNITS[v.unit] || '';
         rows.push([WX_NAMES[k], v.value === null ? 'no value for this day' :
-          (k === 'cloud' || k === 'wind_dir' ? String(Math.round(v.value)) : v.value.toFixed(1)) + (u ? ' ' + u : '')]);
+          (k === 'cloud' || k === 'wind_dir' ? String(Math.round(v.value)) : signed(v.value, 1)) + (u ? ' ' + u : '')]);
       });
       table(box, ['Field', 'Regional daily value'], rows, 'UTC day ' + W.date + ', the 2 degree cell centred on ' +
-        W.values.cell[0] + ', ' + W.values.cell[1]);
+        signed(W.values.cell[0], 0) + ', ' + signed(W.values.cell[1], 0), null, [1]);
       add(box, el('p', 'note', WX_WHAT));
     }
     if (wp) { add(box, el('p', 'd-src', wxCredit(wp))); }
     sourceLine(box, m.meta.weather.source);
   }
 
+  var AIRFIELD_TYPES = { large_airport: 'large airport', medium_airport: 'medium airport', small_airport: 'small airfield',
+    heliport: 'heliport', seaplane_base: 'seaplane base', balloonport: 'balloon port', closed: 'closed field' };
+  function airfieldRows(list) {
+    return list.map(function (a) {
+      var codes = [a.icao, a.iata, a.local].filter(function (x, i, arr) { return x && arr.indexOf(x) === i; }).join(', ');
+      var name = link(airfieldUrl(a.ident), a.name || a.ident);
+      return [name, (a.closed ? 'closed (OurAirports), years not known' : (AIRFIELD_TYPES[a.type] || 'airfield') + ', listed as operating today') +
+        (a.military ? '; name suggests a military field' : ''), fmtN(a.km), codes || a.ident, a.town || ''];
+    });
+  }
   function drawWatch(m) {
     var box = els.watch;
     clear(box);
-    var total = 0, unl = 0;
-    m.watch.forEach(function (n) { total += n.operating.length; unl += n.unlisted; });
+    var total = 0, unl = 0, und = 0;
+    m.watch.forEach(function (n) { total += n.operating.length; unl += n.unlisted; und += n.undated.length; });
+    var A = m.airfields;
     var listed = total + ' listed station' + (total === 1 ? '' : 's') + ' with stated years ' +
-      (total === 1 ? 'was' : 'were') + ' operating in ' + m.year + ' within ' + m.radius + ' km';
+      (total === 1 ? 'was' : 'were') + ' operating in ' + yearText(m.year) + ' within ' + m.radius + ' km';
     var missing = m.missing.tiles ? ' ' + m.missing.tiles + ' station files could not be loaded, so this list is not complete.' : '';
+    var extra = (und ? ' ' + und + ' more list' + (und === 1 ? 's no' : ' no') + ' operating years.' : '');
     if (unl) {
       var nets = m.watch.filter(function (n) { return n.unlisted; });
-      add(box, el('p', null, 'About ' + (total + unl) + ' held stations were operating near this point: ' + unl + ' in the 1 degree ' +
-        'squares reaching within ' + m.radius + ' km at some time in ' + decadeText(m.year) + ' (' +
-        nets.map(function (n) { return n.net.title + ' ' + n.unlisted; }).join(', ') + '), and ' + listed + '.' + missing));
+      add(box, el('p', null, listed + '; about ' + unl + ' more held stations in the 1 degree squares reaching within ' + m.radius +
+        ' km were operating at some time in ' + decadeText(m.year) + ' (' +
+        nets.map(function (n) { return n.net.title + ' ' + n.unlisted; }).join(', ') + ').' + extra + missing));
       var why = add(box, el('p', null, UNLISTED_WHY + ' The archives: '));
       nets.forEach(function (n, k) {
-        if (k) { why.appendChild(document.createTextNode(k === nets.length - 1 ? ' and ' : ', ')); }
+        if (k) { text(why, k === nets.length - 1 ? ' and ' : ', '); }
         why.appendChild(n.net.row_id ? rowLink(n.net.row_id, n.net.title) : document.createTextNode(n.net.title));
       });
-      why.appendChild(document.createTextNode('.'));
+      text(why, '.');
     } else {
-      add(box, el('p', null, listed + '.' + missing));
+      add(box, el('p', null, listed + '.' + extra + missing));
     }
     m.watch.forEach(function (n) {
       if (!n.operating.length && !n.undated.length) { return; }
       var h = add(box, el('h3'));
       h.appendChild(n.net.row_id ? rowLink(n.net.row_id, n.net.title) : document.createTextNode(n.net.title));
       add(box, el('p', 'd-src', 'Licence ' + licenceText(n.net.licence_verdict, n.net.licence_label) + '. ' +
-        (n.net.dated ? n.operating.length + ' operating in ' + m.year + (n.closed ? ', ' + n.closed + ' others nearby outside their years' : '') + '.'
-          : 'The list gives no operating years: ' + n.undated.length + ' nearby, status in ' + m.year + ' not known.') +
+        (n.net.dated ? n.operating.length + ' operating in ' + yearText(m.year) + (n.closed ? ', ' + n.closed + ' others within ' + m.radius + ' km outside their years' : '') + '.'
+          : 'The list gives no operating years: ' + n.undated.length + ' within ' + m.radius + ' km, status in ' + yearText(m.year) + ' not known.') +
         (n.net.federal_only ? ' Only the stations run by US federal agencies (the National Weather Service, the FAA and the US military) are listed; the others are linked through the source.' : '')));
       var list = n.operating.length ? n.operating : n.undated;
-      var target = list.length > 12 ? more(box, 'List the ' + list.length + ' stations') : box;
-      table(target, ['Name', 'Identifier', 'Distance, km', 'Years', 'Measures'], list.map(function (s) {
-        return [s.name, s.id, s.km.toFixed(0), finite(s.first) ? s.first + ' to ' + s.last : 'not given',
-          s.measures.join(', ') + (s.type ? ' (' + s.type.replace(/_/g, ' ') + ')' : '')];
-      }), 'Stations of ' + n.net.title);
+      var render = function (target, xs) {
+        table(target, ['Name', 'Identifier', 'Distance, km', 'Years', 'Measures'], xs.map(function (s) {
+          return [s.name, s.id, fmtN(s.km), finite(s.first) ? s.first + ' to ' + s.last : 'not given',
+            s.measures.join(', ') + (s.type ? ' (' + s.type.replace(/_/g, ' ') + ')' : '')];
+        }), 'Stations of ' + n.net.title, null, [2]);
+      };
+      if (list.length > 12) { lazyFold(box, 'List the ' + list.length + ' stations', function (d) { paged(d, list, render, 'stations'); }); }
+      else { render(box, list); }
     });
+    heading(box, 'h3', 'h-airfields', 'Airfields');
+    if (!A) { add(box, el('p', 'empty', 'The airfield list is not held in this edition.')); return; }
+    if (m.missing.airfields) { add(box, el('p', 'empty', FAILED)); }
+    if (A.within.length) {
+      add(box, el('p', null, A.within.length + ' airfield' + (A.within.length === 1 ? '' : 's') + ' of the present-day OurAirports list lie within ' +
+        m.radius + ' km, ' + A.closed + ' of them marked closed. The list is of today: it does not say whether a field existed in ' + yearText(m.year) + '.'));
+      var renderA = function (target, xs) {
+        table(target, ['Airfield', 'Status in the list', 'Distance, km', 'Identifiers', 'Place'], airfieldRows(xs), 'Airfields within ' + m.radius + ' km, nearest first', null, [2]);
+      };
+      if (A.within.length > 12) { renderA(box, A.within.slice(0, 5)); lazyFold(box, 'List all ' + A.within.length + ' airfields', function (d) { paged(d, A.within, renderA, 'airfields'); }); }
+      else { renderA(box, A.within); }
+    } else if (!m.missing.airfields) {
+      add(box, el('p', 'empty', 'No airfield of the OurAirports list lies within ' + m.radius + ' km.' +
+        (A.nearest && A.nearest.length ? ' The nearest:' : '')));
+      if (A.nearest && A.nearest.length) {
+        table(box, ['Airfield', 'Status in the list', 'Distance, km', 'Identifiers', 'Place'], airfieldRows(A.nearest), 'The nearest airfields', null, [2]);
+      }
+    }
+    if (A.withheld) { add(box, el('p', 'note', A.withheld === 1 ? 'One additional airfield entry in this area is unavailable.' : A.withheld + ' additional airfield entries in this area are unavailable.')); }
+    add(box, el('p', 'd-src', AIRPORT_CREDIT + ' A closed field is marked so by OurAirports; the kind of field it was and its years are not in the list. A name that suggests a military field is marked; the list itself does not say.'));
   }
 
   function drawSources(m) {
@@ -1032,79 +1515,89 @@
     var names = m.place.countries.map(function (c) { return (meta.country_names[c] || c) + ' (' + c + ')'; });
     add(box, el('p', null, 'Region of the point: ' + (m.place.unavailable ? 'place lookup not available' :
       (names.length ? names.join(', ') : 'no country found')) +
-      (m.place.ring ? ', from the nearest airfields about ' + m.place.ring + (m.place.ring === 1 ? ' degree away' : ' degrees away') : '') +
+      (m.place.ring ? ', from the closest airfields, about ' + m.place.ring + (m.place.ring === 1 ? ' degree away' : ' degrees away') : '') +
       '; with ' + m.keys.filter(function (k) { return k.indexOf('r-') === 0; }).map(function (k) { return k.slice(2); }).join(', ') +
-      ' and world-wide sources. ' + S.counts.covers + ' sources state years covering ' + m.year + '; ' + S.linked +
-      ' have a tested link to their own record for this date or place.'));
-    add(box, el('p', 'd-src', 'Country from the airfields of the OurAirports list in the same 1 degree square (or the nearest ones).'));
-    function group(parent, groups) {
-      groups.forEach(function (g) {
-        add(parent, el('h3', null, g.kind.charAt(0).toUpperCase() + g.kind.slice(1) + ' (' + g.rows.length + ')'));
-        var ul = add(parent, el('ul', 'd-list'));
-        /* a long group shows its first rows (those with a tested link come first) and the rest on request, so a region
-           with thousands of sources stays quick to open */
-        var first = g.rows.length > GROUP_MOST + 10 ? g.rows.slice(0, GROUP_MOST) : g.rows;
-        if (first.length < g.rows.length) {
-          var wrap = add(parent, el('p', 'more-wrap'));
-          var btn = add(wrap, el('button', null, 'Show the other ' + fmtN(g.rows.length - first.length) + ' sources'));
-          btn.type = 'button';
-          btn.addEventListener('click', function () {
-            g.rows.slice(first.length).forEach(item);
-            if (wrap.parentNode) { wrap.parentNode.removeChild(wrap); }
-          });
-        }
-        first.forEach(item);
-        function item(e) {
-          var li = add(ul, el('li'));
-          li.appendChild(rowLink(e.id, e.title));
-          /* every place the row states, the one this point matched in bold, so the row reads as filed where it says */
-          var line = add(li, el('div', 'deed-line'));
-          line.appendChild(document.createTextNode(spanText(e.start, e.end) + '; ' + ((e.places.length || e.via.length) > 1 ? 'places ' : 'place ')));
-          var shown = e.places.length ? e.places : e.via;
-          shown.forEach(function (pl, k) {
-            if (k) { line.appendChild(document.createTextNode(', ')); }
-            if (e.via.indexOf(pl) >= 0 || (e.region && e.region === pl)) { add(line, el('strong', 'd-place-match', pl)); }
-            else { line.appendChild(document.createTextNode(pl)); }
-          });
-          e.via.forEach(function (v) {
-            if (shown.indexOf(v) < 0) { line.appendChild(document.createTextNode(' (matched as ')); add(line, el('strong', 'd-place-match', v)); line.appendChild(document.createTextNode(')')); }
-          });
-          line.appendChild(document.createTextNode('; access ' + (e.access || 'unknown') + '; licence ' + licenceText(e.verdict, e.licence)));
-          e.links.forEach(function (l) {
-            var q = add(li, el('div', 'deed-terms'));
-            q.appendChild(link(l.url, 'Open: ' + l.label));
-            q.appendChild(document.createTextNode(' (tested link, filled for ' + m.date + ')'));
-          });
-          if (!e.links.length) {
-            var sp = link(e.url, 'Source page');
-            if (sp.setAttribute && sp.tagName === 'A') { sp.setAttribute('aria-label', 'Source page: ' + e.title); }
-            add(li, el('div', 'deed-terms')).appendChild(sp);
-          }
-          e.stations.forEach(function (st) {
-            add(li, el('div', 'deed-terms', 'A record link (' + st.label + ') needs a station: ' + st.note));
-          });
+      ' and world-wide sources. ' + fmtN(S.counts.covers) + ' sources state years covering ' + yearText(m.year) + ', ' +
+      fmtN(S.counts.partial) + ' state only a start or an end, ' + fmtN(S.counts.undated) + ' state no years; ' + fmtN(S.linked) +
+      ' have a tested link to their own record for this date or place. Within each group: a tested link first, then the closest fit of place (a part of a country, a country, a continent, a hemisphere, the world), then the narrowest span.'));
+    add(box, el('p', 'd-src', 'Country from the airfields of the OurAirports list in the same 1 degree square (or the closest ones).'));
+    function render(ul) {
+      return function (target, rows) {
+        var list = add(target, el('ul', 'd-list'));
+        rows.forEach(function (e) { item(list, e); });
+      };
+    }
+    function item(ul, e) {
+      var li = add(ul, el('li'));
+      li.appendChild(rowLink(e.id, e.title));
+      /* every place the row states, the one this point matched in bold, so the row reads as filed where it says */
+      var line = add(li, el('div', 'deed-line'));
+      text(line, spanText(e.start, e.end) + '; ' + ((e.places.length || e.via.length) > 1 ? 'places ' : 'place '));
+      var shown = e.places.length ? e.places : e.via;
+      shown.forEach(function (pl, k) {
+        if (k) { text(line, ', '); }
+        if (e.via.indexOf(pl) >= 0 || (e.region && e.region === pl)) { add(line, el('strong', 'd-place-match', pl)); }
+        else { text(line, pl); }
+      });
+      e.via.forEach(function (v) {
+        if (shown.indexOf(v) < 0) { text(line, ' (matched as '); add(line, el('strong', 'd-place-match', v)); text(line, ')'); }
+      });
+      text(line, '; access ' + (e.access || 'unknown') + '; licence ' + licenceText(e.verdict, e.licence));
+      e.links.forEach(function (l) {
+        var q = add(li, el('div', 'deed-terms'));
+        q.appendChild(link(l.url, 'Open: ' + l.label));
+        text(q, ' (tested link, filled for ' + m.date + ')');
+      });
+      if (!e.links.length) {
+        var sp = link(e.url, 'Source page');
+        if (sp.setAttribute && sp.tagName === 'A') { sp.setAttribute('aria-label', 'Source page: ' + e.title); }
+        add(li, el('div', 'deed-terms')).appendChild(sp);
+      }
+      e.stations.forEach(function (st) {
+        add(li, el('div', 'deed-terms', 'A record link (' + st.label + ') needs a station: ' + st.note));
+      });
+    }
+    /* the groups of one block: the first group open (tier B where there is one), every later group in a fold built when
+       it is first opened, each long group in pages */
+    function block(parent, groups, tag, openFirst) {
+      groups.forEach(function (g, k) {
+        var title = g.kind.charAt(0).toUpperCase() + g.kind.slice(1) + ' (' + fmtN(g.rows.length) + ')';
+        if (openFirst && k === 0) {
+          add(parent, el(tag, null, title));
+          paged(parent, g.rows, render(), 'sources');
+        } else {
+          var d = lazyFold(parent, title, function (target) { paged(target, g.rows, render(), 'sources'); });
+          d.className = 'd-more d-group';
         }
       });
     }
     if (m.missing.regions) { add(box, el('p', 'empty', m.missing.regions + ' region files could not be loaded; this list is not complete.')); }
     /* no absence while a region file or the place lookup failed: the list is only incomplete then */
-    if (S.counts.covers) { group(box, S.covers); } else if (!m.missing.regions && !m.place.unavailable) { add(box, el('p', 'empty', 'No source here states years covering ' + m.year + '.')); }
-    if (S.counts.partial) { group(more(box, S.counts.partial + ' sources state only a start or an end consistent with ' + m.year), S.partial); }
-    if (S.counts.undated) { group(more(box, S.counts.undated + ' sources for the region state no years'), S.undated); }
+    heading(box, 'h3', 'h-covering', 'Sources stating years that cover ' + yearText(m.year) + ' (' + fmtN(S.counts.covers) + ')');
+    if (S.counts.covers) { block(box, S.covers, 'h4', true); } else if (!m.missing.regions && !m.place.unavailable) { add(box, el('p', 'empty', 'No source here states years covering ' + yearText(m.year) + '.')); }
+    if (S.counts.partial) {
+      heading(box, 'h3', 'h-partial', 'Sources stating only a start or an end consistent with ' + yearText(m.year) + ' (' + fmtN(S.counts.partial) + ')');
+      block(box, S.partial, 'h4', false);
+    }
+    if (S.counts.undated) {
+      heading(box, 'h3', 'h-undated', 'Sources for the region stating no years (' + fmtN(S.counts.undated) + ')');
+      block(box, S.undated, 'h4', false);
+    }
   }
 
+  var STATE_TEXT = { present: 'in the held records', 'not found': 'not found in the held records', uncertain: 'not fully known',
+    failed: 'could not load', 'no data': 'not held' };
   function drawEnvelope(m) {
     var box = els.envelope;
     clear(box);
-    add(box, el('p', null, 'Known-cause candidates present in the held records near the moment: what was in the sky or in the records that a later test could weigh. Each line gives what the records hold and where from.'));
+    add(box, el('p', null, 'Known-cause candidates present in the held records within an hour of the moment (the sky) or in the 24 hours before it (launches, re-entries and fireballs): what was in the sky or in the records that a later test could weigh. Each line gives what the records hold and where from.'));
     add(box, el('p', 'caution', 'No verdict is computed for any account in this version: this is context only, and no candidate here is tested against any account. A line marked not found in the held records means only that the records held here, for the span stated, do not show it.'));
     var ul = add(box, el('ul', 'd-check'));
     m.envelope.forEach(function (it) {
       var li = add(ul, el('li'));
-      var stn = add(li, el('span', 'd-state', it.status === 'present' ? 'in the held records' : (it.status === 'not seen' ? 'not found in the held records' :
-        (it.status === 'uncertain' ? 'not fully known' : 'not held'))));
-      stn.setAttribute('data-s', it.status === 'present' ? 'present' : (it.status === 'not seen' ? 'absent' : 'none'));
-      li.appendChild(document.createTextNode(' '));
+      var stn = add(li, el('span', 'd-state', STATE_TEXT[it.status] || 'not held'));
+      stn.setAttribute('data-s', it.status === 'present' ? 'present' : (it.status === 'not found' ? 'absent' : (it.status === 'failed' ? 'failed' : 'none')));
+      text(li, ' ');
       add(li, el('strong', null, it.item));
       add(li, el('div', null, it.value));
       if (it.source && it.source.row) { sourceLine(li, it.source.row); }
@@ -1121,14 +1614,33 @@
 
   function readState() {
     var lat = parseFloat(els.lat.value), lon = parseFloat(els.lon.value), r = parseInt(els.radius.value, 10);
-    var d = els.date.value, t = els.time.value || '00:00';
-    return { lat: lat, lon: lon, time: d + 'T' + t.slice(0, 5), radius: [25, 50, 100, 200].indexOf(r) >= 0 ? r : 100 };
+    var d = els.date.value, t = els.time.value || '';   /* a blank time is refused, never read as midnight */
+    return { lat: lat, lon: lon, date: d, clock: t, time: d + 'T' + t.slice(0, 5), radius: [25, 50, 100, 200].indexOf(r) >= 0 ? r : 100 };
   }
   function setMark(lat, lon) {
     if (!els.mark || !finite(lat) || !finite(lon)) { return; }
     els.mark.setAttribute('cx', (lon + 180).toFixed(2));
     els.mark.setAttribute('cy', (90 - lat).toFixed(2));
     els.mark.setAttribute('visibility', 'visible');
+  }
+  /* the list shows the preset whose coordinates (and moment, for a study plate) are those in the fields, else Custom
+     coordinates */
+  function matchPreset() {
+    if (!els.place || !els.place.options) { return; }
+    var lat = parseFloat(els.lat.value), lon = parseFloat(els.lon.value), t = els.date.value + 'T' + (els.time.value || '').slice(0, 5) + 'Z';
+    var best = -1, custom = -1;
+    for (var i = 0; i < els.place.options.length; i++) {
+      var o = els.place.options[i];
+      if (o.value === 'custom') { custom = i; continue; }
+      if (!o.value || !finite(lat) || !finite(lon)) { continue; }
+      var olat = parseFloat(o.getAttribute('data-lat')), olon = parseFloat(o.getAttribute('data-lon')), ot = o.getAttribute('data-time');
+      if (Math.abs(olat - lat) < 5e-5 && Math.abs(olon - lon) < 5e-5) {
+        if (ot && ot === t) { best = i; break; }
+        if (best < 0 && !ot) { best = i; }
+      }
+    }
+    var k = best >= 0 ? best : (finite(lat) || finite(lon) ? custom : 0);
+    if (k >= 0) { els.place.selectedIndex = k; }
   }
   function setInputs(lat, lon, time) {
     if (finite(lat)) { els.lat.value = String(Math.round(lat * 10000) / 10000); }
@@ -1138,39 +1650,71 @@
       if (m) { els.date.value = m[1]; els.time.value = m[2]; }
     }
     setMark(parseFloat(els.lat.value), parseFloat(els.lon.value));
+    matchPreset();
   }
-  /* the dossier at a glance: the place and moment, and for each section whether its records were computed, held, not
-     held or could not be loaded, each a link to its section */
-  function drawSummary(m) {
+  var SECTIONS = { sky: 'h-sky', launches: 'h-launches', reentries: 'h-reentries', fireballs: 'h-fireballs', kp: 'h-kp',
+    weather: 'h-weather', watch: 'h-watch', airfields: 'h-airfields', sources: 'h-sources', envelope: 'h-envelope', gaps: 'h-gaps' };
+  function stateHash(st, m) { return '#lat=' + st.lat + '&lon=' + st.lon + '&t=' + m.time + '&r=' + st.radius; }
+  var current = null;   /* the address of the dossier on the page, without a section */
+  /* scroll to a section and give it the focus, without computing the dossier again */
+  function focusSection(name) {
+    var h = own(SECTIONS, name) ? $(SECTIONS[name]) : null;
+    if (!h) { return false; }
+    var still = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof h.focus === 'function') { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+    if (h.scrollIntoView) { try { h.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); } catch (e) { h.scrollIntoView(true); } }
+    return true;
+  }
+  /* the dossier at a glance: the place and moment, and for each layer whether its records were computed, held, not held
+     or could not be loaded, each a link to its section that keeps the place and moment in the address */
+  function drawSummary(m, st) {
     if (!els.summaryList) { return; }
     clear(els.summaryList);
-    els.summaryWhat.textContent = placeText(m.lat, m.lon) + ', ' + m.time.replace('T', ' ').replace('Z', ' UTC') + ' (' + dayText(m.ms) + '); stations within ' + m.radius + ' km.';
-    function state(st) { return st === 'held' ? 'held' : (st === 'unavailable' ? 'could not load' : 'not held'); }
-    function cls(st) { return st === 'held' ? 'held' : (st === 'unavailable' ? 'failed' : 'none'); }
-    var E = m.events, op = 0;
-    m.watch.forEach(function (n) { op += n.operating.length + n.undated.length; });
+    els.summaryWhat.textContent = placeText(m.lat, m.lon) + ', ' + m.time.replace('T', ' ').replace('Z', ' UTC') + ' (' + dayText(m.ms) +
+      '; ' + solarText(m.ms, m.lon) + ' local mean solar time); stations and airfields within ' + m.radius + ' km.';
+    function state(s) { return s === 'held' ? 'held' : (s === 'unavailable' ? 'could not load' : 'not held for this date'); }
+    function cls(s) { return s === 'held' ? 'held' : (s === 'unavailable' ? 'failed' : 'none'); }
+    var E = m.events, op = 0, und = 0;
+    m.watch.forEach(function (n) { op += n.operating.length; und += n.undated.length; });
+    var A = m.airfields;
+    var watchText = m.missing.tiles || m.missing.airfields ? 'could not load in full' : fmtN(op) + ' dated station' + (op === 1 ? '' : 's') +
+      ' operating in ' + yearText(m.year) + (und ? ', ' + fmtN(und) + ' with no stated years' : '') +
+      (A ? '; ' + fmtN(A.within.length) + ' airfield' + (A.within.length === 1 ? '' : 's') + ' listed today (no years)' : '');
+    var S = m.sources.counts;
     var items = [
-      ['h-sky', 'The sky', 'computed', 'computed'],
-      ['h-events', 'Launches', state(E.launches.status), cls(E.launches.status)],
-      ['h-events', 'Re-entries', state(E.reentries.status), cls(E.reentries.status)],
-      ['h-events', 'Geomagnetic index Kp', state(E.kp.status), cls(E.kp.status)],
-      ['h-weather', 'Weather', state(m.weather.status), cls(m.weather.status)],
-      ['h-watch', 'Stations operating', m.missing.tiles ? 'could not load in full' : (op ? fmtN(op) + ' listed' : 'none listed'), m.missing.tiles ? 'failed' : (op ? 'held' : 'none')],
-      ['h-sources', 'Sources for the region and year', m.missing.regions ? 'could not load in full' : fmtN(m.sources.counts.covers + m.sources.counts.partial + m.sources.counts.undated) + ' listed', m.missing.regions ? 'failed' : 'held'],
-      ['h-envelope', 'Known-cause candidates (context only)', m.envelope.filter(function (x) { return x.status === 'present'; }).length + ' of ' + m.envelope.length + ' in the held records', 'none'],
-      ['h-gaps', 'Gaps', fmtN(m.gaps.length) + ' stated', 'none']
+      ['sky', 'The sky', 'computed', 'computed'],
+      ['launches', 'Launches', state(E.launches.status), cls(E.launches.status)],
+      ['reentries', 'Re-entries and landings', state(E.reentries.status), cls(E.reentries.status)],
+      ['fireballs', 'Fireballs (regional lists)', E.fireballs.status === 'held' ? 'held for this region' : state(E.fireballs.status), cls(E.fireballs.status)],
+      ['kp', 'Geomagnetic index Kp', state(E.kp.status), cls(E.kp.status)],
+      ['weather', 'Weather', state(m.weather.status), cls(m.weather.status)],
+      ['watch', 'Stations and airfields', watchText, m.missing.tiles || m.missing.airfields ? 'failed' : (op || und || (A && A.within.length) ? 'held' : 'none')],
+      ['sources', 'Sources for the region and year', m.missing.regions || m.place.unavailable ? 'could not load in full' :
+        fmtN(S.covers) + ' covering ' + yearText(m.year) + ', ' + fmtN(S.partial) + ' partly dated, ' + fmtN(S.undated) + ' with no years stated',
+        m.missing.regions || m.place.unavailable ? 'failed' : 'held'],
+      ['envelope', 'Known-cause candidates (context only)', 'a checklist of ' + m.envelope.length + ' layers', 'none'],
+      ['gaps', 'Gaps', fmtN(m.gaps.length) + ' stated', 'none']
     ];
+    if (m.place.unavailable) { items.splice(7, 0, ['sources', 'Place lookup', 'could not load', 'failed']); }
+    var base = st ? stateHash(st, m) : '';
     items.forEach(function (it) {
       var li = add(els.summaryList, el('li'));
       var a = add(li, el('a', null, it[1]));
-      a.href = '#' + it[0];
-      var st = add(li, el('span', 'd-state', it[2]));
-      st.setAttribute('data-s', it[3]);
+      a.href = base + '&section=' + it[0];
+      a.addEventListener('click', function (ev) {
+        if (ev && ev.preventDefault) { ev.preventDefault(); }
+        try { root.history.replaceState(null, '', base + '&section=' + it[0]); } catch (e) { /* not allowed */ }
+        lastHash = root.location.hash || lastHash;
+        focusSection(it[0]);
+      });
+      var s = add(li, el('span', 'd-state', it[2]));
+      s.setAttribute('data-s', it[3]);
     });
   }
-  /* after a run, focus the summary and bring it into view (no animation when the reader asks for reduced motion), so on
-     a phone the result is seen at once */
-  function reveal() {
+  /* after a run, focus the summary (or the section the address names) and bring it into view (no animation when the
+     reader asks for reduced motion), so on a phone the result is seen at once */
+  function reveal(section) {
+    if (section && focusSection(section)) { return; }
     var still = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var target = els.summary || els.status;
     if (typeof target.focus === 'function') {
@@ -1190,19 +1734,19 @@
   function validate(st) {
     var bad = null;
     var latOk = finite(st.lat) && st.lat >= -90 && st.lat <= 90, lonOk = finite(st.lon) && st.lon >= -180 && st.lon <= 180;
-    var ms = parseMoment(st.time), y = ms === null ? null : new Date(ms).getUTCFullYear();
-    var dateOk = ms !== null && y >= 1000 && y <= 2100;
-    var timeOk = !els.time.value || /^\d\d:\d\d(?::\d\d)?$/.test(els.time.value);
+    var dms = parseMoment(st.date), y = dms === null ? null : new Date(dms).getUTCFullYear();
+    var dateOk = dms !== null && y >= 1000 && y <= 2100;
+    var timeOk = /^([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(st.clock || '');
     fieldError(els.lat, latOk ? null : 'A latitude from -90 to 90.');
     fieldError(els.lon, lonOk ? null : 'A longitude from -180 to 180.');
     fieldError(els.date, dateOk ? null : 'A date from the year 1000 to 2100.');
-    fieldError(els.time, timeOk ? null : 'A time as hours and minutes, UTC.');
+    fieldError(els.time, timeOk ? null : (st.clock ? 'A time as hours and minutes, UTC.' : 'Enter a time in UTC.'));
     if (!latOk) { bad = els.lat; } else if (!lonOk) { bad = els.lon; } else if (!dateOk) { bad = els.date; } else if (!timeOk) { bad = els.time; }
     return bad;
   }
   var busy = 0;
   function retire() { if (els.out && !els.out.hidden) { els.out.className = 'stale'; els.out.setAttribute('aria-busy', 'true'); } }
-  function run() {
+  function run(section) {
     var n = ++busy;   /* counted first: an earlier dossier still on its way is never drawn over a newer request */
     var st = readState();
     var bad = validate(st);
@@ -1215,19 +1759,24 @@
     setMark(st.lat, st.lon);
     retire();
     els.status.textContent = 'Gathering the dossier.';
+    gone = false;
     dossier(st, io).then(function (m) {
       if (n !== busy) { return; }
-      drawSky(m); drawEvents(m); drawWeather(m); drawWatch(m); drawSources(m); drawEnvelope(m); drawGaps(m); drawSummary(m);
+      drawSky(m); drawEvents(m); drawWeather(m); drawWatch(m); drawSources(m); drawEnvelope(m); drawGaps(m); drawSummary(m, st);
       els.out.className = ''; if (els.out.removeAttribute) { els.out.removeAttribute('aria-busy'); }
       els.out.hidden = false;
-      els.status.textContent = 'Dossier for ' + placeText(st.lat, st.lon) + ' at ' + m.time.replace('T', ' ').replace('Z', ' UTC') + '.';
-      try { root.history.replaceState(null, '', '#lat=' + st.lat + '&lon=' + st.lon + '&t=' + m.time + '&r=' + st.radius); } catch (e) { /* not allowed */ }
+      var where = placeText(st.lat, st.lon) + ' at ' + m.time.replace('T', ' ').replace('Z', ' UTC');
+      els.status.textContent = 'Dossier for ' + where + '.' + (gone ? ' Some files of this edition are no longer on the site: reload the page for the current edition.' : '');
+      document.title = where + ' · ' + BASE_TITLE;
+      current = stateHash(st, m);
+      try { root.history.replaceState(null, '', current + (section ? '&section=' + section : '')); } catch (e) { /* not allowed */ }
       lastHash = root.location.hash || '';
-      reveal();
+      reveal(section);
     }).catch(function () {
       if (n === busy) {
         els.out.hidden = true;
-        els.status.textContent = 'The dossier could not be put together from the files of this site.';
+        els.status.textContent = gone ? 'This page belongs to an earlier edition whose files are no longer on the site: reload the page.'
+          : 'The dossier could not be put together from the files of this site.';
       }
     });
   }
@@ -1238,9 +1787,10 @@
   }
   els.place.addEventListener('change', function () {
     var o = els.place.options[els.place.selectedIndex];
-    if (!o || !o.value) { return; }
+    if (!o || !o.value || o.value === 'custom') { return; }
     setInputs(parseFloat(o.getAttribute('data-lat')), parseFloat(o.getAttribute('data-lon')), o.getAttribute('data-time'));
   });
+  [els.lat, els.lon].forEach(function (f) { if (f && f.addEventListener) { f.addEventListener('input', function () { setMark(parseFloat(els.lat.value), parseFloat(els.lon.value)); matchPreset(); }); } });
   Array.prototype.forEach.call(document.querySelectorAll('button.d-case'), function (b) {
     b.addEventListener('click', function () {
       setInputs(parseFloat(b.getAttribute('data-lat')), parseFloat(b.getAttribute('data-lon')), b.getAttribute('data-time'));
@@ -1255,16 +1805,21 @@
       setInputs(Math.max(-90, Math.min(90, lat)), Math.max(-180, Math.min(180, lon)), null);
     });
   }
-  /* the address carries the place and moment; a changed address (typed, or Back) runs the dossier again */
+  /* the address carries the place and moment (and a section); a changed place or moment (typed, or Back) runs the
+     dossier again, a changed section only moves to it */
   var lastHash = null;
+  var HASH = /^#(lat=(-?\d{1,2}(?:\.\d{1,6})?)&lon=(-?\d{1,3}(?:\.\d{1,6})?)&t=(\d{4}-\d\d-\d\dT\d\d:\d\dZ)(?:&r=(\d{1,4}))?)(?:&section=([a-z]{2,12}))?$/;
   function fromHash() {
     var hs = root.location.hash || '';
-    var h = /^#lat=(-?\d{1,2}(?:\.\d{1,6})?)&lon=(-?\d{1,3}(?:\.\d{1,6})?)&t=(\d{4}-\d\d-\d\dT\d\d:\d\dZ)(?:&r=(\d{1,4}))?$/.exec(hs);
+    var h = HASH.exec(hs);
     if (!h) { return false; }
-    setInputs(Number(h[1]), Number(h[2]), h[3]);
-    if (h[4] && [25, 50, 100, 200].indexOf(+h[4]) >= 0) { els.radius.value = h[4]; }
+    var section = h[6] && own(SECTIONS, h[6]) ? h[6] : null;
     lastHash = hs;
-    run();
+    var key = '#' + h[1] + (h[5] ? '' : '&r=' + (els.radius.value || '100'));
+    if (current && current === key) { if (section) { focusSection(section); } return true; }
+    setInputs(Number(h[2]), Number(h[3]), h[4]);
+    if (h[5] && [25, 50, 100, 200].indexOf(+h[5]) >= 0) { els.radius.value = h[5]; }
+    run(section);
     return true;
   }
   if (root.addEventListener) {
