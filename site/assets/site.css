@@ -259,6 +259,9 @@ details.period[open] > summary { border-bottom: 1px solid var(--hair); }
   .plate-mark { margin: 0.2rem 0 0.8rem; }
   .control-order { grid-column: 1 / -1; }
   .control-order select { min-width: 0; width: 100%; }
+  .lede { font-size: 1.05rem; }
+  .controls { gap: 0.5rem 1rem; padding: 0.7rem 0.8rem; }
+  .controls .help { font-size: 0.9rem; }
   .sky-pair { grid-template-columns: minmax(0, 1fr); }
   .field-def, .deed-field, .kv { grid-template-columns: 1fr; }
   .doors-3, .doors-2 { grid-template-columns: 1fr; }
@@ -330,6 +333,17 @@ details.d-more > summary { cursor: pointer; color: var(--blue); }
 .d-wide { grid-column: 1 / -1; }
 .d-submit { align-self: end; }
 @media (max-width: 22rem) { .d-pair { grid-template-columns: minmax(0, 1fr); } }
+/* the form in three groups (coordinates, date and time, radius and button), each group at least 24rem wide where the page
+   allows, so a date and a time show their whole value (the year above all); labels in plain case on one or two lines */
+.dossier-controls { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.dossier-controls .control label { font-variant-caps: normal; letter-spacing: normal; line-height: 1.3; }
+.dossier-controls input[type="date"], .dossier-controls input[type="time"] { min-width: min(100%, 11rem); }
+.d-submit button { width: 100%; }
+@media (max-width: 40rem) {
+  .d-lede { font-size: 1rem; margin-bottom: 0.6rem; }
+  .dossier-controls { gap: 0.5rem 0.8rem; padding: 0.7rem 0.8rem; }
+  .dossier-controls .d-pair { gap: 0.4rem 0.8rem; }
+}
 .d-table td.num, .d-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .d-table, .d-summary, .d-sky-head { font-variant-numeric: tabular-nums; }
 .d-pager { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; margin: 0.4rem 0 0.8rem; }

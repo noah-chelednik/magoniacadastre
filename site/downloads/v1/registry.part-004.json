@@ -387114,14 +387114,14 @@
    "population",
    "climate"
   ],
-  "time_start": null,
-  "time_end": null,
+  "time_start": 1671,
+  "time_end": 2005,
   "places": [
    "CH"
   ],
   "language": "de",
   "format": "HTML tables with a search API",
-  "size": null,
+  "size": "51 tables (chapter B)",
   "access_status": "open",
   "access_method": [
    "web"
@@ -387130,7 +387130,7 @@
   "licence_verdict": "open",
   "licence_label": "CC BY-NC-SA 3.0",
   "licence_evidence_url": "https://hsso.ch/",
-  "verified_on": "2026-10-26"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "e3c621428fa5e2a1",

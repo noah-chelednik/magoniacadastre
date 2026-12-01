@@ -51,15 +51,19 @@ Three dates matter, and the site keeps them apart:
 - **open**: usable without an account.
 - **registration**: a free account is needed.
 - **restricted**: access is paid, by request, or limited to some users.
-- **ungettable**: nobody can get it now, for the reason given: offline (the source is gone), paywall, licence_refused, or
-  not_collected.
+- **ungettable**: the source cannot be reached or used through this registry now, for one of four reasons, each given in
+  the row: offline (the source's pages are gone and no copy of them is known), paywall (the records are sold, with no free
+  way in), licence_refused (the source's own terms refuse reuse of its records), or not_collected (a database of accounts
+  kept at its own address, listed so a reader knows it exists and can go to it there, and never collected by this
+  registry, by policy; see below).
 - **unknown**: the source's pages did not say.
 
 The access method lists how the source can be used: api (queries answered by a server), bulk (whole files to download), web
 (pages to read or search) or manual (by visit, letter or request).
 
 **not_collected** marks a small number of well-known databases of accounts that this registry lists, so a reader knows they
-exist, but never collects from, by policy. Their rows carry the name and the address and nothing else.
+exist, but never collects from, by policy. Each is kept at its own address, where a reader can go to it; the row
+carries the name and the address and nothing else.
 
 ## Licence: on what terms the source can be used
 
@@ -86,9 +90,8 @@ region only, never the location of a sacred place.
 
 ## How far the rows can be trusted
 
-The rows have a measured error rate, and it is stated here plainly. Rows chosen at random were read again against their
-sources' pages, field by field. In the most recent of these checks, between 0.26 and 0.48 fields per checked row were found
-wrong: about one wrong field in every two to four rows. The usual faults are a year, a format or a size read too loosely
+The rows have a measured error rate, and it is stated here plainly. In the most recent measure, between 0.26 and 0.48
+fields per row were found wrong against the sources' own pages: about one wrong field in every two to four rows. The usual faults are a year, a format or a size read too loosely
 from the source's pages, or a field left empty that the pages do settle.
 
 Licence verdicts are held to a stricter standard. Among the rows published here, no licence verdict was found contradicted

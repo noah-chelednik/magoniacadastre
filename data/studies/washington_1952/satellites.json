@@ -956,5 +956,7 @@
   ]
  ],
  "decays_per_day": {},
- "decays_source_row_ids": []
+ "decays_source_row_ids": [],
+ "reentries": [],
+ "reentries_source_row_ids": []
 }

@@ -146,5 +146,106 @@
  },
  "decays_source_row_ids": [
   "fd010ee6a4b4f2bd"
+ ],
+ "reentries": [
+  {
+   "date": "1997-03-10",
+   "time_utc": null,
+   "ground_point": false,
+   "precision": "day",
+   "date_uncertain": false,
+   "cospar": "1986-017JY",
+   "name": "EO-21 EVA-1 debris",
+   "object": "component",
+   "event": "re-entered",
+   "source_row_id": "74ae140bc0a3a8b1"
+  },
+  {
+   "date": "1997-03-10",
+   "time_utc": null,
+   "ground_point": false,
+   "precision": "day",
+   "date_uncertain": false,
+   "cospar": "1996-073C",
+   "name": "KB electropitaniya",
+   "object": "component",
+   "event": "re-entered",
+   "source_row_id": "74ae140bc0a3a8b1"
+  },
+  {
+   "date": "1997-03-13",
+   "time_utc": null,
+   "ground_point": false,
+   "precision": "day",
+   "date_uncertain": false,
+   "cospar": "1995-052B",
+   "name": "Kosmos-3M 65-625 Stage 2",
+   "object": "rocket stage",
+   "event": "re-entered",
+   "source_row_id": "74ae140bc0a3a8b1"
+  },
+  {
+   "date": "1997-03-13",
+   "time_utc": null,
+   "ground_point": false,
+   "precision": "day",
+   "date_uncertain": false,
+   "cospar": "1994-029AAT",
+   "name": "deb HAPS",
+   "object": "debris",
+   "event": "re-entered",
+   "source_row_id": "74ae140bc0a3a8b1"
+  },
+  {
+   "date": "1997-03-14",
+   "time_utc": null,
+   "ground_point": false,
+   "precision": "day",
+   "date_uncertain": false,
+   "cospar": "1986-017JP",
+   "name": "EO-20 EVA-1 debris",
+   "object": "component",
+   "event": "re-entered",
+   "source_row_id": "74ae140bc0a3a8b1"
+  },
+  {
+   "date": "1997-03-16",
+   "time_utc": null,
+   "ground_point": false,
+   "precision": "day",
+   "date_uncertain": false,
+   "cospar": "1986-017KJ",
+   "name": "EO-21 EVA-4 debris",
+   "object": "component",
+   "event": "re-entered",
+   "source_row_id": "74ae140bc0a3a8b1"
+  },
+  {
+   "date": "1997-03-17",
+   "time_utc": null,
+   "ground_point": false,
+   "precision": "day",
+   "date_uncertain": false,
+   "cospar": "1996-054B",
+   "name": "Centaur AC-123",
+   "object": "rocket stage",
+   "event": "re-entered",
+   "source_row_id": "74ae140bc0a3a8b1"
+  },
+  {
+   "date": "1997-03-17",
+   "time_utc": null,
+   "ground_point": false,
+   "precision": "day",
+   "date_uncertain": false,
+   "cospar": "1994-029ABN",
+   "name": "deb HAPS",
+   "object": "debris",
+   "event": "re-entered",
+   "source_row_id": "74ae140bc0a3a8b1"
+  }
+ ],
+ "reentries_source_row_ids": [
+  "74ae140bc0a3a8b1"
  ]
 }

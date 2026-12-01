@@ -3735,7 +3735,7 @@
   "licence_verdict": "open",
   "licence_label": "US public domain (17 U.S.C. 105)",
   "licence_evidence_url": "https://www.law.cornell.edu/uscode/text/17/105",
-  "verified_on": "2026-10-27"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "0079513ada562cc4",
@@ -141079,7 +141079,7 @@
   "topics": [
    "ufo"
   ],
-  "time_start": null,
+  "time_start": 2010,
   "time_end": null,
   "places": [
    "FI"
@@ -141095,7 +141095,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://www.ufofinland.fi/",
-  "verified_on": "2026-10-26"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "140ce990612c2f18",
@@ -152272,19 +152272,17 @@
   ],
   "time_start": null,
   "time_end": null,
-  "places": [
-   "Northwest Pacific Ocean"
-  ],
+  "places": [],
   "language": "en",
   "format": null,
   "size": "16 kinds of data and information",
-  "access_status": "unknown",
+  "access_status": "open",
   "access_method": [],
   "access_reason": null,
   "licence_verdict": "restricted",
   "licence_label": null,
   "licence_evidence_url": "https://www.jodc.go.jp/jodcweb/JDOSS/index.html",
-  "verified_on": "2026-10-28"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "15ac0525aa3dfb53",
@@ -197740,7 +197738,7 @@
   "topics": [
    "astronomy"
   ],
-  "time_start": null,
+  "time_start": 1476,
   "time_end": null,
   "places": [],
   "language": "en",
@@ -197755,7 +197753,7 @@
   "licence_verdict": "restricted",
   "licence_label": null,
   "licence_evidence_url": "https://www.hsm.ox.ac.uk/using-our-collections",
-  "verified_on": "2026-10-27"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "1c0beb0014c58002",
@@ -203880,14 +203878,16 @@
   ],
   "language": "no",
   "format": "HTML pages",
-  "size": "about 3,000 UFO reports and 20,000 press clippings (stated)",
-  "access_status": "ungettable",
-  "access_method": [],
-  "access_reason": "offline",
-  "licence_verdict": "unknown",
+  "size": "474 submitted reports (home page)",
+  "access_status": "open",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "restricted",
   "licence_label": null,
-  "licence_evidence_url": null,
-  "verified_on": "2026-10-26"
+  "licence_evidence_url": "https://ufo.no/vilkar",
+  "verified_on": "2026-11-30"
  },
  {
   "id": "1ce16ca1783117c2",
@@ -250001,7 +250001,7 @@
   "topics": [
    "general"
   ],
-  "time_start": 1991,
+  "time_start": null,
   "time_end": null,
   "places": [
    "IR"
@@ -250018,7 +250018,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": null,
-  "verified_on": "2026-10-27"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "2383052a10b6ba2f",
@@ -265603,7 +265603,9 @@
   ],
   "time_start": 1953,
   "time_end": 2009,
-  "places": [],
+  "places": [
+   "global"
+  ],
   "language": "en",
   "format": "Microsoft Access database (.mdb), Excel spreadsheet (.xls), PDF text and appendixes",
   "size": "129 reported incidents (94 confirmed ash encounters) from 38 source volcanoes",
@@ -265615,7 +265617,7 @@
   "licence_verdict": "open",
   "licence_label": "US public domain (17 U.S.C. 105)",
   "licence_evidence_url": "https://www.law.cornell.edu/uscode/text/17/105",
-  "verified_on": "2026-10-27"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "25cc68ec6efa47cf",
@@ -570317,7 +570319,7 @@
   "time_end": "present",
   "places": [
    "DK",
-   "GL"
+   "global"
   ],
   "language": "da",
   "format": "HTML pages; PDF reports and policy briefs",
@@ -570330,7 +570332,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": null,
-  "verified_on": "2026-10-27"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "51f328b372bdf033",
@@ -795123,7 +795125,7 @@
   "licence_verdict": "restricted",
   "licence_label": null,
   "licence_evidence_url": "http://tsun.sscc.ru/nh/tsun_descr.html",
-  "verified_on": "2026-10-27"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "726fe278d1c31f88",
@@ -798435,7 +798437,7 @@
    "population"
   ],
   "time_start": 2005,
-  "time_end": null,
+  "time_end": "present",
   "places": [
    "PK",
    "Punjab"
@@ -798451,7 +798453,7 @@
   "licence_verdict": "restricted",
   "licence_label": null,
   "licence_evidence_url": "https://punjabcancerregistry.org.pk/",
-  "verified_on": "2026-10-28"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "72feda460b75ed42",
@@ -913286,7 +913288,7 @@
   "licence_verdict": "open",
   "licence_label": null,
   "licence_evidence_url": "https://en.vedur.is/about-imo/the-web/conditions",
-  "verified_on": "2026-10-27"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "83767537be143738",
@@ -1582902,14 +1582904,14 @@
    "population",
    "climate"
   ],
-  "time_start": null,
-  "time_end": null,
+  "time_start": 1671,
+  "time_end": 2005,
   "places": [
    "CH"
   ],
   "language": "de",
   "format": "HTML tables with a search API",
-  "size": null,
+  "size": "51 tables (chapter B)",
   "access_status": "open",
   "access_method": [
    "web"
@@ -1582918,7 +1582920,7 @@
   "licence_verdict": "open",
   "licence_label": "CC BY-NC-SA 3.0",
   "licence_evidence_url": "https://hsso.ch/",
-  "verified_on": "2026-10-26"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "e3c621428fa5e2a1",
@@ -1728314,7 +1728316,7 @@
    "anomalies"
   ],
   "time_start": 1936,
-  "time_end": 2016,
+  "time_end": 2019,
   "places": [
    "FR"
   ],
@@ -1728329,7 +1728331,7 @@
   "licence_verdict": "restricted",
   "licence_label": null,
   "licence_evidence_url": "https://www.ufo-science.com/",
-  "verified_on": "2026-10-27"
+  "verified_on": "2026-11-30"
  },
  {
   "id": "f90fe274d2880bc3",

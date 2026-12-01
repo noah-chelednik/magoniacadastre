@@ -19,12 +19,12 @@ The three studies:
 | file | what it holds |
 |---|---|
 | `manifest.json` | the version of this download (contract 1), the snapshot date, the counts of each study, and a SHA-256 checksum of every other file |
-| `sources.json` | every source used, with its registry identifier, title, address, licence verdict and licence name, whether its records are included, only summarised (derived only) or only linked, and why, in plain words |
+| `sources.json` | every source used, with its registry identifier, title, address, licence verdict and licence name, whether its records are included, only summarised (derived only) or only linked, and why, in plain words; `accounts` is true for a source that holds the accounts themselves, or the files and case pages they come from |
 | `schema.md` | this page |
 | `<case>/case.json` | the study: its reference point, time zone, the periods examined, the number of copied records in each group, and the derived results for each period |
 | `<case>/records/<group>.jsonl` | the copied records, one JSON object per line |
 | `<case>/sky_positions.json` | computed altitude and azimuth of the Sun, the Moon, five planets and 16 bright stars at the reference point, every hour of the study nights and every 15 minutes within the periods |
-| `<case>/satellites.json` | for each instant checked: the Sun's depression, the height of the Earth's shadow, and counts of catalogued objects in orbit and possibly sunlit; and the number of catalogued decays per day |
+| `<case>/satellites.json` | for each instant checked: the Sun's depression, the height of the Earth's shadow, and counts of catalogued objects in orbit and possibly sunlit; the number of catalogued decays per day; and `reentries`, each object that GCAT dates to a day of the span searched, with its COSPAR designation, the catalogue's name, the kind of object, whether it re-entered or landed, and the time and precision GCAT gives |
 | `<case>/soundings.json` | the temperature inversions found in each radiosonde sounding from a site run by a US federal agency (strength, base, depth): Washington National and Tucson; empty for Rendlesham |
 | `washington_1952/press_1952.json` | the 1952 press items: date, publication or wire dateline, page, the number of papers that printed a wire story, and a link where the page is open; and counts per day |
 

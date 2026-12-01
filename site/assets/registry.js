@@ -475,6 +475,8 @@
   /* the first index file (small, and holding the first rows of the default order) is read alone, so the list is drawn
      soonest; then the rest a few at a time, taken in their order, the list drawn again at most every few tenths of a second
      and once all are read */
+  var shardsAsked = false;
+  function startShards() { if (shardsAsked || !meta) { return; } shardsAsked = true; loadShards(); }
   function loadShards() {
     var files = meta.shards, got = new Array(files.length), next = 0, taken = 0, drawn = 0, busy = 0;
     function take() {
@@ -521,7 +523,7 @@
   }
 
   /* the reason codes of an ungettable source, in words */
-  var REASONS = { not_collected: 'not collected, by policy (listed so a reader knows it exists)',
+  var REASONS = { not_collected: 'not collected by this registry, by policy; listed so a reader knows it exists and can go to it at its own address',
     licence_refused: 'licence refused (its terms refuse reuse)', offline: 'offline (its pages are gone)',
     paywall: 'behind a paywall (the records are sold, with no free way in)' };
 
@@ -701,6 +703,7 @@
     var done = function (obj) {
       if (gen !== routeGen) { return; }
       var r = obj ? obj[id] : null; drawRow(id, r, !r && (indexed || unsure)); focusTitle();
+      if (!r && loading) { startShards(); }   /* the whole index settles whether the row exists; then it is drawn again */
     };
     if (buckets[b]) { done(buckets[b]); return; }
     if (meta.buckets.indexOf(b) < 0) { done(null); return; }
@@ -712,7 +715,7 @@
       if (!ok) { throw new Error('bad bucket'); }
       buckets[b] = obj; done(obj);
     })
-      .catch(function () { if (gen !== routeGen) { return; } drawRow(id, null, true); focusTitle(); });
+      .catch(function () { if (gen !== routeGen) { return; } drawRow(id, null, true); focusTitle(); startShards(); });
   }
 
   /* back on the list: the rows shown before, the scroll position, and the row's own link focused */
@@ -738,6 +741,7 @@
     if (!meta) { return; }
     var m = /^#row-([0-9a-f]{16})$/.exec(window.location.hash);
     if (m) { inRow = true; showRow(m[1]); return; }
+    startShards();   /* the list needs the whole index */
     var returning = inRow;
     inRow = false;
     els.view.hidden = true;
@@ -795,9 +799,10 @@
     back.page = page;
   });
 
-  /* on a phone the Order by control moves into the More filters fold, so the opening screen reaches the first result */
-  (function () {
-    var ctl = $('c-order'), grid = $('f-grid');
+  /* on a phone the Source group and Order by controls move into the More filters fold, so the opening screen reaches the
+     result state and the first result */
+  ['c-order', 'c-tier'].forEach(function (cid) {
+    var ctl = $(cid), grid = $('f-grid');
     if (!ctl || !grid || !window.matchMedia || !ctl.parentNode) { return; }
     var home = ctl.parentNode, next = ctl.nextSibling, mq = window.matchMedia('(max-width: 40rem)');
     function place() {
@@ -806,14 +811,13 @@
     }
     place();
     if (mq.addEventListener) { mq.addEventListener('change', place); } else if (mq.addListener) { mq.addListener(place); }
-  }());
+  });
 
   getJSON('meta.json').then(function (m) {
     meta = m;
     indexStudies();
     fillSelects();
     if (els.hint && meta.vocab.tier.indexOf('B') >= 0) { els.hint.hidden = false; }
-    route();
-    loadShards();
+    route();   /* a row link reads its bucket alone; any other address starts the index (startShards) */
   }).catch(function () { failed = true; loading = false; els.status.textContent = 'The registry could not be loaded here. Every row is in the Downloads, as JSON and CSV.'; });
 }());

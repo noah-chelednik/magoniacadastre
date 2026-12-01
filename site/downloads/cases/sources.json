@@ -1,5 +1,21 @@
 [
  {
+  "source_row_id": "0d20955f4b2e09bb",
+  "title": "DEFE 24: Ministry of Defence, Defence Secretariat Branches and their Predecessors, Registered Files (The National Archives)",
+  "url": "https://discovery.nationalarchives.gov.uk/details/r/C5782",
+  "licence_verdict": "unknown",
+  "licence_label": "Open Government Licence",
+  "licence_evidence_url": "https://discovery.nationalarchives.gov.uk/",
+  "use": "linked_only",
+  "what": "Ministry of Defence registered files, the series that holds many of the Ministry's released files of reports and correspondence",
+  "why": "terms unknown; link only",
+  "cases": [
+   "rendlesham_1980"
+  ],
+  "accounts": true,
+  "records_included": {}
+ },
+ {
   "source_row_id": "144448bc61cfa7b1",
   "title": "US Naval Observatory Astronomical Applications Department, Data Services",
   "url": "https://aa.usno.navy.mil/data/index",
@@ -14,6 +30,7 @@
    "rendlesham_1980",
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {
    "phoenix_1997": 1,
    "rendlesham_1980": 1,
@@ -34,6 +51,7 @@
    "phoenix_1997",
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {
    "phoenix_1997": 71,
    "washington_1952": 314
@@ -54,6 +72,7 @@
    "rendlesham_1980",
    "phoenix_1997"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -71,6 +90,7 @@
    "rendlesham_1980",
    "phoenix_1997"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -87,6 +107,7 @@
    "phoenix_1997",
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {},
   "derived_in": [
    "phoenix_1997",
@@ -108,6 +129,7 @@
    "rendlesham_1980",
    "phoenix_1997"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -125,6 +147,7 @@
    "rendlesham_1980",
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {
    "phoenix_1997": 20,
    "rendlesham_1980": 137,
@@ -146,6 +169,7 @@
    "rendlesham_1980",
    "phoenix_1997"
   ],
+  "accounts": true,
   "records_included": {}
  },
  {
@@ -161,6 +185,7 @@
   "cases": [
    "washington_1952"
   ],
+  "accounts": true,
   "records_included": {}
  },
  {
@@ -178,6 +203,7 @@
    "rendlesham_1980",
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {},
   "derived_in": [
    "phoenix_1997",
@@ -199,6 +225,7 @@
    "rendlesham_1980",
    "phoenix_1997"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -216,6 +243,7 @@
    "rendlesham_1980",
    "phoenix_1997"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -231,6 +259,23 @@
   "cases": [
    "phoenix_1997"
   ],
+  "accounts": false,
+  "records_included": {}
+ },
+ {
+  "source_row_id": "67b2d0fe8f244a9b",
+  "title": "UFOs research guide, Ministry of Defence UFO files (The National Archives)",
+  "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/ufos/",
+  "licence_verdict": "unknown",
+  "licence_label": "Open Government Licence",
+  "licence_evidence_url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/ufos/",
+  "use": "linked_only",
+  "what": "the guide to the Ministry of Defence files of reports and correspondence, 1950 to 2002, and where they are read",
+  "why": "terms of the files unknown; link only",
+  "cases": [
+   "rendlesham_1980"
+  ],
+  "accounts": true,
   "records_included": {}
  },
  {
@@ -248,6 +293,7 @@
    "rendlesham_1980",
    "phoenix_1997"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -265,6 +311,7 @@
    "rendlesham_1980",
    "phoenix_1997"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -282,11 +329,28 @@
    "rendlesham_1980",
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {
    "phoenix_1997": 3,
    "rendlesham_1980": 41,
    "washington_1952": 34
   }
+ },
+ {
+  "source_row_id": "7fc6ad816fc561b6",
+  "title": "Dr David Clarke (folklore and UFO files research site)",
+  "url": "https://drdavidclarke.co.uk/",
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "use": "linked_only",
+  "what": "writing on the released Ministry of Defence files and on the accounts among them, these included",
+  "why": "terms unknown; link only",
+  "cases": [
+   "rendlesham_1980"
+  ],
+  "accounts": true,
+  "records_included": {}
  },
  {
   "source_row_id": "908e824d64ba1c70",
@@ -301,6 +365,7 @@
   "cases": [
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {
    "washington_1952": 26
   }
@@ -318,6 +383,23 @@
   "cases": [
    "washington_1952"
   ],
+  "accounts": true,
+  "records_included": {}
+ },
+ {
+  "source_row_id": "9a8720ba05e54e57",
+  "title": "Ian Ridpath's UFO skeptic pages",
+  "url": "http://www.ianridpath.com/ufo/ufoindex.html",
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "http://www.ianridpath.com/ufo/rendlesham.html",
+  "use": "linked_only",
+  "what": "a dossier on the Rendlesham Forest accounts: the airmen's written statements, an officer's memo and the transcript of his tape, the Suffolk police file and the base's public affairs file",
+  "why": "terms unknown; link only",
+  "cases": [
+   "rendlesham_1980"
+  ],
+  "accounts": true,
   "records_included": {}
  },
  {
@@ -335,10 +417,11 @@
    "rendlesham_1980",
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {
    "phoenix_1997": 144,
-   "rendlesham_1980": 162,
-   "washington_1952": 288
+   "rendlesham_1980": 186,
+   "washington_1952": 464
   }
  },
  {
@@ -356,6 +439,7 @@
    "rendlesham_1980",
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -371,6 +455,7 @@
   "cases": [
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -388,6 +473,7 @@
    "rendlesham_1980",
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {},
   "derived_in": [
    "phoenix_1997"
@@ -408,6 +494,7 @@
    "rendlesham_1980",
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {
    "phoenix_1997": 132,
    "rendlesham_1980": 374,
@@ -427,6 +514,7 @@
   "cases": [
    "phoenix_1997"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -442,6 +530,7 @@
   "cases": [
    "phoenix_1997"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -459,6 +548,7 @@
    "rendlesham_1980",
    "phoenix_1997"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -474,6 +564,7 @@
   "cases": [
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {}
  },
  {
@@ -489,6 +580,7 @@
   "cases": [
    "phoenix_1997"
   ],
+  "accounts": false,
   "records_included": {
    "phoenix_1997": 1
   }
@@ -508,6 +600,7 @@
    "rendlesham_1980",
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {
    "phoenix_1997": 185,
    "rendlesham_1980": 434,
@@ -529,6 +622,7 @@
    "rendlesham_1980",
    "washington_1952"
   ],
+  "accounts": false,
   "records_included": {}
  }
 ]

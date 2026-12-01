@@ -81,7 +81,7 @@
   "radar_reports": 26,
   "reanalysis": 634,
   "sky": 1,
-  "space_weather": 288,
+  "space_weather": 464,
   "surface_weather": 314
  },
  "derived": {
@@ -744,7 +744,10 @@
     "end": "1952-08-06T13:00:00Z",
     "nearest_station": null,
     "daily_station": null,
-    "kp": null,
+    "kp": [
+     2.333,
+     4.667
+    ],
     "era5_nearest_cell": null,
     "nearest_sounding": {
      "station": "WASHINGTON/NATIONAL",
@@ -780,7 +783,10 @@
     "end": "1952-08-08T19:30:00Z",
     "nearest_station": null,
     "daily_station": null,
-    "kp": null,
+    "kp": [
+     2.0,
+     2.0
+    ],
     "era5_nearest_cell": null,
     "nearest_sounding": {
      "station": "WASHINGTON/NATIONAL",
@@ -816,7 +822,10 @@
     "end": "1952-08-10T03:40:00Z",
     "nearest_station": null,
     "daily_station": null,
-    "kp": null,
+    "kp": [
+     2.667,
+     2.667
+    ],
     "era5_nearest_cell": null,
     "nearest_sounding": {
      "station": "WASHINGTON/NATIONAL",
@@ -852,7 +861,10 @@
     "end": "1952-08-14T05:30:00Z",
     "nearest_station": null,
     "daily_station": null,
-    "kp": null,
+    "kp": [
+     1.0,
+     2.0
+    ],
     "era5_nearest_cell": null,
     "nearest_sounding": {
      "station": "WASHINGTON/NATIONAL",
@@ -894,7 +906,10 @@
     "end": "1952-08-15T02:25:00Z",
     "nearest_station": null,
     "daily_station": null,
-    "kp": null,
+    "kp": [
+     2.0,
+     2.0
+    ],
     "era5_nearest_cell": null,
     "nearest_sounding": {
      "station": "WASHINGTON/NATIONAL",
@@ -936,7 +951,10 @@
     "end": "1952-08-16T09:50:00Z",
     "nearest_station": null,
     "daily_station": null,
-    "kp": null,
+    "kp": [
+     1.0,
+     2.667
+    ],
     "era5_nearest_cell": null,
     "nearest_sounding": {
      "station": "WASHINGTON/NATIONAL",

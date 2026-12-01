@@ -12,7 +12,7 @@ These sources have open terms that allow their records to be copied.
 - Licence: open; no licence name is given in the row
 - Terms page: <https://cds.climate.copernicus.eu/licences/licence-to-use-copernicus-products>
 - Credit: Contains modified Copernicus Climate Change Service information.
-- Files: `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/wx/`
+- Files: `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/wx/`
 
 ### European Fireball Network (EN), Meteor physics group Ondřejov, Astronomical Institute of the Czech Academy of Sciences
 
@@ -20,7 +20,7 @@ These sources have open terms that allow their records to be copied.
 - Licence: open; CC BY 4.0
 - Terms page: <https://meteor.asu.cas.cz/en/>
 - Credit: European Fireball Network (EN), Meteor physics group Ondřejov, Astronomical Institute of the Czech Academy of Sciences, CC BY 4.0, <https://meteor.asu.cas.cz/en/en/>
-- Files: `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/fireball/`, `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/st/`
+- Files: `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/fireball/`, `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/st/`
 
 ### GCAT, General Catalog of Artificial Space Objects (J. McDowell)
 
@@ -28,7 +28,7 @@ These sources have open terms that allow their records to be copied.
 - Licence: open; CC BY 4.0
 - Terms page: <https://planet4589.org/space/gcat/>
 - Credit: GCAT, General Catalog of Artificial Space Objects (J. McDowell), CC BY 4.0, <https://planet4589.org/space/gcat/>
-- Files: `data/studies/phoenix_1997/records/launches.jsonl`, `data/studies/rendlesham_1980/records/launches.jsonl`, `data/studies/washington_1952/records/launches.jsonl`, `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/launch/`, `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/reentry/`
+- Files: `data/studies/phoenix_1997/records/launches.jsonl`, `data/studies/phoenix_1997/satellites.json`, `data/studies/rendlesham_1980/records/launches.jsonl`, `data/studies/rendlesham_1980/satellites.json`, `data/studies/washington_1952/records/launches.jsonl`, `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/launch/`, `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/reentry/`
 
 ### GFZ Kp and ap geomagnetic indices since 1932
 
@@ -36,7 +36,7 @@ These sources have open terms that allow their records to be copied.
 - Licence: open; CC BY 4.0
 - Terms page: <https://kp.gfz.de/en/>
 - Credit: GFZ Kp and ap geomagnetic indices since 1932, CC BY 4.0, <https://kp.gfz.de/en/data>
-- Files: `data/studies/phoenix_1997/records/space_weather.jsonl`, `data/studies/rendlesham_1980/records/space_weather.jsonl`, `data/studies/washington_1952/records/space_weather.jsonl`, `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/kp/`
+- Files: `data/studies/phoenix_1997/records/space_weather.jsonl`, `data/studies/rendlesham_1980/records/space_weather.jsonl`, `data/studies/washington_1952/records/space_weather.jsonl`, `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/kp/`
 
 ### Iowa Environmental Mesonet (IEM), Iowa State University: ASOS/AWOS archive, NWS text products, Local Storm Reports
 
@@ -52,7 +52,7 @@ These sources have open terms that allow their records to be copied.
 - Licence: open; US public domain (17 U.S.C. 105)
 - Terms page: <https://www.law.cornell.edu/uscode/text/17/105>
 - Credit: Next Generation Weather Radar (NEXRAD) archive, Level-II data and Level-III products (NOAA NCEI), <https://www.ncei.noaa.gov/products/radar/next-generation-weather-radar> (no credit is required; it is given as a courtesy)
-- Files: `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/st/`
+- Files: `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/st/`
 
 ### NOAA SWPC Solar and Geophysical Event Reports
 
@@ -76,7 +76,7 @@ These sources have open terms that allow their records to be copied.
 - Licence: open; no licence name is given in the row
 - Terms page: <https://ourairports.com/data/>
 - Credit: OurAirports open airport data, <https://ourairports.com/data/> (no credit is required; it is given as a courtesy)
-- Files: `data/studies/phoenix_1997/records/airfields.jsonl`, `data/studies/rendlesham_1980/records/airfields.jsonl`, `data/studies/washington_1952/records/airfields.jsonl`, `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/ap/`, `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/st/`
+- Files: `data/studies/phoenix_1997/records/airfields.jsonl`, `data/studies/rendlesham_1980/records/airfields.jsonl`, `data/studies/washington_1952/records/airfields.jsonl`, `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/ap/`, `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/st/`
 
 ### Red de Investigacion sobre Bolidos y Meteoritos (SPMN), listados de bolidos \[Spanish Meteor Network, fireball lists\]
 
@@ -84,7 +84,7 @@ These sources have open terms that allow their records to be copied.
 - Licence: open; no licence name is given in the row
 - Terms page: <https://www.spmn.uji.es/ESP/SPMNlist.html>
 - Credit: Red de Investigacion sobre Bolidos y Meteoritos (SPMN), listados de bolidos \[Spanish Meteor Network, fireball lists\], <https://www.spmn.uji.es/ESP/SPMNlist.html> (no credit is required; it is given as a courtesy)
-- Files: `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/fireball/`
+- Files: `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/fireball/`
 
 ### ROSA P, Repository and Open Science Access Portal (US DOT National Transportation Library)
 
@@ -136,7 +136,7 @@ No record of these sources is copied: only counts, ranges, dates or values compu
 - Licence: unknown; no licence name is given in the row
 - Terms page: <https://www.law.cornell.edu/uscode/text/17/105>
 - Credit: GHCN-Daily, <https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily> (no credit is required; it is given as a courtesy)
-- Files: `data/studies/phoenix_1997/case.json`, `data/studies/washington_1952/case.json`, `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/st/`
+- Files: `data/studies/phoenix_1997/case.json`, `data/studies/washington_1952/case.json`, `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/st/`
 
 ### Integrated Global Radiosonde Archive (IGRA)
 
@@ -144,7 +144,7 @@ No record of these sources is copied: only counts, ranges, dates or values compu
 - Licence: unknown; no licence name is given in the row
 - Terms page: <https://www.law.cornell.edu/uscode/text/17/105>
 - Credit: Integrated Global Radiosonde Archive (IGRA), <https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive> (no credit is required; it is given as a courtesy)
-- Files: `data/studies/phoenix_1997/case.json`, `data/studies/phoenix_1997/soundings.json`, `data/studies/rendlesham_1980/case.json`, `data/studies/washington_1952/case.json`, `data/studies/washington_1952/soundings.json`, `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/st/`
+- Files: `data/studies/phoenix_1997/case.json`, `data/studies/phoenix_1997/soundings.json`, `data/studies/rendlesham_1980/case.json`, `data/studies/washington_1952/case.json`, `data/studies/washington_1952/soundings.json`, `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/st/`
 
 ### Integrated Surface Database (ISD)
 
@@ -152,7 +152,7 @@ No record of these sources is copied: only counts, ranges, dates or values compu
 - Licence: unknown; no licence name is given in the row
 - Terms page: <https://www.law.cornell.edu/uscode/text/17/105>
 - Credit: Integrated Surface Database (ISD), <https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database> (no credit is required; it is given as a courtesy)
-- Files: `data/studies/phoenix_1997/case.json`, `data/studies/rendlesham_1980/case.json`, `site/data/snap/049f95274bbcd77c/dossier/a8e2d16552417dba/st/`
+- Files: `data/studies/phoenix_1997/case.json`, `data/studies/rendlesham_1980/case.json`, `site/data/snap/e32974844712ed5a/dossier/3c35bec3d35458a9/st/`
 
 ### JPL planetary and lunar ephemerides, NAIF generic SPK kernels (DE440, DE440s)
 
