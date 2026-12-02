@@ -1,5 +1,146 @@
 [
  {
+  "id": "e55d9ed5a21d7343",
+  "title": "Shuttle SBUV (SSBUV) Level 2 Ozone Profile and Total Column, Aerosol Index, and UV-Reflectivity V008 (SSBUVO3) at GES DISC [Shuttle Solar Backscatter Ultraviolet]",
+  "url": "https://disc.gsfc.nasa.gov/datacollection/SSBUVO3_008.html",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "spaceflight"
+  ],
+  "time_start": 1989,
+  "time_end": 1996,
+  "places": [],
+  "language": "en",
+  "format": "text",
+  "size": null,
+  "access_status": "registration",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/shuttle-sbuv-ssbuv-level-2-ozone-profile-and-total-column-aerosol-index-and-uv-reflectivit",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "e55dc5f10c5c93a2",
+  "title": "Oceanographic Data collected during the Deepwater Atlantic Habitats II: Continued Atlantic Research and Exploration in Deepwater Ecosystems with Focus on Coral, Canyon and Seep Communities 2017 (DEEP SEARCH - PC1705) Expedition on NOAA Ship Pisces in the North Atlantic Ocean from 2017-09-12 to 2017-09-25",
+  "url": "https://www.ncei.noaa.gov/archive/accession/OER-Cruise-PC1705",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine"
+  ],
+  "time_start": 2017,
+  "time_end": 2017,
+  "places": [
+   "North Atlantic"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/oceanographic-data-collected-during-the-deepwater-atlantic-habitats-ii-continued-atl-09-25",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "e55eeebaf90788d3",
+  "title": "H10746: NOS Hydrographic Survey , Entrance to Hawk Inlet, Alaska, 1997-05-08",
+  "url": "https://catalog.data.gov/dataset/h10746-nos-hydrographic-survey-entrance-to-hawk-inlet-alaska-1997-05-08",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine",
+   "geology"
+  ],
+  "time_start": 1997,
+  "time_end": 1997,
+  "places": [
+   "US",
+   "Alaska"
+  ],
+  "language": "en",
+  "format": "GZIP, TIFF (scanned survey sheet), XYZ, text, MrSID",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/h10746-nos-hydrographic-survey-entrance-to-hawk-inlet-alaska-1997-05-08",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "e5610eadc088aa8a",
+  "title": "H09343: NOS Hydrographic Survey , High Castle Island to Indian Point, Alaska, 1972-11-08",
+  "url": "https://catalog.data.gov/dataset/h09343-nos-hydrographic-survey-high-castle-island-to-indian-point-alaska-1972-11-08",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine",
+   "geology"
+  ],
+  "time_start": 1972,
+  "time_end": 1972,
+  "places": [
+   "US",
+   "Alaska"
+  ],
+  "language": "en",
+  "format": "GZIP, TIFF (scanned survey sheet), XYZ, text, MrSID",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/h09343-nos-hydrographic-survey-high-castle-island-to-indian-point-alaska-1972-11-08",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "e561f2aec322e8a6",
+  "title": "인천광역시 서해구_산사태 대피소(임시주거시설) [Landslide shelters in Seo-gu, Incheon]",
+  "url": "https://www.data.go.kr/data/15121248/fileData.do",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "hazards"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "KR",
+   "Incheon"
+  ],
+  "language": "ko",
+  "format": "CSV",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk"
+  ],
+  "access_reason": null,
+  "licence_verdict": "open",
+  "licence_label": null,
+  "licence_evidence_url": "https://www.data.go.kr/data/15121248/fileData.do",
+  "verified_on": "2026-11-25"
+ },
+ {
   "id": "e5623f4650a6403c",
   "title": "Bonner Zeitung [Bonn Newspaper] (Bonn)",
   "url": "https://zdb-katalog.de/title.xhtml?idn=1160629315",
@@ -6005,7 +6146,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "US"
@@ -6022,7 +6163,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-sw-usa-2000-year-growing-degree-days-and-precipitation-reconstru",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "e6476dc8b8d660ed",
@@ -20656,7 +20797,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "global"
@@ -20673,7 +20814,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-noaa-paleoclimatology-reconstructions-network",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "e873c36dee7080dd",
@@ -29845,6 +29986,31 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17964984",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "e9c9be6162b169a7",
+  "title": "data.gov.gr [Greek national open data portal]",
+  "url": "https://data.gov.gr/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "GR"
+  ],
+  "language": "el",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
   "verified_on": "2026-11-29"
  },
  {
@@ -110267,7 +110433,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1950,
   "places": [
    "CA",
@@ -110285,7 +110451,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-scout-and-squanga-lakes-yukon-territory-2000-year-sediment-data",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "f5b4a5b85644ea81",
@@ -145024,7 +145190,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2019,
   "places": [],
   "language": "en",
@@ -145036,7 +145202,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-northern-hemisphere-2000-year-tree-ring-ensemble-temperature-rec",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "fa842bd5349bbd7b",

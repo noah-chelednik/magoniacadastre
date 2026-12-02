@@ -1,5 +1,124 @@
 [
  {
+  "id": "ab7a0994e04313c6",
+  "title": "경상북도 청송군_보광사 극락전 가을 항공VR 영상 [Autumn aerial VR video of Bogwangsa Temple Geukrakjeon in Cheongsong-gun]",
+  "url": "https://www.data.go.kr/data/15109552/fileData.do",
+  "tier": "C",
+  "kind": "dataset",
+  "topics": [
+   "culture"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "KR",
+   "North Gyeongsang"
+  ],
+  "language": "ko",
+  "format": "MP4",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk"
+  ],
+  "access_reason": null,
+  "licence_verdict": "open",
+  "licence_label": null,
+  "licence_evidence_url": "https://www.data.go.kr/data/15109552/fileData.do",
+  "verified_on": "2026-11-25"
+ },
+ {
+  "id": "ab7ab36a8ee55820",
+  "title": "Der Grundstein [The Foundation Stone]",
+  "url": "https://zdb-katalog.de/title.xhtml?idn=1068939001",
+  "tier": "B",
+  "kind": "periodical",
+  "topics": [
+   "general"
+  ],
+  "time_start": 1888,
+  "time_end": 1933,
+  "places": [
+   "DE",
+   "Berlin",
+   "Hamburg"
+  ],
+  "language": "de",
+  "format": "digitised scans (online viewer)",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": "CC0",
+  "licence_evidence_url": "https://zeitschriftendatenbank.de/ueber-uns/datenlizenz",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "ab7ba00c8c5f8040",
+  "title": "H02869: NOS Hydrographic Survey , 1907-04-24",
+  "url": "https://catalog.data.gov/dataset/h02869-nos-hydrographic-survey-1907-04-24",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine",
+   "geology"
+  ],
+  "time_start": 1907,
+  "time_end": 1907,
+  "places": [
+   "CA",
+   "US",
+   "British Columbia"
+  ],
+  "language": "en",
+  "format": "GZIP, TIFF (scanned survey sheet), XYZ, text, MrSID",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/h02869-nos-hydrographic-survey-1907-04-24",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "ab7c6336de0b532b",
+  "title": "H03768: NOS Hydrographic Survey",
+  "url": "https://catalog.data.gov/dataset/h03768-nos-hydrographic-survey",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine",
+   "geology"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "US",
+   "Chesapeake Bay",
+   "Virginia"
+  ],
+  "language": "en",
+  "format": "GZIP, TIFF (scanned survey sheet), MrSID",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/h03768-nos-hydrographic-survey",
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "ab7cf4cebead0086",
   "title": "Temperature and salinity profiles from CTD casts from the KNORR and other platforms from the Indian Ocean and other locations as part of the International Decade of Ocean Exploration / International Ocean Studies / First Dynamic Response and Kinematics Experiment in the Drake Passage (IDOE/ISOS/FDRAKE) from 1978-09-18 to 1980-10-15 (NCEI Accession 8700008)",
   "url": "https://www.ncei.noaa.gov/archive/accession/8700008",
@@ -5600,7 +5719,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1995,
   "places": [
    "FI"
@@ -5617,7 +5736,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-lake-nautajarvi-finland-2000-year-varved-sediment-data",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "ac4c01297b5ab74c",
@@ -140894,7 +141013,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1999,
   "places": [],
   "language": "en",
@@ -140909,7 +141028,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-northern-hemisphere-extra-tropics-2000yr-decadal-temperature-rec",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "bf387fa7e499398b",
@@ -197631,7 +197750,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2012,
   "places": [
    "Antarctica"
@@ -197648,7 +197767,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-pages-past-global-changes-2k",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "c75d256fb8a2461b",
@@ -273727,6 +273846,31 @@
   "verified_on": "2026-11-24"
  },
  {
+  "id": "d2bae3395645da9b",
+  "title": "Portal de Datos Abiertos del Paraguay (datos.gov.py) [Paraguay open data portal]",
+  "url": "https://www.datos.gov.py/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "PY"
+  ],
+  "language": "es",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "d2bd009f22a957e7",
   "title": "H02368: NOS Hydrographic Survey",
   "url": "https://catalog.data.gov/dataset/h02368-nos-hydrographic-survey",
@@ -309677,7 +309821,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2012,
   "places": [
    "global"
@@ -309694,7 +309838,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-pages2k-global-2000-year-multiproxy-database",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "d82fdaf262ab0514",
@@ -325017,6 +325161,31 @@
   "verified_on": "2026-11-24"
  },
  {
+  "id": "da7d16387295870a",
+  "title": "Open Data Shqipëria (opendata.gov.al) [Albania open data portal]",
+  "url": "https://opendata.gov.al/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "AL"
+  ],
+  "language": "sq",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "da7d243b883ce7b5",
   "title": "H06880: NOS Hydrographic Survey , 1943-12-31",
   "url": "https://catalog.data.gov/dataset/h06880-nos-hydrographic-survey-1943-12-31",
@@ -327628,7 +327797,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1984,
   "places": [
    "US",
@@ -327646,7 +327815,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-graybill-hill-10842-recollection-pilo-itrdb-nv516",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "dadaf7bf9e4e6bcd",
@@ -333588,6 +333757,31 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/downhole-logging-data-from-the-deep-sea-drilling-project",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "dbc626a96f3a0d1a",
+  "title": "Portal otvorenih podataka (data.gov.hr) [Croatia open data portal]",
+  "url": "https://data.gov.hr/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "HR"
+  ],
+  "language": "hr",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
   "verified_on": "2026-11-29"
  },
  {
@@ -397852,147 +398046,6 @@
   "licence_verdict": "open",
   "licence_label": null,
   "licence_evidence_url": "https://www.data.go.kr/data/15114492/openapi.do",
-  "verified_on": "2026-11-25"
- },
- {
-  "id": "e55d9ed5a21d7343",
-  "title": "Shuttle SBUV (SSBUV) Level 2 Ozone Profile and Total Column, Aerosol Index, and UV-Reflectivity V008 (SSBUVO3) at GES DISC [Shuttle Solar Backscatter Ultraviolet]",
-  "url": "https://disc.gsfc.nasa.gov/datacollection/SSBUVO3_008.html",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "spaceflight"
-  ],
-  "time_start": 1989,
-  "time_end": 1996,
-  "places": [],
-  "language": "en",
-  "format": "text",
-  "size": null,
-  "access_status": "registration",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/shuttle-sbuv-ssbuv-level-2-ozone-profile-and-total-column-aerosol-index-and-uv-reflectivit",
-  "verified_on": "2026-11-24"
- },
- {
-  "id": "e55dc5f10c5c93a2",
-  "title": "Oceanographic Data collected during the Deepwater Atlantic Habitats II: Continued Atlantic Research and Exploration in Deepwater Ecosystems with Focus on Coral, Canyon and Seep Communities 2017 (DEEP SEARCH - PC1705) Expedition on NOAA Ship Pisces in the North Atlantic Ocean from 2017-09-12 to 2017-09-25",
-  "url": "https://www.ncei.noaa.gov/archive/accession/OER-Cruise-PC1705",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine"
-  ],
-  "time_start": 2017,
-  "time_end": 2017,
-  "places": [
-   "North Atlantic"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/oceanographic-data-collected-during-the-deepwater-atlantic-habitats-ii-continued-atl-09-25",
-  "verified_on": "2026-11-24"
- },
- {
-  "id": "e55eeebaf90788d3",
-  "title": "H10746: NOS Hydrographic Survey , Entrance to Hawk Inlet, Alaska, 1997-05-08",
-  "url": "https://catalog.data.gov/dataset/h10746-nos-hydrographic-survey-entrance-to-hawk-inlet-alaska-1997-05-08",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine",
-   "geology"
-  ],
-  "time_start": 1997,
-  "time_end": 1997,
-  "places": [
-   "US",
-   "Alaska"
-  ],
-  "language": "en",
-  "format": "GZIP, TIFF (scanned survey sheet), XYZ, text, MrSID",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/h10746-nos-hydrographic-survey-entrance-to-hawk-inlet-alaska-1997-05-08",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "e5610eadc088aa8a",
-  "title": "H09343: NOS Hydrographic Survey , High Castle Island to Indian Point, Alaska, 1972-11-08",
-  "url": "https://catalog.data.gov/dataset/h09343-nos-hydrographic-survey-high-castle-island-to-indian-point-alaska-1972-11-08",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine",
-   "geology"
-  ],
-  "time_start": 1972,
-  "time_end": 1972,
-  "places": [
-   "US",
-   "Alaska"
-  ],
-  "language": "en",
-  "format": "GZIP, TIFF (scanned survey sheet), XYZ, text, MrSID",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/h09343-nos-hydrographic-survey-high-castle-island-to-indian-point-alaska-1972-11-08",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "e561f2aec322e8a6",
-  "title": "인천광역시 서해구_산사태 대피소(임시주거시설) [Landslide shelters in Seo-gu, Incheon]",
-  "url": "https://www.data.go.kr/data/15121248/fileData.do",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "hazards"
-  ],
-  "time_start": null,
-  "time_end": null,
-  "places": [
-   "KR",
-   "Incheon"
-  ],
-  "language": "ko",
-  "format": "CSV",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk"
-  ],
-  "access_reason": null,
-  "licence_verdict": "open",
-  "licence_label": null,
-  "licence_evidence_url": "https://www.data.go.kr/data/15121248/fileData.do",
   "verified_on": "2026-11-25"
  }
 ]

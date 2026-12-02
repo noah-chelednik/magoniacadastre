@@ -68178,7 +68178,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2006,
   "places": [
    "global"
@@ -68195,7 +68195,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-mann-et-al-2008-2000-year-hemispheric-and-global-temperature-rec",
-  "verified_on": "2026-11-29"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "431306320c9f126a",
@@ -121149,6 +121149,31 @@
   "verified_on": "2026-11-29"
  },
  {
+  "id": "4abc1028991450b3",
+  "title": "Open Government Portal (open.canada.ca), Government of Canada",
+  "url": "https://open.canada.ca/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "CA"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "4abc494de40332a0",
   "title": "Nachrichten=herold [News Herald]",
   "url": "https://zdb-katalog.de/title.xhtml?idn=1414974159",
@@ -143690,7 +143715,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "NZ",
@@ -143708,7 +143733,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-low-resolution-australasian-palaeoclimate-records-of-the-last-20",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "4de3f10504f97f69",
@@ -150608,7 +150633,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": 1000,
   "time_end": 2000,
   "places": [],
   "language": "en",
@@ -150623,7 +150648,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-northern-hemisphere-extratropical-1000-year-temperature-reconstr",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "4ed980c29d71e730",
@@ -219272,6 +219297,31 @@
   "verified_on": "2026-11-29"
  },
  {
+  "id": "58acad2423fcbe14",
+  "title": "Národní katalog otevřených dat (data.gov.cz) [Czech national open data catalogue]",
+  "url": "https://data.gov.cz/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "CZ"
+  ],
+  "language": "cs",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "58acb097686d942a",
   "title": "F00373: NOS Hydrographic Survey , Southern New England Coast, Connecticut and New York, 1992-06-24",
   "url": "https://catalog.data.gov/dataset/f00373-nos-hydrographic-survey-southern-new-england-coast-connecticut-and-new-york-1-06-24",
@@ -269222,7 +269272,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2003,
   "places": [
    "NZ"
@@ -269236,7 +269286,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-oroko-tree-ring-reconstruction",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "5ff4fee8277077aa",
@@ -283524,6 +283574,31 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/h05956-nos-hydrographic-survey-1935-12-31",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "61f363452b1c150c",
+  "title": "Portal otvorenih podataka IDDEEA (odp.iddeea.gov.ba) [Bosnia and Herzegovina open data portal of IDDEEA]",
+  "url": "https://odp.iddeea.gov.ba/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "BA"
+  ],
+  "language": "bs",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
   "verified_on": "2026-11-29"
  },
  {
@@ -384724,7 +384799,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "global"
@@ -384741,7 +384816,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-re-standardized-tree-ring-chronologies",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "70b7cc09c2790271",
@@ -392459,7 +392534,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1990,
   "places": [
    "CN"
@@ -392476,7 +392551,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-yang-et-al-2002-temperature-variation-in-china-during-the-last-t",
-  "verified_on": "2026-11-29"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "71cfb0a9e6c1da6d",
@@ -399232,92 +399307,5 @@
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/data-from-eleven-years-of-mountain-weather-snow-soil-moisture-and-stream-flow-data-from-th",
   "verified_on": "2026-11-24"
- },
- {
-  "id": "72e1dfc583fe8795",
-  "title": "H01230A: NOS Hydrographic Survey , 1874-12-31",
-  "url": "https://catalog.data.gov/dataset/h01230a-nos-hydrographic-survey-1874-12-31",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine",
-   "geology"
-  ],
-  "time_start": 1874,
-  "time_end": 1874,
-  "places": [
-   "US"
-  ],
-  "language": "en",
-  "format": "GZIP, TIFF (scanned survey sheet), XYZ, MrSID",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/h01230a-nos-hydrographic-survey-1874-12-31",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "72e25133ab43fbe5",
-  "title": "Shoreline Data Rescue Project of Grand Haven, Lake Michigan, CM-7907",
-  "url": "https://www.fisheries.noaa.gov/inport/item/60999",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine"
-  ],
-  "time_start": null,
-  "time_end": null,
-  "places": [
-   "US",
-   "Great Lakes",
-   "Michigan"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/shoreline-data-rescue-project-of-grand-haven-lake-michigan-cm-7907",
-  "verified_on": "2026-11-24"
- },
- {
-  "id": "72e263e5cf7ee51f",
-  "title": "NOAA/WDS Paleoclimatology - O'Connor fire data from Pinalenos_F14, Southeast Arizona - IMPD USF14001",
-  "url": "https://www.ncei.noaa.gov/access/paleo-search/study/36528",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "climate"
-  ],
-  "time_start": 1700,
-  "time_end": 1978,
-  "places": [
-   "US",
-   "Arizona"
-  ],
-  "language": "en",
-  "format": "text",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-oconnor-fire-data-from-pinalenos_f14-southeast-arizona-impd-usf1",
-  "verified_on": "2026-11-29"
  }
 ]

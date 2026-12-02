@@ -359,3 +359,36 @@ details.d-more > summary { cursor: pointer; color: var(--blue); }
 .ch-range { fill: var(--ink); }
 .d-checklist li { padding: 0.1rem 0; }
 @media (prefers-color-scheme: dark) { .map-land { fill: var(--muted); fill-opacity: 0.6; } }
+/* after the site's own sheet (this block is appended to it, so it wins where both set a property) */
+/* the summary's state in small capitals, its counts and reasons in plain text */
+.d-summary .d-detail { color: var(--ink); }
+/* the Kp strip is drawn at about 240 units wide and scales to the column, so its bars all show on a phone and it
+   is never a scroll box */
+.chart.d-kp { overflow-x: visible; }
+.chart.d-kp svg { min-width: 0; width: 100%; }
+/* numbers set right in every table of figures (the general rule above sets every cell left) */
+.ledger td.num, .ledger th.num { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+@media (max-width: 40rem) {
+  /* the More menu is placed against the whole navigation, not its trigger, so it opens inside the screen */
+  .plates-nav { position: relative; width: 100%; }
+  .nav-more { position: static; }
+  .nav-more ul { left: 0; right: 0; min-width: 0; width: auto; }
+  /* a compact masthead on a phone: the name and its subtitle share a line where they fit, less padding and gap above
+     and below the navigation; every link keeps its 2.75rem (44 px) height */
+  .masthead-inner { padding: 0.45rem 1rem 0.2rem; gap: 0.1rem 1rem; }
+  .brand { flex-direction: row; flex-wrap: wrap; align-items: baseline; align-content: center; column-gap: 0.6rem;
+    min-height: 2.75rem; }
+  .brand-name { font-size: 1.2rem; }
+  .plates-nav > ul { margin-left: -0.45rem; }
+  .d-summary li > a { display: block; }
+  .d-summary .d-state { margin-left: 0; }
+}
+/* the downloads page: the terms in one line, then a row of links to its file sections */
+.dl-short { margin: 0.4rem 0 0.6rem; }
+.dl-jump ul { list-style: none; margin: 0.4rem 0 1.2rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.dl-jump a { display: inline-block; min-height: 2.75rem; line-height: 2.75rem; }
+/* a chart wider than a phone screen scrolls inside its frame; a line above it says so */
+@media (max-width: 36rem) {
+  figure.chart:not(.sky):not(.d-kp)::before { content: "Scroll sideways to see the whole chart."; display: block;
+    font-size: 0.9rem; font-style: italic; color: var(--muted); margin-bottom: 0.2rem; }
+}

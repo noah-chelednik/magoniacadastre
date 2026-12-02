@@ -90,12 +90,16 @@ region only, never the location of a sacred place.
 
 ## How far the rows can be trusted
 
-The rows have a measured error rate, and it is stated here plainly. In the most recent measure, between 0.26 and 0.48
-fields per row were found wrong against the sources' own pages: about one wrong field in every two to four rows. The usual faults are a year, a format or a size read too loosely
-from the source's pages, or a field left empty that the pages do settle.
+The rows have a measured error rate, and it is stated here plainly. On 29 November 2026, 100 rows drawn at random from the whole
+registry (39,652 rows then) were checked field by field, against the sources' pages read afresh for 65 of them and against
+evidence saved earlier for the other 35: 19 fields were found wrong, 0.19 per row, about one wrong field in every five rows. On
+30 November 2026, 50 rows drawn at random from the 2,472 rows checked longest ago were checked against their sources' pages: 12
+fields were found wrong, 0.24 per row. The wrong fields found were corrected. The usual faults are a year, a place or a size
+read too loosely from the source's pages, or a field left empty that the pages do settle.
 
-Licence verdicts are held to a stricter standard. Among the rows published here, no licence verdict was found contradicted
-by its source's terms; where a verdict could not be confirmed, it is published as unknown rather than open.
+Licence verdicts are held to a stricter standard. In both of those checks no row was found marked open against its source's
+terms; one row in the first was marked unknown where its source states an open licence, and was corrected. Where a verdict
+could not be confirmed, it is published as unknown rather than open.
 
 So a row is a reliable pointer, not a final word. Before relying on a value, follow the row's link: the source's own page is
 the authority, and when a row and a source disagree, the source is right.
@@ -104,9 +108,11 @@ the authority, and when a row and a source disagree, the source is right.
 
 For any point on Earth and any moment, the dossier asks: what was in the sky there, and what do the registry and the open
 records of the world hold for that place and day? It is put together in the reader's browser from the files of this site, and
-shows the computed sky, launches, re-entries and the geomagnetic index, the weather where held, the stations operating that
-year, the registry sources whose stated places and years cover the point, a checklist of known-cause candidates in the held
-records, and the gaps.
+shows the computed sky, launches, re-entries and the geomagnetic index, the weather where held, the listed stations nearby
+whose stated years cover that year (with those listed with no stated years, and a count of those held as link only, years
+not stated, said apart; a station is never claimed to have been operating), the registry sources whose stated places and years cover the point, a checklist of known-cause candidates in the held
+records, and the gaps. Weather from 1940 on is still being added month by month; every month will be in place by the end
+of December 2026.
 
 The sky is computed from published astronomical methods (Meeus, Astronomical Algorithms, 1998); against a modern ephemeris it
 agrees within 0.05 degree for the study dates. Where a source can be asked about a date and a place through the address of a

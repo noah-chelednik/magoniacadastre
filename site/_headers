@@ -6,7 +6,7 @@
   X-Frame-Options: DENY
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
-  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), payment=(), serial=(), usb=()
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -23,5 +23,14 @@
 /data/dossier/*
   Cache-Control: public, max-age=300, must-revalidate
 
-/downloads/*
+/downloads/v1/*
   Cache-Control: public, max-age=300, must-revalidate
+
+/downloads/cases/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+/downloads/SHA256SUMS.txt
+  Cache-Control: public, max-age=300, must-revalidate
+
+/downloads/20*
+  Cache-Control: public, max-age=31536000, immutable

@@ -172,8 +172,8 @@ the study but given as links only.
 
 Washington, 1952:
 
-- Hourly station observations are held for 16 to 31 July only; there are none for the August nights. The Kp index is held
-  for 16 to 31 July. The Dst index begins in 1957 and the solar wind record in 1963, so neither exists for 1952.
+- Hourly station observations are held for 16 to 31 July only; there are none for the August nights. The Dst index
+  begins in 1957 and the solar wind record in 1963, so neither exists for 1952.
 - The hourly reanalysis at the reference point is held for 20 to 28 July (UTC), which covers the nights of 19/20, 22/23,
   26/27 and 27/28 July and none of the later periods; the computed sky covers 19/20 and 26/27 July.
 - Earthquake catalogue entries are held for 16 to 31 July only; for the August periods no count is given.

@@ -4,12 +4,12 @@ title: The Magonia Cadastre
 type: dataset
 abstract: >-
   A dated register of sources: where accounts of unusual experiences are kept, and the weather, sky and earth records
-  that help place and date them, each with its access and its terms of use. This release lists 62,484 sources.
+  that help place and date them, each with its access and its terms of use. This release lists 62,493 sources.
 authors:
   - given-names: Noah
     family-names: Chelednik
     orcid: https://orcid.org/0009-0005-4480-4785
-version: release-2026-12-01
-date-released: 2026-12-01
+version: release-2026-12-02
+date-released: 2026-12-02
 license: CC0-1.0
 url: https://magoniacadastre.org/

@@ -24495,7 +24495,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "global"
@@ -24512,7 +24512,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-global-2000-year-paleo-hydrodynamics-data-assimilation-product-p",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "0373c8b2b7676bcc",
@@ -40745,7 +40745,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2012,
   "places": [],
   "language": "en",
@@ -40760,7 +40760,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-old-world-drought-atlas",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "05f0ef9fed8e038f",
@@ -112901,7 +112901,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "North America"
@@ -112918,7 +112918,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-north-america-2000-year-hydroclimate-synthesis",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "103ccdd09698738a",
@@ -127529,7 +127529,7 @@
    "climate",
    "marine"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "global"
@@ -127546,7 +127546,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-pages-ocean2k-synthesis-data-set",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "12395162c449bfaa",
@@ -149056,7 +149056,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2016,
   "places": [
    "North America"
@@ -149073,7 +149073,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-north-american-seasonal-precipitation-atlas-naspa",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "1536a3b71c441bd8",
@@ -342373,6 +342373,31 @@
   "verified_on": "2026-11-29"
  },
  {
+  "id": "3124ea79a91ebce5",
+  "title": "Open Data DK (opendata.dk) [Danish municipal and regional open data portal]",
+  "url": "https://www.opendata.dk/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "DK"
+  ],
+  "language": "da",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "31259c5a81c713cf",
   "title": "Tidal Datums, Tidal Range, and Nuisance Flooding Levels for Chesapeake Bay and Delaware Bay",
   "url": "https://doi.org/10.5066/P9G7KGBF",
@@ -361842,7 +361867,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "global"
@@ -361856,7 +361881,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-iso2k-database-global-common-era-paleo-d18o-and-d2h-records",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "3424b8e75ab38e8e",
@@ -466651,7 +466676,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2006,
   "places": [
    "global"
@@ -466668,7 +466693,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-mann-et-al-2008-2000-year-hemispheric-and-global-temperature-rec",
-  "verified_on": "2026-11-29"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "431306320c9f126a",
@@ -519622,6 +519647,31 @@
   "verified_on": "2026-11-29"
  },
  {
+  "id": "4abc1028991450b3",
+  "title": "Open Government Portal (open.canada.ca), Government of Canada",
+  "url": "https://open.canada.ca/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "CA"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "4abc494de40332a0",
   "title": "Nachrichten=herold [News Herald]",
   "url": "https://zdb-katalog.de/title.xhtml?idn=1414974159",
@@ -542163,7 +542213,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "NZ",
@@ -542181,7 +542231,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-low-resolution-australasian-palaeoclimate-records-of-the-last-20",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "4de3f10504f97f69",
@@ -549081,7 +549131,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": 1000,
   "time_end": 2000,
   "places": [],
   "language": "en",
@@ -549096,7 +549146,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-northern-hemisphere-extratropical-1000-year-temperature-reconstr",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "4ed980c29d71e730",
@@ -617745,6 +617795,31 @@
   "verified_on": "2026-11-29"
  },
  {
+  "id": "58acad2423fcbe14",
+  "title": "Národní katalog otevřených dat (data.gov.cz) [Czech national open data catalogue]",
+  "url": "https://data.gov.cz/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "CZ"
+  ],
+  "language": "cs",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "58acb097686d942a",
   "title": "F00373: NOS Hydrographic Survey , Southern New England Coast, Connecticut and New York, 1992-06-24",
   "url": "https://catalog.data.gov/dataset/f00373-nos-hydrographic-survey-southern-new-england-coast-connecticut-and-new-york-1-06-24",
@@ -667695,7 +667770,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2003,
   "places": [
    "NZ"
@@ -667709,7 +667784,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-oroko-tree-ring-reconstruction",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "5ff4fee8277077aa",
@@ -681997,6 +682072,31 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/h05956-nos-hydrographic-survey-1935-12-31",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "61f363452b1c150c",
+  "title": "Portal otvorenih podataka IDDEEA (odp.iddeea.gov.ba) [Bosnia and Herzegovina open data portal of IDDEEA]",
+  "url": "https://odp.iddeea.gov.ba/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "BA"
+  ],
+  "language": "bs",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
   "verified_on": "2026-11-29"
  },
  {
@@ -783197,7 +783297,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "global"
@@ -783214,7 +783314,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-re-standardized-tree-ring-chronologies",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "70b7cc09c2790271",
@@ -790932,7 +791032,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1990,
   "places": [
    "CN"
@@ -790949,7 +791049,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-yang-et-al-2002-temperature-variation-in-china-during-the-last-t",
-  "verified_on": "2026-11-29"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "71cfb0a9e6c1da6d",
@@ -826364,8 +826464,8 @@
    "climate",
    "geology"
   ],
-  "time_start": -7364,
-  "time_end": 0,
+  "time_start": -7365,
+  "time_end": -1,
   "places": [
    "CH"
   ],
@@ -826381,7 +826481,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-upper-grindelwald-glacier-holocene-fluctuation-reconstruction",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "771b419c8a4d49d4",
@@ -829171,7 +829271,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1989,
   "places": [
    "US",
@@ -829189,7 +829289,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-graybill-mammoth-creek-pilo-itrdb-ut509",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "77807e5e62e45f6c",
@@ -852518,7 +852618,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2019,
   "places": [
    "North America"
@@ -852535,7 +852635,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-north-american-tree-ring-fire-scar-synthesis-nafss",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "7ad0e6563b82acc2",
@@ -859291,7 +859391,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "Antarctica"
@@ -859308,7 +859408,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-continental-scale-temperature-variability-during-the-past-two-mi",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "7be1b847c77b7a49",
@@ -862943,7 +863043,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1985,
   "places": [
    "FI"
@@ -862960,7 +863060,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-lake-korttajarvi-finland-2000-year-varved-sediment-data",
-  "verified_on": "2026-11-29"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "7c6e044ef0fcc3f3",
@@ -875158,7 +875258,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2005,
   "places": [
    "Central America",
@@ -875176,7 +875276,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-the-living-blended-drought-atlas-lbda-north-american-drought-rec",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "7e2ca91bc09b5dbc",
@@ -909371,7 +909471,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2017,
   "places": [
    "US"
@@ -909388,7 +909488,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-living-blended-drought-atlas-lbda-version-2-recalibrated-reconst",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "82f88a357375c14f",
@@ -981272,6 +981372,31 @@
   "verified_on": "2026-11-25"
  },
  {
+  "id": "8d60359fb4ceb999",
+  "title": "data.gov.be [Belgian federal open data portal]",
+  "url": "https://data.gov.be/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "BE"
+  ],
+  "language": "nl",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "8d609fbdd1111a27",
   "title": "Repeat microgravity data from Yellowstone National Park, Wyoming",
   "url": "https://doi.org/10.5066/P9LXC4P3",
@@ -1000210,7 +1000335,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "Antarctica"
@@ -1000227,7 +1000352,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-pages-antarctica2k-temperature-reconstructions",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "9019f49ab1601bb9",
@@ -1001049,7 +1001174,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2006,
   "places": [
    "North America"
@@ -1001066,7 +1001191,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-cook-et-al-2008-north-american-drought-atlas-version-2a",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "9036491a5aa3b0ee",
@@ -1056552,7 +1056677,7 @@
   "places": [],
   "language": "en",
   "format": "microfilm (94 rolls, T-1206); textual records",
-  "size": "12,618 sightings; about 42 cubic feet of textual records",
+  "size": "12,618 reports to the project, 1947 to 1969; about 42 cubic feet of textual records",
   "access_status": "open",
   "access_method": [
    "manual"
@@ -1056561,7 +1056686,7 @@
   "licence_verdict": "open",
   "licence_label": "US public domain (17 U.S.C. 105)",
   "licence_evidence_url": "https://www.law.cornell.edu/uscode/text/17/105",
-  "verified_on": "2026-10-27"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "980de904dd24e202",
@@ -1056740,7 +1056865,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "BO"
@@ -1056757,7 +1056882,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-illimani-ice-core-2000-year-pb-concentration-and-pb-isotope-data",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "9814c30968827b0a",
@@ -1069096,7 +1069221,7 @@
    "climate",
    "marine"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2013,
   "places": [
    "US",
@@ -1069114,7 +1069239,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-salt-pond-massachusetts-2000-year-storm-event-frequency-data",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "99eb7351cfad6371",
@@ -1154857,7 +1154982,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "global"
@@ -1154874,7 +1154999,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-ljungqvist-2009-temperature-proxy-records-last-two-millennia",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "a5ebff524785595b",
@@ -1170174,7 +1170299,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2007,
   "places": [
    "Antarctica"
@@ -1170191,7 +1170316,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-james-ross-island-antarctica-ice-core-2000-year-annual-deuterium",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "a7ff601d0228ae0a",
@@ -1201390,7 +1201515,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1995,
   "places": [
    "FI"
@@ -1201407,7 +1201532,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-lake-nautajarvi-finland-2000-year-varved-sediment-data",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "ac4c01297b5ab74c",
@@ -1336684,7 +1336809,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1999,
   "places": [],
   "language": "en",
@@ -1336699,7 +1336824,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-northern-hemisphere-extra-tropics-2000yr-decadal-temperature-rec",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "bf387fa7e499398b",
@@ -1393421,7 +1393546,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2012,
   "places": [
    "Antarctica"
@@ -1393438,7 +1393563,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-pages-past-global-changes-2k",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "c75d256fb8a2461b",
@@ -1469517,6 +1469642,31 @@
   "verified_on": "2026-11-24"
  },
  {
+  "id": "d2bae3395645da9b",
+  "title": "Portal de Datos Abiertos del Paraguay (datos.gov.py) [Paraguay open data portal]",
+  "url": "https://www.datos.gov.py/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "PY"
+  ],
+  "language": "es",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "d2bd009f22a957e7",
   "title": "H02368: NOS Hydrographic Survey",
   "url": "https://catalog.data.gov/dataset/h02368-nos-hydrographic-survey",
@@ -1505467,7 +1505617,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2012,
   "places": [
    "global"
@@ -1505484,7 +1505634,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-pages2k-global-2000-year-multiproxy-database",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "d82fdaf262ab0514",
@@ -1520807,6 +1520957,31 @@
   "verified_on": "2026-11-24"
  },
  {
+  "id": "da7d16387295870a",
+  "title": "Open Data Shqipëria (opendata.gov.al) [Albania open data portal]",
+  "url": "https://opendata.gov.al/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "AL"
+  ],
+  "language": "sq",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "da7d243b883ce7b5",
   "title": "H06880: NOS Hydrographic Survey , 1943-12-31",
   "url": "https://catalog.data.gov/dataset/h06880-nos-hydrographic-survey-1943-12-31",
@@ -1523418,7 +1523593,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1984,
   "places": [
    "US",
@@ -1523436,7 +1523611,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-graybill-hill-10842-recollection-pilo-itrdb-nv516",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "dadaf7bf9e4e6bcd",
@@ -1529378,6 +1529553,31 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/downhole-logging-data-from-the-deep-sea-drilling-project",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "dbc626a96f3a0d1a",
+  "title": "Portal otvorenih podataka (data.gov.hr) [Croatia open data portal]",
+  "url": "https://data.gov.hr/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "HR"
+  ],
+  "language": "hr",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
   "verified_on": "2026-11-29"
  },
  {
@@ -1599791,7 +1599991,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "US"
@@ -1599808,7 +1600008,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-sw-usa-2000-year-growing-degree-days-and-precipitation-reconstru",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "e6476dc8b8d660ed",
@@ -1614442,7 +1614642,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "global"
@@ -1614459,7 +1614659,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-noaa-paleoclimatology-reconstructions-network",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "e873c36dee7080dd",
@@ -1623631,6 +1623831,31 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17964984",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "e9c9be6162b169a7",
+  "title": "data.gov.gr [Greek national open data portal]",
+  "url": "https://data.gov.gr/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "GR"
+  ],
+  "language": "el",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
   "verified_on": "2026-11-29"
  },
  {
@@ -1704053,7 +1704278,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1950,
   "places": [
    "CA",
@@ -1704071,7 +1704296,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-scout-and-squanga-lakes-yukon-territory-2000-year-sediment-data",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "f5b4a5b85644ea81",
@@ -1738810,7 +1739035,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2019,
   "places": [],
   "language": "en",
@@ -1738822,7 +1739047,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-northern-hemisphere-2000-year-tree-ring-ensemble-temperature-rec",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "fa842bd5349bbd7b",

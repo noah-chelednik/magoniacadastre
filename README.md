@@ -13,7 +13,7 @@ it.
   1980; Phoenix, Arizona, 13 March 1997), each set of accounts beside the weather, sky, space weather, seismic and
   satellite records of its own place and time. Context only: no known-cause candidate is tested and no verdict is given.
 
-**This release:** 62,484 sources, surveyed 1 December 2026: 6,611 with open licences, 54,217 whose terms for their data are
+**This release:** 62,493 sources, surveyed 2 December 2026: 6,611 with open licences, 54,226 whose terms for their data are
 unknown, and 1,656 restricted. Unknown is an honest answer: many sources do not state terms for their data, and a
 row says so rather than guess.
 

@@ -1,7 +1,7 @@
 {
  "contract_version": 1,
  "export": "unified_v1",
- "snapshot_date": "2026-12-01",
+ "snapshot_date": "2026-12-02",
  "cases": {
   "washington_1952": {
    "records": 1634,
@@ -75,8 +75,8 @@
   "rendlesham_1980/satellites.json": "9b81ce13d0310e2fd23ecf6752850a8b3777705e3da48260a30be3b7884541aa",
   "rendlesham_1980/sky_positions.json": "012ac880a3c4097fbc59d3cfed0ca5a4c3ebfd779ef1df5efb3eb7463c22d34a",
   "rendlesham_1980/soundings.json": "543dc2b26b643fba094df2988ed21bc9fcd01e99fe0be001915d428d46dc5aa2",
-  "schema.md": "496955e617877c804528e38ee374dfcabcf676e9b58c781e9218cf8d27764ed7",
-  "sources.json": "d39bdb8455c6c9f78139999246cd942eedbb232002a8870059e807c030d255e7",
+  "schema.md": "8f4c9f75fe63bc43a44b89cfa4956478999ebc72a613852fe5b8b080d8ff4e0f",
+  "sources.json": "7af6de172375791e98ea286d67aab834685c773d8751eeda9d9230650de19e6c",
   "washington_1952/case.json": "d0a86fff39f93639286c0cedbe111987f3bb20ff0f0afd9408e144761a355f3d",
   "washington_1952/press_1952.json": "1106ac6498b152a2d407bde61ebd3ccdd6ad30b6c340519dc4de583405b2e979",
   "washington_1952/records/airfields.jsonl": "15bd907c9b3c6744fc12021014808052ea6e800aa11d36e702e0188e632d63aa",

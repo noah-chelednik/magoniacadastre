@@ -20,6 +20,8 @@
   /* thousands grouped with commas, as en-GB writes them (a fixed rule, the same in every browser) */
   function group(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   /* a signed number with the minus sign U+2212, as tables print it */
+  /* Kp written one way on every line of the dossier: two decimal places (the index runs in thirds: 2.33, 2.67) */
+  function kpText(v) { return finite(v) ? v.toFixed(2) : ''; }
   function signed(x, d) { return finite(x) ? x.toFixed(d === undefined ? 1 : d).replace(/^-/, '\u2212') : ''; }
 
   /* ---- time ---------------------------------------------------------------------------------------------------- */
@@ -246,12 +248,60 @@
     return e.parts.indexOf('?') >= 0 ? 2 : 3;
   }
   /* the subjects of the records this page weighs (things seen in the sky, and the official and military records of
-     them): a row on one of them comes first among rows of the same fit */
+     them): a row on one of them comes first among rows of the same fit; among them, a row on accounts of
+     things seen in the sky first, then the sky and the air themselves, then the official and military records (an
+     inquiry series of a ministry is not lifted above a source on the accounts) */
   var SKY_TOPICS = ['ufo', 'aviation', 'military', 'government', 'meteors', 'astronomy', 'spaceflight', 'space_weather',
     'geomagnetism', 'weather', 'lightning', 'observing'];
-  function sourcesFor(year, docs, meta, date, lat, lon, parts) {
+  var RECORD_TOPICS = ['military', 'government'];
+  /* an official record of accidents or disasters (subjects 'government' and 'hazards' together: an air accident or
+     casualty inquiry series, a disaster damage report) is about the mishap, not the sky its aviation or weather subject
+     names: it is not lifted to the sky and the air, and ranks with the official records */
+  function inquiryRecord(topics) {
+    return topics.indexOf('government') >= 0 && topics.indexOf('hazards') >= 0;
+  }
+  function topicRank(topics) {
+    if (topics.indexOf('ufo') >= 0) { return 0; }
+    if (!inquiryRecord(topics) &&
+        topics.some(function (t) { return SKY_TOPICS.indexOf(t) >= 0 && RECORD_TOPICS.indexOf(t) < 0; })) { return 1; }
+    return topics.some(function (t) { return RECORD_TOPICS.indexOf(t) >= 0; }) ? 2 : 3;
+  }
+  /* the study whose place and moment these are (a worked example, or a study plate's link), else null */
+  function studyAt(meta, lat, lon, time) {
+    var hit = null;
+    (meta && Array.isArray(meta.cases) ? meta.cases : []).some(function (c) {
+      /* the worked example's moment, or the moment of any of its periods (the study plate's links to the dossier) */
+      var at = c && (c.time === time || (Array.isArray(c.moments) && c.moments.indexOf(time) >= 0));
+      if (at && finite(c.lat) && finite(c.lon) && Math.abs(c.lat - lat) < 5e-5 && Math.abs(c.lon - lon) < 5e-5) {
+        hit = c;
+        return true;
+      }
+      return false;
+    });
+    return hit;
+  }
+  /* named: the registry rows the study at this place and moment names as holding its accounts (its own data, in the
+     layout of a region file's row); they are listed first, whatever their years, and not again in the groups below */
+  function sourcesFor(year, docs, meta, date, lat, lon, parts, named) {
     parts = parts || [];
+    named = Array.isArray(named) ? named : [];
     var seen = {}, covers = [], partial = [], undated = [];
+    function entry(r, key) {
+      var lo = finite(r[7]) ? r[7] : null, hi = r[8] === 'present' ? meta.snapshot_year : (finite(r[8]) ? r[8] : null);
+      return { id: r[0], title: r[1], kind: r[2], access: r[3], verdict: r[4], licence: r[5], url: r[6],
+        start: r[7], end: r[8], language: r[9], tier: r[10], places: Array.isArray(r[11]) ? r[11] : [],
+        via: key === null ? [] : [r[12]], region: key, links: [], stations: [], precision: key === null ? 4 : precisionOf(key),
+        topics: Array.isArray(r[13]) ? r[13] : [], parts: Array.isArray(r[14]) ? r[14] : [],
+        width: lo !== null && hi !== null ? hi - lo : null, lo: lo, hi: hi };
+    }
+    function addLinks(ent) {
+      /* every tested pattern of the row, each with its own label, its box filled at the half-width it was tested with */
+      linksFor(meta, ent.id, year).forEach(function (e) {
+        if (needsStation(e[1])) { ent.stations.push({ note: e[6], label: e[5] }); return; }
+        var url = fill(e[1], date, lat, lon, finite(e[7]) && e[7] > 0 ? e[7] : 1.0);
+        if (url) { ent.links.push({ url: url, label: e[5], granularity: e[2] }); }
+      });
+    }
     docs.forEach(function (doc) {
       if (!doc) { return; }
       var dec = String(Math.floor(year / 10) * 10), pool = null;
@@ -266,12 +316,7 @@
           seen[id].precision = Math.min(seen[id].precision, precisionOf(doc.key));
           return;
         }
-        var lo = finite(r[7]) ? r[7] : null, hi = r[8] === 'present' ? meta.snapshot_year : (finite(r[8]) ? r[8] : null);
-        var ent = { id: id, title: r[1], kind: r[2], access: r[3], verdict: r[4], licence: r[5], url: r[6],
-          start: r[7], end: r[8], language: r[9], tier: r[10], places: Array.isArray(r[11]) ? r[11] : [], via: [r[12]],
-          region: doc.key, links: [], stations: [], precision: precisionOf(doc.key),
-          topics: Array.isArray(r[13]) ? r[13] : [], parts: Array.isArray(r[14]) ? r[14] : [],
-          width: lo !== null && hi !== null ? hi - lo : null };
+        var ent = entry(r, doc.key), lo = ent.lo, hi = ent.hi;
         var group = null;
         if (lo !== null && hi !== null) {
           if (pool !== null && !pool[i]) { return; }
@@ -283,22 +328,35 @@
         }
         if (!group) { return; }
         seen[id] = ent;
-        /* every tested pattern of the row, each with its own label, its box filled at the half-width it was tested with */
-        linksFor(meta, id, year).forEach(function (e) {
-          if (needsStation(e[1])) { ent.stations.push({ note: e[6], label: e[5] }); return; }
-          var url = fill(e[1], date, lat, lon, finite(e[7]) && e[7] > 0 ? e[7] : 1.0);
-          if (url) { ent.links.push({ url: url, label: e[5], granularity: e[2] }); }
-        });
+        addLinks(ent);
+        ent.group = group;
         group.push(ent);
       });
     });
+    /* the rows the study names: the region file's entry where the point's regions list it (its links and matched place
+       kept), else the study's own copy of the row; out of their year group either way */
+    var first = [], namedCovers = 0;
+    named.forEach(function (r) {
+      if (!Array.isArray(r) || typeof r[0] !== 'string' || first.some(function (e) { return e.id === r[0]; })) { return; }
+      var ent = own(seen, r[0]) ? seen[r[0]] : null;
+      if (ent) {
+        ent.group.splice(ent.group.indexOf(ent), 1);
+      } else {
+        ent = entry(r, null);
+        addLinks(ent);
+        if (ent.lo !== null && ent.hi !== null) { ent.group = ent.lo <= year && year <= ent.hi ? covers : null; }
+      }
+      if (ent.group === covers) { namedCovers += 1; }
+      first.push(ent);
+    });
+    covers.concat(partial, undated, first).forEach(function (e) { delete e.group; delete e.lo; delete e.hi; });
     /* sources of accounts first (tier B, then C), under their own heading, then the context datasets (tier A) by kind;
        within each group by fit: a tested link for this date first, then how the row's places fit the point (see
        placeFit; among rows with no narrower place, a country before a continent, a hemisphere, the world), then a row
        on the subjects this page weighs, then the narrowest stated span, then the title */
-    covers.concat(partial, undated).forEach(function (e) {
+    first.concat(covers, partial, undated).forEach(function (e) {
       e.fit = placeFit(e, parts);
-      e.sky = e.topics.some(function (t) { return SKY_TOPICS.indexOf(t) >= 0; }) ? 0 : 1;
+      e.sky = topicRank(e.topics);
     });
     function rank(a, b) {
       var la = a.links.length ? 0 : 1, lb = b.links.length ? 0 : 1;
@@ -323,9 +381,10 @@
       Object.keys(g).forEach(function (k) { if (order.indexOf(k) < 0) { order.push(k); } });
       return out.concat(order.map(function (k) { return { kind: 'context ' + k + 's', tier: 'A', rows: g[k].sort(rank) }; }));
     }
-    return { covers: byKind(covers), partial: byKind(partial), undated: byKind(undated),
-      counts: { covers: covers.length, partial: partial.length, undated: undated.length },
-      linked: covers.concat(partial, undated).filter(function (e) { return e.links.length > 0; }).length };
+    var all = first.concat(covers, partial, undated);
+    return { named: first, covers: byKind(covers), partial: byKind(partial), undated: byKind(undated),
+      counts: { named: first.length, namedCovers: namedCovers, covers: covers.length, partial: partial.length, undated: undated.length },
+      linked: all.filter(function (e) { return e.links.length > 0; }).length };
   }
 
   /* ---- stations and airfields ------------------------------------------------------------------------------------------ */
@@ -591,12 +650,20 @@
     return { status: 'unavailable', short: 'Could not be read (see Gaps).',
       note: 'A weather tile for this place could not be read; weather is not available here.' };
   }
-  function weatherModel(wx, wxSets, blobs, heldMonth, lat, lon, ms, date, held) {
+  /* the weather from 1940 on is still arriving month by month; said where a month is not yet held, in snapshots built
+     before the date by which every month is to be in place */
+  var WX_ONGOING = 'Weather from 1940 on is still being added month by month; every month will be in place by the end of December 2026.';
+  function wxOngoing(month, built) {
+    return month >= '1940-01' && typeof built === 'string' && built < '2027-01-01';
+  }
+  function weatherModel(wx, wxSets, blobs, heldMonth, lat, lon, ms, date, held, built) {
     if (!wx) { return { status: 'none', short: SEE_GAPS, note: 'Daily weather by region is not yet available on this site.' }; }
     var month = date.slice(0, 7);
     if (!heldMonth) {
-      return { status: 'not_yet_held', short: SEE_GAPS, note: 'Daily weather for ' + month + ' is not yet held on this site; it is not zero, it is not loaded yet' +
-        (held ? '. In this edition it is held for ' + held + '; more months are added with each update.' : '.') };
+      var ongoing = wxOngoing(month, built);
+      return { status: 'not_yet_held', short: SEE_GAPS, ongoing: ongoing, note: 'Daily weather for ' + month + ' is not yet held on this site; it is not zero, it is not loaded yet' +
+        (held ? '. In this edition it is held for ' + held + (ongoing ? '.' : '; more months are added with each update.') : '.') +
+        (ongoing ? ' ' + WX_ONGOING : '') };
     }
     if (blobs.some(function (b) { return b === UNREADABLE; })) {
       return wxUnread();
@@ -750,7 +817,7 @@
     var K = model.events.kp;
     items.push({ item: 'The geomagnetic index Kp within 6 hours of the moment (for an aurora)',
       status: K.status === 'held' ? 'present' : notHeld(K),
-      value: K.status === 'held' ? 'Kp reached ' + K.max.toFixed(1) + ' within 6 hours of the moment (the scale runs from 0 to 9)' +
+      value: K.status === 'held' ? 'Kp reached ' + kpText(K.max) + ' within 6 hours of the moment (the scale runs from 0 to 9)' +
         (K.prelim ? '; preliminary values, not yet definitive' : '') + '. ' +
         'How far toward the equator an aurora reached depends on the geomagnetic latitude of the place, which this site does not compute.'
         : K.short,
@@ -787,6 +854,39 @@
       ' held as link only, years not stated here. ' + UNLISTED_WHY;
   }
 
+  /* a network whose list is not on this page is named in Gaps only where it could reach the point: its row
+     states no place, or a place the point lies in (its country, the country's region or continent, its hemisphere, the
+     world), and its stated years do not begin after the year or end before it. Without the place lookup every one is
+     named, since none can be ruled out. */
+  function networkReaches(l, model, meta) {
+    var y = model.year, yrs = Array.isArray(l.years) ? l.years : [null, null];
+    if (finite(yrs[0]) && yrs[0] > y) { return false; }
+    if (finite(yrs[1]) && yrs[1] < y) { return false; }
+    var places = Array.isArray(l.places) ? l.places : [];
+    if (!places.length || model.place.unavailable || !model.place.countries.length) { return true; }
+    /* the names this page can place: a country (its two letters; a part of a country counts as its country), a region or continent
+       of the country list, a hemisphere, the world; any other name (a sea, an ocean, a named area) is not known to lie
+       away from the point, so the network is named */
+    var known = ['global', 'world', 'Northern Hemisphere', 'Southern Hemisphere'];
+    Object.keys(meta.countries || {}).forEach(function (c) {
+      var info = meta.countries[c];
+      if (info && info.region && known.indexOf(info.region) < 0) { known.push(info.region); }
+      if (info && info.continent && known.indexOf(info.continent) < 0) { known.push(info.continent); }
+    });
+    var at = ['global', 'world', model.lat >= 0 ? 'Northern Hemisphere' : 'Southern Hemisphere'];
+    if (model.place.continent) { at.push(model.place.continent); }
+    model.place.countries.forEach(function (c) {
+      at.push(c);
+      var info = (meta.countries || {})[c];
+      if (info && info.region) { at.push(info.region); }
+      if (info && info.continent) { at.push(info.continent); }
+    });
+    return places.some(function (pl) {
+      var s = String(pl), code = /^[A-Z]{2}(?:-[A-Z0-9]{1,3})?$/.exec(s) ? s.slice(0, 2) : null;
+      if (code) { return at.indexOf(code) >= 0; }
+      return known.indexOf(s) < 0 || at.indexOf(s) >= 0;
+    });
+  }
   /* every layer not held, or not loaded, is stated here once in full; the sections point here */
   function gaps(model, meta) {
     var g = [];
@@ -830,7 +930,9 @@
       }
     });
     var why = {};
-    (meta.linked_only || []).forEach(function (l) { (why[l.reason] = why[l.reason] || []).push(l.title); });
+    (meta.linked_only || []).filter(function (l) { return networkReaches(l, model, meta); }).forEach(function (l) {
+      (why[l.reason] = why[l.reason] || []).push(l.title);
+    });
     Object.keys(why).sort().forEach(function (r) {
       g.push('Stations not on this page (' + r + '): ' + why[r].join('; ') + '.');
     });
@@ -838,7 +940,7 @@
       g.push(model.missing.regions + ' registry region files could not be loaded, so the source list is not available in full.');
     } else if (model.place.unavailable) {
       g.push('Whether a registry source covers ' + yearText(y) + ' for this region is not known without the place lookup.');
-    } else if (model.sources.counts.covers === 0) { g.push('No registry source with stated years covers ' + yearText(y) + ' for this region.'); }
+    } else if (model.sources.counts.covers + model.sources.counts.namedCovers === 0) { g.push('No registry source with stated years covers ' + yearText(y) + ' for this region.'); }
     if (meta.rows_without_place) {
       g.push(meta.rows_without_place + ' registry rows state no place and ' + meta.unplaced_rows +
         ' name only places this page cannot put on the map (seas, cities and historical regions), so they are listed for no ' +
@@ -922,7 +1024,8 @@
         /* a list counts as checked only when its file loaded; a file that did not load is data not available, never zero */
         model.missing = { regions: p[0].filter(function (d) { return !d; }).length,
           tiles: p[1].filter(function (d) { return !d; }).length, airfields: p[8].filter(function (d) { return !d; }).length };
-        model.sources = sourcesFor(year, p[0], meta, date, lat, lon, model.place.regions || []);
+        model.study = studyAt(meta, lat, lon, model.time);
+        model.sources = sourcesFor(year, p[0], meta, date, lat, lon, model.place.regions || [], model.study ? model.study.accounts : null);
         model.watch = stationsNear(lat, lon, km, year, p[1], meta);
         model.withheldStations = p[1].reduce(function (a, d) { return a + (d && finite(d.withheld) ? d.withheld : 0); }, 0);
         model.airfields = ap.source ? airfieldsNear(lat, lon, km, p[8]) : null;
@@ -1022,7 +1125,7 @@
           model.events.kp = { status: 'none', short: SEE_GAPS, note: 'The geomagnetic index Kp is not held for ' + date +
             (meta.kp.held ? '; it is held from ' + meta.kp.held : '') + '.' };
         }
-        model.weather = weatherModel(wx, wxSets, p[5], wxHeldMonth, lat, lon, ms, date, meta.weather && meta.weather.held);
+        model.weather = weatherModel(wx, wxSets, p[5], wxHeldMonth, lat, lon, ms, date, meta.weather && meta.weather.held, meta.built);
         model.envelope = envelope(model, meta);
         model.gaps = gaps(model, meta);
         /* no airfield within the radius: the nearest ones of the wider block, so the page can say how far the nearest is */
@@ -1037,8 +1140,8 @@
   }
 
   var api = { fill: fill, linkValues: linkValues, parseMoment: parseMoment, isoDate: isoDate, yearText: yearText,
-    spanText: spanText, licenceText: licenceText, unlistedLine: unlistedLine, distanceKm: distanceKm, tilesFor: tilesFor, tileName: tileName, placeOf: placeOf,
-    regionKeys: regionKeys, sourcesFor: sourcesFor, stationsNear: stationsNear, airfieldsNear: airfieldsNear,
+    spanText: spanText, licenceText: licenceText, unlistedLine: unlistedLine, networkReaches: networkReaches, distanceKm: distanceKm, tilesFor: tilesFor, tileName: tileName, placeOf: placeOf,
+    regionKeys: regionKeys, sourcesFor: sourcesFor, studyAt: studyAt, topicRank: topicRank, kpText: kpText, weatherModel: weatherModel, WX_ONGOING: WX_ONGOING, stationsNear: stationsNear, airfieldsNear: airfieldsNear,
     vagueWindow: vagueWindow, reentriesNear: reentriesNear, fireballsNear: fireballsNear, airfieldUrl: airfieldUrl,
     fireballUrl: fireballUrl, solarText: solarText, signed: signed, group: group, precisionOf: precisionOf,
     readTile: readTile, weatherAt: weatherAt, weatherCell: weatherCell, compass: compass, dossier: dossier };
@@ -1348,7 +1451,7 @@
     var W = 240, H = 90, bw = 26;
     var s = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': 'd-kp-t' });
     fig.appendChild(s);
-    s.appendChild(svgEl('title', { id: 'd-kp-t' }, 'Kp for each 3 hours of ' + date + ' UTC: ' + vals.map(function (v) { return finite(v) ? v.toFixed(1) : 'not given'; }).join(', ')));
+    s.appendChild(svgEl('title', { id: 'd-kp-t' }, 'Kp for each 3 hours of ' + date + ' UTC: ' + vals.map(function (v) { return finite(v) ? kpText(v) : 'not given'; }).join(', ')));
     s.appendChild(svgEl('line', { x1: 10, y1: 70, x2: 10 + 8 * (bw + 2), y2: 70, 'class': 'd-kp-axis' }));
     vals.forEach(function (v, i) {
       var x = 12 + i * (bw + 2);
@@ -1432,9 +1535,9 @@
     var K = m.events.kp;
     if (K.status === 'held') {
       if (K.day) { kpStrip(box, K.day, m.date); }
-      table(box, ['3 hours from, UTC', 'Kp'], K.near.map(function (k) { return [isoMinute(k.start).replace('T', ' ').replace('Z', ''), k.value.toFixed(2) + (k.prelim ? ' (preliminary)' : '')]; }),
+      table(box, ['3 hours from, UTC', 'Kp'], K.near.map(function (k) { return [isoMinute(k.start).replace('T', ' ').replace('Z', ''), kpText(k.value) + (k.prelim ? ' (preliminary)' : '')]; }),
         'Kp in the 3 hour intervals within 6 hours of the moment', null, [1]);
-      add(box, el('p', null, 'Highest Kp within 6 hours of the moment: ' + K.max.toFixed(2) + (finite(K.ap) ? '; daily Ap ' + K.ap : '') +
+      add(box, el('p', null, 'Highest Kp within 6 hours of the moment: ' + kpText(K.max) + (finite(K.ap) ? '; daily Ap ' + K.ap : '') +
         '. Kp is one index for the whole planet; this site does not compute the geomagnetic latitude of the place.' +
         (K.prelim ? ' Some values are preliminary and may still change.' : '')));
     } else {
@@ -1468,7 +1571,10 @@
   function drawWeather(m) {
     var box = els.weather, W = m.weather, wp = m.meta.weather && m.meta.weather.product;
     clear(box);
-    if (W.status !== 'held') { add(box, el('p', 'empty', W.short)); }
+    if (W.status !== 'held') {
+      add(box, el('p', 'empty', W.short));
+      if (W.status === 'not_yet_held' && W.ongoing) { add(box, el('p', 'note', WX_ONGOING)); }
+    }
     else {
       var rows = [], vals = W.values.values;
       WX_ORDER.forEach(function (k) {
@@ -1569,7 +1675,11 @@
       '; with ' + m.keys.filter(function (k) { return k.indexOf('r-') === 0; }).map(function (k) { return k.slice(2); }).join(', ') +
       ' and world-wide sources. ' + fmtN(S.counts.covers) + ' sources state years covering ' + yearText(m.year) + ', ' +
       fmtN(S.counts.partial) + ' state only a start or an end, ' + fmtN(S.counts.undated) + ' state no years; ' + fmtN(S.linked) +
-      ' have a tested link to their own record for this date or place. Within each group: a tested link first; then by place, a source filed under the point\'s state or region or naming a town in it, then a country, a continent, a hemisphere, the world, and last a source whose narrower places all lie elsewhere; then a source on the sky, aviation, or the official and military records; then the narrowest span.'));
+      ' have a tested link to their own record for this date or place.' +
+      (S.named.length ? ' The ' + fmtN(S.named.length) + ' source' + (S.named.length === 1 ? '' : 's') + ' of the accounts that the ' + m.study.label +
+        ' study names ' + (S.named.length === 1 ? 'comes' : 'come') + ' first, whatever ' + (S.named.length === 1 ? 'its' : 'their') + ' years, and ' +
+        (S.named.length === 1 ? 'is' : 'are') + ' not counted again below.' : '') +
+      ' Within each group: a tested link first; then by place, a source filed under the point\'s state or region or naming a town in it, then a country, a continent, a hemisphere, the world, and last a source whose narrower places all lie elsewhere; then a source on accounts of things seen in the sky, then one on the sky or the air, then the official and military records; then the narrowest span.'));
     add(box, el('p', 'd-src', 'Country from the airfields of the OurAirports list in the same 1 degree square (or the closest ones).'));
     function render(ul) {
       return function (target, rows) {
@@ -1582,8 +1692,8 @@
       li.appendChild(rowLink(e.id, e.title));
       /* every place the row states, the one this point matched in bold, so the row reads as filed where it says */
       var line = add(li, el('div', 'deed-line'));
-      text(line, spanText(e.start, e.end) + '; ' + ((e.places.length || e.via.length) > 1 ? 'places ' : 'place '));
       var shown = e.places.length ? e.places : e.via;
+      text(line, spanText(e.start, e.end) + '; ' + (shown.length ? (shown.length > 1 ? 'places ' : 'place ') : 'no place stated'));
       shown.forEach(function (pl, k) {
         if (k) { text(line, ', '); }
         if (e.via.indexOf(pl) >= 0 || (e.region && e.region === pl)) { add(line, el('strong', 'd-place-match', pl)); }
@@ -1623,8 +1733,15 @@
     }
     if (m.missing.regions) { add(box, el('p', 'empty', m.missing.regions + ' region files could not be loaded; this list is not complete.')); }
     /* no absence while a region file or the place lookup failed: the list is only incomplete then */
+    if (S.named.length) {
+      heading(box, 'h3', 'h-named', 'Sources of the accounts named by the ' + m.study.label + ' study (' + fmtN(S.named.length) + ')');
+      var np = add(box, el('p', null, 'The study reads its accounts at these sources; they are not copied here. See '));
+      np.appendChild(link(m.study.page, 'the study plate'));
+      text(np, '.');
+      paged(box, S.named, render(), 'sources');
+    }
     heading(box, 'h3', 'h-covering', 'Sources stating years that cover ' + yearText(m.year) + ' (' + fmtN(S.counts.covers) + ')');
-    if (S.counts.covers) { block(box, S.covers, 'h4', true); } else if (!m.missing.regions && !m.place.unavailable) { add(box, el('p', 'empty', 'No source here states years covering ' + yearText(m.year) + '.')); }
+    if (S.counts.covers) { block(box, S.covers, 'h4', true); } else if (!m.missing.regions && !m.place.unavailable) { add(box, el('p', 'empty', (S.counts.namedCovers ? 'No other source here states years covering ' : 'No source here states years covering ') + yearText(m.year) + '.')); }
     if (S.counts.partial) {
       heading(box, 'h3', 'h-partial', 'Sources stating only a start or an end consistent with ' + yearText(m.year) + ' (' + fmtN(S.counts.partial) + ')');
       block(box, S.partial, 'h4', false);
@@ -1722,9 +1839,10 @@
     clear(els.summaryList);
     els.summaryWhat.textContent = placeText(m.lat, m.lon) + ', ' + m.time.replace('T', ' ').replace('Z', ' UTC') + ' (' + dayText(m.ms) +
       '; ' + solarText(m.ms, m.lon) + ' local mean solar time); stations and airfields within ' + m.radius + ' km.';
+    /* the state in one or two words (set in small capitals), what it counts or why in plain text after it */
     function state(s) {
-      if (s === 'before') { return 'none: no artificial object was in orbit before 4 October 1957'; }
-      return s === 'held' ? 'held' : (s === 'unavailable' ? 'could not load' : 'not held for this date');
+      if (s === 'before') { return ['none', ': no artificial object was in orbit before 4 October 1957']; }
+      return s === 'held' ? ['held', ''] : (s === 'unavailable' ? ['could not load', ''] : ['not held', ' for this date']);
     }
     function cls(s) { return s === 'held' ? 'held' : (s === 'unavailable' ? 'failed' : 'none'); }
     var E = m.events, op = 0, und = 0, unl = 0;
@@ -1732,27 +1850,28 @@
     var A = m.airfields;
     /* a count of stations is never a claim that they operated: those whose stated years cover the date, those listed
        with no years, and the held ones linked only, each said apart */
-    var watchText = m.missing.tiles || m.missing.airfields ? 'could not load in full' :
-      (op ? fmtN(op) : 'none') + ' with stated years covering ' + yearText(m.year) +
+    var watchFailed = m.missing.tiles || m.missing.airfields, watchAny = op || und || (A && A.within.length);
+    var watchText = watchFailed ? ['could not load', ' in full'] : [watchAny ? 'held' : 'none',
+      (op ? ': ' + fmtN(op) : (watchAny ? ': none' : '')) + ' with stated years covering ' + yearText(m.year) +
       (und ? ', ' + fmtN(und) + ' listed with no stated years' : '') +
       (unl ? '; about ' + fmtN(unl) + (op || und ? ' more' : '') + ' held as link only, years not stated' : '') +
-      (A ? '; ' + fmtN(A.within.length) + ' airfield' + (A.within.length === 1 ? '' : 's') + ' listed today (no years)' : '');
-    var S = m.sources.counts;
+      (A ? '; ' + fmtN(A.within.length) + ' airfield' + (A.within.length === 1 ? '' : 's') + ' listed today (no years)' : '')];
+    var S = m.sources.counts, srcFailed = m.missing.regions || m.place.unavailable;
     var items = [
-      ['sky', 'The sky', 'computed', 'computed'],
+      ['sky', 'The sky', ['computed', ''], 'computed'],
       ['launches', 'Launches', state(E.launches.status), cls(E.launches.status)],
       ['reentries', 'Re-entries and landings', state(E.reentries.status), cls(E.reentries.status)],
-      ['fireballs', 'Fireballs (regional lists)', E.fireballs.status === 'held' ? 'held for this region' : state(E.fireballs.status), cls(E.fireballs.status)],
+      ['fireballs', 'Fireballs (regional lists)', E.fireballs.status === 'held' ? ['held', ' for this region'] : state(E.fireballs.status), cls(E.fireballs.status)],
       ['kp', 'Geomagnetic index Kp', state(E.kp.status), cls(E.kp.status)],
       ['weather', 'Weather', state(m.weather.status), cls(m.weather.status)],
-      ['watch', 'Stations and airfields', watchText, m.missing.tiles || m.missing.airfields ? 'failed' : (op || und || (A && A.within.length) ? 'held' : 'none')],
-      ['sources', 'Sources for the region and year', m.missing.regions || m.place.unavailable ? 'could not load in full' :
-        fmtN(S.covers) + ' covering ' + yearText(m.year) + ', ' + fmtN(S.partial) + ' partly dated, ' + fmtN(S.undated) + ' with no years stated',
-        m.missing.regions || m.place.unavailable ? 'failed' : 'held'],
-      ['envelope', 'Known-cause candidates (context only)', 'a checklist of ' + m.envelope.length + ' layers', 'none'],
-      ['gaps', 'Gaps', fmtN(m.gaps.length) + ' stated', 'none']
+      ['watch', 'Stations and airfields', watchText, watchFailed ? 'failed' : (watchAny ? 'held' : 'none')],
+      ['sources', 'Sources for the region and year', srcFailed ? ['could not load', ' in full'] : ['held', ': ' +
+        (S.named ? fmtN(S.named) + ' named by the study, ' : '') + fmtN(S.covers) + ' covering ' + yearText(m.year) + ', ' + fmtN(S.partial) + ' partly dated, ' + fmtN(S.undated) + ' with no years stated'],
+        srcFailed ? 'failed' : 'held'],
+      ['envelope', 'Known-cause candidates (context only)', ['listed', ': a checklist of ' + m.envelope.length + ' layers'], 'none'],
+      ['gaps', 'Gaps', [fmtN(m.gaps.length) + ' stated', ''], 'none']
     ];
-    if (m.place.unavailable) { items.splice(7, 0, ['sources', 'Place lookup', 'could not load', 'failed']); }
+    if (m.place.unavailable) { items.splice(7, 0, ['sources', 'Place lookup', ['could not load', ''], 'failed']); }
     var base = st ? stateHash(st, m) : '';
     items.forEach(function (it) {
       var li = add(els.summaryList, el('li'));
@@ -1764,8 +1883,9 @@
         lastHash = root.location.hash || lastHash;
         focusSection(it[0]);
       });
-      var s = add(li, el('span', 'd-state', it[2]));
+      var s = add(li, el('span', 'd-state', it[2][0]));
       s.setAttribute('data-s', it[3]);
+      if (it[2][1]) { add(li, el('span', 'd-detail', it[2][1])); }
     });
   }
   /* after a run, focus the summary (or the section the address names) and bring it into view (no animation when the

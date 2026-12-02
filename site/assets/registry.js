@@ -153,9 +153,21 @@
   /* the studies and the dossier's named places (meta.studies, meta.places): a search naming one is offered the study and
      the dossier, and a row a study uses says so. Every address is checked against its fixed pattern before it is used. */
   var usedIn = {};   /* row id: the studies whose sources include it */
-  var DOSSIER_AT = /^dossier\.html(?:#lat=-?\d{1,2}(?:\.\d{1,6})?&lon=-?\d{1,3}(?:\.\d{1,6})?&t=\d{4}-\d\d-\d\dT\d\d:\d\dZ)?$/;
+  /* the dossier with no address, at a place and a moment, or at a place only (a named place: the reader then chooses the
+     moment there) */
+  var DOSSIER_AT = /^dossier\.html(?:#lat=-?\d{1,2}(?:\.\d{1,6})?&lon=-?\d{1,3}(?:\.\d{1,6})?(?:&t=\d{4}-\d\d-\d\dT\d\d:\d\dZ)?)?$/;
   function studyHref(h) { return typeof h === 'string' && /^case-[a-z0-9-]+\.html$/.test(h) ? h : null; }
   function dossierHref(h) { return typeof h === 'string' && DOSSIER_AT.test(h) ? h : null; }
+  /* placeHref: a named place's coordinates (meta.places[i].lat and .lon, numbers) as the dossier's place-only address,
+     or null when either is missing or out of range */
+  function placeHref(pl) {
+    var lat = pl ? pl.lat : null, lon = pl ? pl.lon : null;
+    if (typeof lat !== 'number' || typeof lon !== 'number' || !isFinite(lat) || !isFinite(lon) ||
+        lat < -90 || lat > 90 || lon < -180 || lon > 180) { return null; }
+    function four(x) { var v = Math.round(x * 10000) / 10000; return String(v === 0 ? 0 : v); }
+    return dossierHref('dossier.html#lat=' + four(lat) + '&lon=' + four(lon));
+  }
+  /* end placeHref */
   function indexStudies() {
     (meta.studies || []).forEach(function (s) {
       s.key = norm([s.title, s.short, s.place].join(' '));
@@ -186,7 +198,9 @@
       if (!dz || !hit(pl.key)) { return; }
       var p = el('p');
       p.appendChild(document.createTextNode(pl.name + ': '));
-      p.appendChild(link('choose it in A place and a moment', 'dossier.html'));
+      var ph = placeHref(pl);   /* with its coordinates, the dossier opens at the place; else the reader chooses it */
+      p.appendChild(ph ? link('open A place and a moment at this place', ph)
+                       : link('choose it in A place and a moment', 'dossier.html'));
       lines.push(p);
     });
     if (!lines.length && matches.length === 0 && !loading && !failed) {
@@ -222,12 +236,28 @@
     });
   }
 
-  function haystack(r) {
+  function ownParts(r) {
     var parts = [r[0], r[1], V('kind', r[3]), langName(V('language', r[8]))];
     r[4].forEach(function (t) { var v = String(V('topics', t)); parts.push(v, v.replace(/_/g, ' ')); });
     r[7].forEach(function (p) { var v = V('places', p); parts.push(v, placeName(v)); });
+    return parts;
+  }
+  function haystack(r) {
+    var parts = ownParts(r);
     (usedIn[r[0]] || []).forEach(function (s) { parts.push(s.short, s.title, s.place); });   /* the studies that use it */
     return norm(parts.join(' '));
+  }
+  /* the studies through which alone a row matched the search words (none when its own fields hold every word) */
+  function matchedThrough(r, words) {
+    var studies = usedIn[r[0]] || [];
+    if (!words || !words.length || !studies.length) { return []; }
+    var own = norm(ownParts(r).join(' '));
+    var missing = words.filter(function (w) { return own.indexOf(w) < 0; });
+    if (!missing.length) { return []; }
+    return studies.filter(function (s) {
+      var k = norm([s.short, s.title, s.place].join(' '));
+      return studyHref(s.href) && missing.some(function (w) { return k.indexOf(w) >= 0; });
+    });
   }
 
   /* the source group order of the Order by control: tier B, then C, then A; by title within a group */
@@ -363,7 +393,7 @@
     return n;
   }
   /* a card: the title first, then the group, the kind and the identifier (small, at the end of the line) */
-  function card(r, i) {
+  function card(r, i, words) {
     var li = el('li', 'deed');
     var h = el('h3', 'deed-title');
     var a = el('a', null, r[1]);
@@ -394,6 +424,17 @@
     terms.appendChild(verdictNode(verdict, lab));
     terms.appendChild(accessNode(V('access_status', r[9]), 'Access '));
     li.appendChild(terms);
+    /* a row found only because a study uses it says so, so a world-wide source under a place's name is not a puzzle */
+    var through = matchedThrough(r, words);
+    if (through.length) {
+      var why = el('p', 'deed-why', 'Found because it is used in ');
+      through.forEach(function (s, k) {
+        if (k) { why.appendChild(document.createTextNode(k === through.length - 1 ? ' and ' : ', ')); }
+        why.appendChild(link('the ' + (s.short || s.title) + ' study', studyHref(s.href)));
+      });
+      why.appendChild(document.createTextNode('.'));
+      li.appendChild(why);
+    }
     return li;
   }
 
@@ -433,7 +474,8 @@
     if (page < 0) { page = 0; }
     var from = page * PAGE, to = Math.min(from + PAGE, matches.length);
     var frag = document.createDocumentFragment();
-    for (var i = from; i < to; i++) { frag.appendChild(card(rows[matches[i]], matches[i])); }
+    var words = meta ? current().words : [];
+    for (var i = from; i < to; i++) { frag.appendChild(card(rows[matches[i]], matches[i], words)); }
     list.appendChild(frag);
     els.more.hidden = to >= matches.length;
     if (els.prev) { els.prev.hidden = page === 0; }
@@ -664,7 +706,9 @@
     h.id = 'cite-h';
     sec.appendChild(h);
     var addr = rowAddress(r.id);
-    var text = r.title + '. Row ' + r.id + '. The Magonia Cadastre, snapshot of ' + dayText(String(meta.snapshot_date || '')) +
+    /* the compiler is named as compiler of the Cadastre, never as author of the source the row describes */
+    var by = typeof meta.compiler === 'string' && meta.compiler && meta.compiler.length < 120 ? 'In ' + meta.compiler + ' (compiler), ' : '';
+    var text = r.title + '. Row ' + r.id + '. ' + by + 'The Magonia Cadastre, snapshot of ' + dayText(String(meta.snapshot_date || '')) +
       (r.verified_on ? '; row checked ' + dayText(r.verified_on) : '') + '.' + (addr ? ' ' + addr : '');
     var line = el('p', 'cite', text);
     line.id = 'cite-row';

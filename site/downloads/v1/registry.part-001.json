@@ -24495,7 +24495,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "global"
@@ -24512,7 +24512,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-global-2000-year-paleo-hydrodynamics-data-assimilation-product-p",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "0373c8b2b7676bcc",
@@ -40745,7 +40745,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2012,
   "places": [],
   "language": "en",
@@ -40760,7 +40760,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-old-world-drought-atlas",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "05f0ef9fed8e038f",
@@ -112901,7 +112901,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "North America"
@@ -112918,7 +112918,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-north-america-2000-year-hydroclimate-synthesis",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "103ccdd09698738a",
@@ -127529,7 +127529,7 @@
    "climate",
    "marine"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "global"
@@ -127546,7 +127546,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-pages-ocean2k-synthesis-data-set",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "12395162c449bfaa",
@@ -149056,7 +149056,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2016,
   "places": [
    "North America"
@@ -149073,7 +149073,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-north-american-seasonal-precipitation-atlas-naspa",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "1536a3b71c441bd8",
@@ -342373,6 +342373,31 @@
   "verified_on": "2026-11-29"
  },
  {
+  "id": "3124ea79a91ebce5",
+  "title": "Open Data DK (opendata.dk) [Danish municipal and regional open data portal]",
+  "url": "https://www.opendata.dk/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "DK"
+  ],
+  "language": "da",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "31259c5a81c713cf",
   "title": "Tidal Datums, Tidal Range, and Nuisance Flooding Levels for Chesapeake Bay and Delaware Bay",
   "url": "https://doi.org/10.5066/P9G7KGBF",
@@ -361842,7 +361867,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "global"
@@ -361856,7 +361881,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-iso2k-database-global-common-era-paleo-d18o-and-d2h-records",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "3424b8e75ab38e8e",

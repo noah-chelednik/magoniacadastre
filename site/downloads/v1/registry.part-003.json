@@ -1,5 +1,92 @@
 [
  {
+  "id": "72e1dfc583fe8795",
+  "title": "H01230A: NOS Hydrographic Survey , 1874-12-31",
+  "url": "https://catalog.data.gov/dataset/h01230a-nos-hydrographic-survey-1874-12-31",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine",
+   "geology"
+  ],
+  "time_start": 1874,
+  "time_end": 1874,
+  "places": [
+   "US"
+  ],
+  "language": "en",
+  "format": "GZIP, TIFF (scanned survey sheet), XYZ, MrSID",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/h01230a-nos-hydrographic-survey-1874-12-31",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "72e25133ab43fbe5",
+  "title": "Shoreline Data Rescue Project of Grand Haven, Lake Michigan, CM-7907",
+  "url": "https://www.fisheries.noaa.gov/inport/item/60999",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "US",
+   "Great Lakes",
+   "Michigan"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/shoreline-data-rescue-project-of-grand-haven-lake-michigan-cm-7907",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "72e263e5cf7ee51f",
+  "title": "NOAA/WDS Paleoclimatology - O'Connor fire data from Pinalenos_F14, Southeast Arizona - IMPD USF14001",
+  "url": "https://www.ncei.noaa.gov/access/paleo-search/study/36528",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "climate"
+  ],
+  "time_start": 1700,
+  "time_end": 1978,
+  "places": [
+   "US",
+   "Arizona"
+  ],
+  "language": "en",
+  "format": "text",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-oconnor-fire-data-from-pinalenos_f14-southeast-arizona-impd-usf1",
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "72e35c41d485951a",
   "title": "Daily critic",
   "url": "https://zdb-katalog.de/title.xhtml?idn=1011952211",
@@ -28570,8 +28657,8 @@
    "climate",
    "geology"
   ],
-  "time_start": -7364,
-  "time_end": 0,
+  "time_start": -7365,
+  "time_end": -1,
   "places": [
    "CH"
   ],
@@ -28587,7 +28674,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-upper-grindelwald-glacier-holocene-fluctuation-reconstruction",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "771b419c8a4d49d4",
@@ -31377,7 +31464,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1989,
   "places": [
    "US",
@@ -31395,7 +31482,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-graybill-mammoth-creek-pilo-itrdb-ut509",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "77807e5e62e45f6c",
@@ -54724,7 +54811,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2019,
   "places": [
    "North America"
@@ -54741,7 +54828,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-north-american-tree-ring-fire-scar-synthesis-nafss",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "7ad0e6563b82acc2",
@@ -61497,7 +61584,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "Antarctica"
@@ -61514,7 +61601,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-continental-scale-temperature-variability-during-the-past-two-mi",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "7be1b847c77b7a49",
@@ -65149,7 +65236,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 1985,
   "places": [
    "FI"
@@ -65166,7 +65253,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-lake-korttajarvi-finland-2000-year-varved-sediment-data",
-  "verified_on": "2026-11-29"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "7c6e044ef0fcc3f3",
@@ -77364,7 +77451,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2005,
   "places": [
    "Central America",
@@ -77382,7 +77469,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-the-living-blended-drought-atlas-lbda-north-american-drought-rec",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "7e2ca91bc09b5dbc",
@@ -111577,7 +111664,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2017,
   "places": [
    "US"
@@ -111594,7 +111681,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-living-blended-drought-atlas-lbda-version-2-recalibrated-reconst",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "82f88a357375c14f",
@@ -183478,6 +183565,31 @@
   "verified_on": "2026-11-25"
  },
  {
+  "id": "8d60359fb4ceb999",
+  "title": "data.gov.be [Belgian federal open data portal]",
+  "url": "https://data.gov.be/",
+  "tier": "A",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "BE"
+  ],
+  "language": "nl",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-29"
+ },
+ {
   "id": "8d609fbdd1111a27",
   "title": "Repeat microgravity data from Yellowstone National Park, Wyoming",
   "url": "https://doi.org/10.5066/P9LXC4P3",
@@ -202416,7 +202528,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "Antarctica"
@@ -202433,7 +202545,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-pages-antarctica2k-temperature-reconstructions",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "9019f49ab1601bb9",
@@ -203255,7 +203367,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2006,
   "places": [
    "North America"
@@ -203272,7 +203384,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-cook-et-al-2008-north-american-drought-atlas-version-2a",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "9036491a5aa3b0ee",
@@ -258758,7 +258870,7 @@
   "places": [],
   "language": "en",
   "format": "microfilm (94 rolls, T-1206); textual records",
-  "size": "12,618 sightings; about 42 cubic feet of textual records",
+  "size": "12,618 reports to the project, 1947 to 1969; about 42 cubic feet of textual records",
   "access_status": "open",
   "access_method": [
    "manual"
@@ -258767,7 +258879,7 @@
   "licence_verdict": "open",
   "licence_label": "US public domain (17 U.S.C. 105)",
   "licence_evidence_url": "https://www.law.cornell.edu/uscode/text/17/105",
-  "verified_on": "2026-10-27"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "980de904dd24e202",
@@ -258946,7 +259058,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "BO"
@@ -258963,7 +259075,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-illimani-ice-core-2000-year-pb-concentration-and-pb-isotope-data",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "9814c30968827b0a",
@@ -271302,7 +271414,7 @@
    "climate",
    "marine"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2013,
   "places": [
    "US",
@@ -271320,7 +271432,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-salt-pond-massachusetts-2000-year-storm-event-frequency-data",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "99eb7351cfad6371",
@@ -357063,7 +357175,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2000,
   "places": [
    "global"
@@ -357080,7 +357192,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-ljungqvist-2009-temperature-proxy-records-last-two-millennia",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "a5ebff524785595b",
@@ -372380,7 +372492,7 @@
   "topics": [
    "climate"
   ],
-  "time_start": 0,
+  "time_start": -1,
   "time_end": 2007,
   "places": [
    "Antarctica"
@@ -372397,7 +372509,7 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-james-ross-island-antarctica-ice-core-2000-year-annual-deuterium",
-  "verified_on": "2026-11-24"
+  "verified_on": "2026-12-01"
  },
  {
   "id": "a7ff601d0228ae0a",
@@ -397875,124 +397987,5 @@
   "licence_label": null,
   "licence_evidence_url": "https://ufo.com.br/",
   "verified_on": "2026-10-27"
- },
- {
-  "id": "ab7a0994e04313c6",
-  "title": "경상북도 청송군_보광사 극락전 가을 항공VR 영상 [Autumn aerial VR video of Bogwangsa Temple Geukrakjeon in Cheongsong-gun]",
-  "url": "https://www.data.go.kr/data/15109552/fileData.do",
-  "tier": "C",
-  "kind": "dataset",
-  "topics": [
-   "culture"
-  ],
-  "time_start": null,
-  "time_end": null,
-  "places": [
-   "KR",
-   "North Gyeongsang"
-  ],
-  "language": "ko",
-  "format": "MP4",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk"
-  ],
-  "access_reason": null,
-  "licence_verdict": "open",
-  "licence_label": null,
-  "licence_evidence_url": "https://www.data.go.kr/data/15109552/fileData.do",
-  "verified_on": "2026-11-25"
- },
- {
-  "id": "ab7ab36a8ee55820",
-  "title": "Der Grundstein [The Foundation Stone]",
-  "url": "https://zdb-katalog.de/title.xhtml?idn=1068939001",
-  "tier": "B",
-  "kind": "periodical",
-  "topics": [
-   "general"
-  ],
-  "time_start": 1888,
-  "time_end": 1933,
-  "places": [
-   "DE",
-   "Berlin",
-   "Hamburg"
-  ],
-  "language": "de",
-  "format": "digitised scans (online viewer)",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": "CC0",
-  "licence_evidence_url": "https://zeitschriftendatenbank.de/ueber-uns/datenlizenz",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "ab7ba00c8c5f8040",
-  "title": "H02869: NOS Hydrographic Survey , 1907-04-24",
-  "url": "https://catalog.data.gov/dataset/h02869-nos-hydrographic-survey-1907-04-24",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine",
-   "geology"
-  ],
-  "time_start": 1907,
-  "time_end": 1907,
-  "places": [
-   "CA",
-   "US",
-   "British Columbia"
-  ],
-  "language": "en",
-  "format": "GZIP, TIFF (scanned survey sheet), XYZ, text, MrSID",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/h02869-nos-hydrographic-survey-1907-04-24",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "ab7c6336de0b532b",
-  "title": "H03768: NOS Hydrographic Survey",
-  "url": "https://catalog.data.gov/dataset/h03768-nos-hydrographic-survey",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine",
-   "geology"
-  ],
-  "time_start": null,
-  "time_end": null,
-  "places": [
-   "US",
-   "Chesapeake Bay",
-   "Virginia"
-  ],
-  "language": "en",
-  "format": "GZIP, TIFF (scanned survey sheet), MrSID",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/h03768-nos-hydrographic-survey",
-  "verified_on": "2026-11-29"
  }
 ]
