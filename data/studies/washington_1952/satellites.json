@@ -1,8 +1,8 @@
 {
- "what": "for each instant checked: the Sun's altitude and the Earth's shadow from the planetary ephemerides, and how many catalogued objects were in orbit and could have been sunlit above 10 degrees elevation with the sky dark; orbits are the catalogue's latest values, not those of the date",
+ "what": "for each instant checked: the Sun's altitude and the Earth's shadow from the planetary ephemerides, and how many objects of GCAT's catalogue were in orbit and could have been sunlit above 10 degrees elevation with the sky dark; each object's orbit is GCAT's canonical orbit, from its early operations, not its orbit on the date",
  "source_row_ids": [
-  "a37e83ccef7a4c02",
-  "fd010ee6a4b4f2bd"
+  "74ae140bc0a3a8b1",
+  "a37e83ccef7a4c02"
  ],
  "columns": [
   "window",

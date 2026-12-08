@@ -198,15 +198,15 @@
     "satellites": {
      "instants": 9,
      "catalogued_in_orbit": [
-      16235,
-      16235
+      16058,
+      16058
      ],
      "could_be_sunlit_above_10_deg": [
-      9758,
-      15916
+      13759,
+      16052
      ],
      "source_row_ids": [
-      "fd010ee6a4b4f2bd"
+      "74ae140bc0a3a8b1"
      ]
     }
    }

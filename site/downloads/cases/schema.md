@@ -24,7 +24,7 @@ The three studies:
 | `<case>/case.json` | the study: its reference point, time zone, the periods examined, the number of copied records in each group, and the derived results for each period |
 | `<case>/records/<group>.jsonl` | the copied records, one JSON object per line |
 | `<case>/sky_positions.json` | computed altitude and azimuth of the Sun, the Moon, five planets and 16 bright stars at the reference point, every hour of the study nights and every 15 minutes within the periods |
-| `<case>/satellites.json` | for each instant checked: the Sun's depression, the height of the Earth's shadow, and counts of catalogued objects in orbit and possibly sunlit; the number of catalogued decays per day; and `reentries`, each object that GCAT dates to a day of the span searched, with its COSPAR designation, the catalogue's name, the kind of object, whether it re-entered or landed, and the time and precision GCAT gives |
+| `<case>/satellites.json` | for each instant checked: the Sun's depression, the height of the Earth's shadow, and counts of the objects of GCAT's catalogue in orbit and possibly sunlit; the number of re-entries and landings GCAT dates to a day without marking it uncertain; and `reentries`, each object that GCAT dates to a day of the span searched, with its COSPAR designation, the catalogue's name, the kind of object, whether it re-entered or landed, and the time and precision GCAT gives |
 | `<case>/soundings.json` | the temperature inversions found in each radiosonde sounding from a site run by a US federal agency (strength, base, depth): Washington National and Tucson; empty for Rendlesham |
 | `washington_1952/press_1952.json` | the 1952 press items: date, publication or wire dateline, page, the number of papers that printed a wire story, and a link where the page is open; and counts per day |
 
@@ -40,7 +40,6 @@ foreign contributions); and no wording of a third party is reproduced. Everythin
 - Derived only. Where the terms allow the data to be used freely but the records are not marked for copying, this download
   gives only results computed here: nearest values, ranges, counts and computed positions, each naming its source.
   - The planetary ephemerides may be used by anyone; the files are not copied, the positions computed from them are given.
-  - The public satellite catalogue gives counts only.
   - The US station archives (hourly station observations, daily summaries, radiosonde soundings) include observations
     supplied by foreign, volunteer and other non-federal services, so their terms as a whole are not known. Results are
     derived only for the stations run by US federal agencies (the National Weather Service, the FAA and the US military),
@@ -163,10 +162,15 @@ the study but given as links only.
 - A sounding is taken where the balloon is released; it drifts as it rises.
 - Station names are as the archives list them today, and an airfield listing is the current one: its status in the study
   year is not stated.
-- Satellite counts use the public satellite catalogue, which keeps the latest or final orbit of each object, not its orbit
-  on the study date. Objects never catalogued are absent. No orbital element sets of the dates were used, so no pass over a
-  site is claimed. In 1952 no artificial satellite was in orbit.
-- Catalogued decays carry a date only, with no time or ground point.
+- Satellite counts use GCAT's catalogue of space objects, which gives each object one canonical orbit, from its early
+  operations, not its orbit on the study date. It follows the US catalogue numbers and also holds objects that have none;
+  objects found only in GCAT's other catalogues are absent. An object is counted until its catalogued phase ends, whether
+  by re-entry, landing, docking, renaming or breakup. Where GCAT gives a date only to the month, year or decade, or marks
+  it uncertain, the object is counted while the date allows it to be in orbit; such a date is never read as a day. No
+  orbital element sets of the dates were used, so no pass over a site is claimed. In 1952 no artificial satellite was in
+  orbit.
+- Re-entries and landings carry the date, and the time where GCAT gives one, at GCAT's precision; most have a date only,
+  with no ground point.
 
 ## Gaps, study by study
 

@@ -1,8 +1,8 @@
 {
- "what": "for each instant checked: the Sun's altitude and the Earth's shadow from the planetary ephemerides, and how many catalogued objects were in orbit and could have been sunlit above 10 degrees elevation with the sky dark; orbits are the catalogue's latest values, not those of the date",
+ "what": "for each instant checked: the Sun's altitude and the Earth's shadow from the planetary ephemerides, and how many objects of GCAT's catalogue were in orbit and could have been sunlit above 10 degrees elevation with the sky dark; each object's orbit is GCAT's canonical orbit, from its early operations, not its orbit on the date",
  "source_row_ids": [
-  "a37e83ccef7a4c02",
-  "fd010ee6a4b4f2bd"
+  "74ae140bc0a3a8b1",
+  "a37e83ccef7a4c02"
  ],
  "columns": [
   "window",
@@ -25,11 +25,11 @@
    150.3,
    78.4,
    1,
-   16235,
-   15916,
-   2268,
-   1435,
-   12213
+   16058,
+   16052,
+   2260,
+   1260,
+   11393
   ],
   [
    1,
@@ -38,11 +38,11 @@
    238.4,
    114.4,
    1,
-   16235,
-   15913,
-   2267,
-   1434,
-   12212
+   16058,
+   16052,
+   2260,
+   1260,
+   11393
   ],
   [
    1,
@@ -51,11 +51,11 @@
    348.3,
    155.7,
    1,
-   16235,
-   15724,
-   2187,
-   1378,
-   12159
+   16058,
+   16050,
+   2258,
+   1260,
+   11393
   ],
   [
    1,
@@ -64,11 +64,11 @@
    481.3,
    202.3,
    1,
-   16235,
-   15074,
-   2166,
-   1348,
-   11560
+   16058,
+   16041,
+   2251,
+   1260,
+   11392
   ],
   [
    1,
@@ -77,11 +77,11 @@
    638.7,
    254.1,
    1,
-   16235,
-   13858,
-   2153,
-   1323,
-   10382
+   16058,
+   16034,
+   2247,
+   1260,
+   11389
   ],
   [
    1,
@@ -90,11 +90,11 @@
    822.3,
    310.9,
    1,
-   16235,
-   12821,
-   2150,
-   1294,
-   9377
+   16058,
+   16002,
+   2226,
+   1260,
+   11379
   ],
   [
    2,
@@ -103,11 +103,11 @@
    1547.6,
    509.8,
    1,
-   16235,
-   10605,
-   2102,
-   1199,
-   7304
+   16058,
+   15022,
+   2218,
+   1259,
+   10483
   ],
   [
    2,
@@ -116,11 +116,11 @@
    1853.7,
    584.6,
    1,
-   16235,
-   10225,
-   2079,
-   1183,
-   6963
+   16058,
+   14449,
+   2193,
+   1245,
+   9952
   ],
   [
    2,
@@ -129,23 +129,22 @@
    2194.3,
    662.7,
    1,
-   16235,
-   9758,
-   2047,
-   1118,
-   6593
+   16058,
+   13759,
+   2154,
+   1195,
+   9359
   ]
  ],
  "decays_per_day": {
   "1997-03-10": 2,
-  "1997-03-12": 1,
   "1997-03-13": 2,
   "1997-03-14": 1,
   "1997-03-16": 1,
   "1997-03-17": 2
  },
  "decays_source_row_ids": [
-  "fd010ee6a4b4f2bd"
+  "74ae140bc0a3a8b1"
  ],
  "reentries": [
   {
