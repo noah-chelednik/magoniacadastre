@@ -1,7 +1,7 @@
 {
  "contract_version": 1,
  "export": "unified_v1",
- "snapshot_date": "2026-12-07",
+ "snapshot_date": "2026-12-08",
  "cases": {
   "washington_1952": {
    "records": 1634,

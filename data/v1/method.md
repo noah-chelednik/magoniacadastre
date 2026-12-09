@@ -111,8 +111,7 @@ records of the world hold for that place and day? It is put together in the read
 shows the computed sky, launches, re-entries and the geomagnetic index, the weather where held, the listed stations nearby
 whose stated years cover that year (with those listed with no stated years, and a count of those held as link only, years
 not stated, said apart; a station is never claimed to have been operating), the registry sources whose stated places and years cover the point, a checklist of known-cause candidates in the held
-records, and the gaps. Weather from 1940 on is still being added month by month; every month will be in place by the end
-of December 2026.
+records, and the gaps.
 
 The sky is computed from published astronomical methods (Meeus, Astronomical Algorithms, 1998); against a modern ephemeris it
 agrees within 0.05 degree for the study dates. Where a source can be asked about a date and a place through the address of a

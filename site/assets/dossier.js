@@ -652,9 +652,9 @@
   }
   /* the weather from 1940 on is still arriving month by month; said where a month is not yet held, in snapshots built
      before the date by which every month is to be in place */
-  var WX_ONGOING = 'Weather from 1940 on is still being added month by month; every month will be in place by the end of December 2026.';
+  var WX_ONGOING = 'Weather from 1940 on is still being added month by month; every month will be in place by the end of January 2027.';
   function wxOngoing(month, built) {
-    return month >= '1940-01' && typeof built === 'string' && built < '2027-01-01';
+    return month >= '1940-01' && typeof built === 'string' && built < '2027-02-01';
   }
   function weatherModel(wx, wxSets, blobs, heldMonth, lat, lon, ms, date, held, built) {
     if (!wx) { return { status: 'none', short: SEE_GAPS, note: 'Daily weather by region is not yet available on this site.' }; }

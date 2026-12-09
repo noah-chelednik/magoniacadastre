@@ -1,662 +1,5 @@
 [
  {
-  "id": "68e593986fda7320",
-  "title": "NOAA/WDS Paleoclimatology - Kipfmueller fire data from Dahlgren Portage - IMPD USDHP001",
-  "url": "https://www.ncei.noaa.gov/access/paleo-search/study/42490",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "climate"
-  ],
-  "time_start": 1688,
-  "time_end": 1964,
-  "places": [
-   "US",
-   "Minnesota"
-  ],
-  "language": "en",
-  "format": "text",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-kipfmueller-fire-data-from-dahlgren-portage-impd-usdhp001",
-  "verified_on": "2026-11-24"
- },
- {
-  "id": "68e5b459139c84c8",
-  "title": "H10231: NOS Hydrographic Survey , Icy Strait, Alaska, 1986-11-14",
-  "url": "https://catalog.data.gov/dataset/h10231-nos-hydrographic-survey-icy-strait-alaska-1986-11-14",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine",
-   "geology"
-  ],
-  "time_start": 1986,
-  "time_end": 1986,
-  "places": [
-   "US",
-   "Alaska"
-  ],
-  "language": "en",
-  "format": "GZIP, TIFF (scanned survey sheet), XYZ, text, MrSID",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/h10231-nos-hydrographic-survey-icy-strait-alaska-1986-11-14",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "68e7841c7aef91e7",
-  "title": "La quintana [The quintain]",
-  "url": "https://zdb-katalog.de/title.xhtml?idn=1010543350",
-  "tier": "B",
-  "kind": "periodical",
-  "topics": [
-   "general"
-  ],
-  "time_start": 1885,
-  "time_end": 1886,
-  "places": [
-   "IT",
-   "Luino"
-  ],
-  "language": "it",
-  "format": "digitised scans (online viewer)",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": "CC0",
-  "licence_evidence_url": "https://zeitschriftendatenbank.de/ueber-uns/datenlizenz",
-  "verified_on": "2026-12-06"
- },
- {
-  "id": "68eaf6a953440d04",
-  "title": "H08227: NOS Hydrographic Survey , Port Moller, Alaska, 1955-08-31",
-  "url": "https://catalog.data.gov/dataset/h08227-nos-hydrographic-survey-port-moller-alaska-1955-08-31",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine",
-   "geology"
-  ],
-  "time_start": 1955,
-  "time_end": 1955,
-  "places": [
-   "US",
-   "Alaska"
-  ],
-  "language": "en",
-  "format": "GZIP, TIFF (scanned survey sheet), XYZ, MrSID",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/h08227-nos-hydrographic-survey-port-moller-alaska-1955-08-31",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "68eb9b58962007a5",
-  "title": "GPM DPR L2A Environment 1.5 hours 5 km",
-  "url": "https://disc.gsfc.nasa.gov/datacollection/GPM_2ADPRENV_07.html",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "weather"
-  ],
-  "time_start": 2014,
-  "time_end": 2026,
-  "places": [
-   "global"
-  ],
-  "language": "en",
-  "format": "GZIP",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "api",
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/gpm-dpr-l2a-environment-1-5-hours-5-km-v07-gpm_2adprenv",
-  "verified_on": "2026-11-24"
- },
- {
-  "id": "68ecf3e7ce1bff6f",
-  "title": "Philip Weekly Review and Bad River News",
-  "url": "https://zdb-katalog.de/title.xhtml?idn=1414979282",
-  "tier": "B",
-  "kind": "periodical",
-  "topics": [
-   "general"
-  ],
-  "time_start": 1912,
-  "time_end": 1918,
-  "places": [
-   "US",
-   "Philip, Stanley County, S.D."
-  ],
-  "language": "en",
-  "format": "digitised scans (online viewer)",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": "CC0",
-  "licence_evidence_url": "https://zeitschriftendatenbank.de/ueber-uns/datenlizenz",
-  "verified_on": "2026-12-06"
- },
- {
-  "id": "68ed17fe0f62dee2",
-  "title": "H08139: NOS Hydrographic Survey , Vicinity of Three Arm Islands, Alaska, 1954-08-21",
-  "url": "https://catalog.data.gov/dataset/h08139-nos-hydrographic-survey-vicinity-of-three-arm-islands-alaska-1954-08-21",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine",
-   "geology"
-  ],
-  "time_start": 1954,
-  "time_end": 1954,
-  "places": [
-   "US",
-   "Alaska"
-  ],
-  "language": "en",
-  "format": "GZIP, TIFF (scanned survey sheet), XYZ, MrSID",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/h08139-nos-hydrographic-survey-vicinity-of-three-arm-islands-alaska-1954-08-21",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "68ef5398e75bcb2f",
-  "title": "MODIS/Terra Land Surface Temperature/3-Band Emissivity Daily L3 Global 1km SIN Grid Day V006",
-  "url": "https://doi.org/10.5067/MODIS/MOD21A1D.006",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "weather"
-  ],
-  "time_start": 2000,
-  "time_end": 2005,
-  "places": [
-   "global"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "unknown",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/modis-terra-land-surface-temperature-3-band-emissivity-daily-l3-global-1km-sin-grid-day-v0",
-  "verified_on": "2026-11-24"
- },
- {
-  "id": "68f1b4531dd29020",
-  "title": "GOM OI - TOS RGB Imagery 2017-04-25",
-  "url": "https://www.fisheries.noaa.gov/inport/item/57625",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine",
-   "hazards"
-  ],
-  "time_start": 2017,
-  "time_end": 2017,
-  "places": [
-   "US",
-   "Louisiana"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "unknown",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/gom-oi-tos-rgb-imagery-2017-04-25",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "68f420931957b9dd",
-  "title": "LBA-ECO CD-03 Nocturnal Meteorological Data, Forest and Pasture Sites, Para, Brazil",
-  "url": "https://doi.org/10.3334/ORNLDAAC/1108",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "weather"
-  ],
-  "time_start": 2001,
-  "time_end": 2003,
-  "places": [
-   "BR"
-  ],
-  "language": "en",
-  "format": "ZIP",
-  "size": "2003 measurements",
-  "access_status": "registration",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/lba-eco-cd-03-nocturnal-meteorological-data-forest-and-pasture-sites-para-brazil",
-  "verified_on": "2026-11-24"
- },
- {
-  "id": "68f46c510ba2a5d9",
-  "title": "SHRIMP U-Pb geochronologic data for zircon and titanite from Mesoproterozoic rocks of the St. Francois Mountains terrane, southeast Missouri, U.S.A.",
-  "url": "https://doi.org/10.5066/P95Q3QC4",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "geology"
-  ],
-  "time_start": null,
-  "time_end": null,
-  "places": [
-   "US",
-   "Missouri"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/shrimp-u-pb-geochronologic-data-for-zircon-and-titanite-from-mesoproterozoic-rocks-of-the-",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "68f476fe179e9fa0",
-  "title": "H06377: NOS Hydrographic Survey , 1938-12-31",
-  "url": "https://catalog.data.gov/dataset/h06377-nos-hydrographic-survey-1938-12-31",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine",
-   "geology"
-  ],
-  "time_start": 1938,
-  "time_end": 1938,
-  "places": [
-   "US",
-   "Alaska"
-  ],
-  "language": "en",
-  "format": "GZIP, TIFF (scanned survey sheet), XYZ, text, MrSID",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/h06377-nos-hydrographic-survey-1938-12-31",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "68f4965919c4af5d",
-  "title": "행정안전부_지진해일대피지구_표지판 [Ministry of the Interior and Safety: Tsunami evacuation zone signs]",
-  "url": "https://www.data.go.kr/data/15169766/fileData.do",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "tsunami",
-   "hazards"
-  ],
-  "time_start": null,
-  "time_end": null,
-  "places": [
-   "KR"
-  ],
-  "language": "ko",
-  "format": "CSV",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk"
-  ],
-  "access_reason": null,
-  "licence_verdict": "open",
-  "licence_label": null,
-  "licence_evidence_url": "https://www.data.go.kr/data/15169766/fileData.do",
-  "verified_on": "2026-11-25"
- },
- {
-  "id": "68f58104e9c8b2f9",
-  "title": "H07987: NOS Hydrographic Survey , 1957-12-31",
-  "url": "https://catalog.data.gov/dataset/h07987-nos-hydrographic-survey-1957-12-31",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine",
-   "geology"
-  ],
-  "time_start": 1957,
-  "time_end": 1957,
-  "places": [
-   "US",
-   "Alaska"
-  ],
-  "language": "en",
-  "format": "GZIP, TIFF (scanned survey sheet), XYZ",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/h07987-nos-hydrographic-survey-1957-12-31",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "68f82b3b6be90ce9",
-  "title": "NOAA/WDS Paleoclimatology - Copenheaver - Walker Cove Research Natural Area - ACSH - ITRDB NC029",
-  "url": "https://www.ncei.noaa.gov/access/paleo-search/study/33892",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "climate"
-  ],
-  "time_start": 1817,
-  "time_end": 2016,
-  "places": [
-   "US",
-   "North Carolina"
-  ],
-  "language": "en",
-  "format": "text",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-copenheaver-walker-cove-research-natural-area-acsh-itrdb-nc029",
-  "verified_on": "2026-11-24"
- },
- {
-  "id": "68f8c1106d3612fb",
-  "title": "Current meter and other data from FIXED PLATFORMS from the NW Atlantic (limit-40 W) from 1975-05-09 to 1975-12-01 (NCEI Accession 7900279)",
-  "url": "https://www.ncei.noaa.gov/archive/accession/7900279",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine"
-  ],
-  "time_start": 1975,
-  "time_end": 1975,
-  "places": [
-   "North Atlantic"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/current-meter-and-other-data-from-fixed-platforms-from-the-nw-atlantic-limit-40-w-from-197",
-  "verified_on": "2026-11-24"
- },
- {
-  "id": "68f9c0b848ba03e4",
-  "title": "ROSETTA-ORBITER 67P RPCLAP 3ESC4 CALIB2 V1.0",
-  "url": "https://catalog.data.gov/dataset/rosetta-orbiter-67p-rpclap-3esc4-calib2-v1-0-75099",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "astronomy"
-  ],
-  "time_start": null,
-  "time_end": null,
-  "places": [],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "unknown",
-  "access_method": [],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/rosetta-orbiter-67p-rpclap-3esc4-calib2-v1-0-75099",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "68fa962f1abd2646",
-  "title": "The Fool-Killer (Moravian Falls, N.C.)",
-  "url": "https://zdb-katalog.de/title.xhtml?idn=1414970471",
-  "tier": "B",
-  "kind": "periodical",
-  "topics": [
-   "general"
-  ],
-  "time_start": 1910,
-  "time_end": 1917,
-  "places": [
-   "US",
-   "Moravian Falls, N.C."
-  ],
-  "language": "en",
-  "format": "digitised scans (online viewer)",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": "CC0",
-  "licence_evidence_url": "https://zeitschriftendatenbank.de/ueber-uns/datenlizenz",
-  "verified_on": "2026-12-06"
- },
- {
-  "id": "68fbd4a765bc5cda",
-  "title": "L02131: NOS Hydrographic Survey , 1948-12-31",
-  "url": "https://catalog.data.gov/dataset/l02131-nos-hydrographic-survey-1948-12-31",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "marine",
-   "geology"
-  ],
-  "time_start": 1948,
-  "time_end": 1948,
-  "places": [
-   "US",
-   "Great Lakes"
-  ],
-  "language": "en",
-  "format": "GZIP, XYZ",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/l02131-nos-hydrographic-survey-1948-12-31",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "68fc88e5b4587560",
-  "title": "The Caucasian (Shreveport, La.)",
-  "url": "https://zdb-katalog.de/title.xhtml?idn=1414955529",
-  "tier": "B",
-  "kind": "periodical",
-  "topics": [
-   "general"
-  ],
-  "time_start": 1889,
-  "time_end": 1920,
-  "places": [
-   "US",
-   "Shreveport, La."
-  ],
-  "language": "en",
-  "format": "digitised scans (online viewer)",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": "CC0",
-  "licence_evidence_url": "https://zeitschriftendatenbank.de/ueber-uns/datenlizenz",
-  "verified_on": "2026-12-06"
- },
- {
-  "id": "68fc9639a355c67d",
-  "title": "Denning Behavior Classifications Using Temperature Sensor Data on Collars Deployed on Polar Bears in the Southern Beaufort Sea, 1986-2013",
-  "url": "https://doi.org/10.5066/F7BP00Z5",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "biology",
-   "weather"
-  ],
-  "time_start": 1986,
-  "time_end": 2013,
-  "places": [
-   "US",
-   "Beaufort Sea",
-   "Alaska",
-   "Chukchi Sea"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/denning-behavior-classifications-using-temperature-sensor-data-on-collars-deploy-1986-2013",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "68fcab7445aeba3a",
-  "title": "NOAA/WDS Paleoclimatology - Treml - Lubochňa - PISY - ITRDB SVK011",
-  "url": "https://www.ncei.noaa.gov/access/paleo-search/study/34833",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "climate"
-  ],
-  "time_start": 1766,
-  "time_end": 2019,
-  "places": [
-   "SK"
-  ],
-  "language": "en",
-  "format": "text",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-treml-lubocha-pisy-itrdb-svk011",
-  "verified_on": "2026-11-24"
- },
- {
-  "id": "68fcae48540080d6",
-  "title": "NOAA/WDS Paleoclimatology - Kirchhefer - Forfjorddalen 2 - PISY - ITRDB NORW010",
-  "url": "https://www.ncei.noaa.gov/access/paleo-search/study/3742",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "climate"
-  ],
-  "time_start": 877,
-  "time_end": 1994,
-  "places": [
-   "NO"
-  ],
-  "language": "en",
-  "format": "text",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-kirchhefer-forfjorddalen-2-pisy-itrdb-norw010",
-  "verified_on": "2026-11-24"
- },
- {
   "id": "68fe5f7e9177d081",
   "title": "DigitalNC Newspapers (North Carolina Digital Heritage Center)",
   "url": "https://www.digitalnc.org/newspapers/",
@@ -36628,34 +35971,6 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": null,
-  "verified_on": "2026-11-24"
- },
- {
-  "id": "6dd24c3eba830f95",
-  "title": "U.S. Geological Survey Open-File Report 2011-1009, data layers (Hawaii)",
-  "url": "https://pubs.usgs.gov/of/2011/1009/",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "geology"
-  ],
-  "time_start": null,
-  "time_end": null,
-  "places": [
-   "US",
-   "Hawaii"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/kauaie_lt-digital-shoreline-analysis-system-dsas-version-4-2-transects-with-long-term-weig",
   "verified_on": "2026-11-24"
  },
  {
@@ -77686,40 +77001,6 @@
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/l00175-nos-hydrographic-survey",
   "verified_on": "2026-11-29"
- },
- {
-  "id": "73420bbd15ae054d",
-  "title": "Alabama: baseline generated to calculate shoreline change rates, with 16 related data sets",
-  "url": "https://doi.org/10.5066/P1JE2KSO",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "geology",
-   "hazards"
-  ],
-  "time_start": 1848,
-  "time_end": 2022,
-  "places": [
-   "US",
-   "Alabama",
-   "Georgia",
-   "Gulf of Mexico",
-   "Louisiana",
-   "Mississippi",
-   "South Carolina"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/alabama-baseline-generated-to-calculate-shoreline-change-rates",
-  "verified_on": "2026-11-24"
  },
  {
   "id": "734350da88d79964",
@@ -132806,36 +132087,6 @@
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/h06145-nos-hydrographic-survey-1936-12-31",
   "verified_on": "2026-11-29"
- },
- {
-  "id": "7a74bab6cc65e000",
-  "title": "Alaska: Cape Prince of Wales to Kotlik River shorelines (1949 to 2015) used to calculate shoreline change rates, with 5 related data sets",
-  "url": "https://doi.org/10.5066/P1RYHDR7",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "geology"
-  ],
-  "time_start": 1949,
-  "time_end": 2015,
-  "places": [
-   "GB",
-   "US",
-   "Alaska",
-   "Bering Sea"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/alaska-cape-prince-of-wales-to-kotlik-river-midshore-baselines-generated-to-calculate-shor",
-  "verified_on": "2026-11-24"
  },
  {
   "id": "7a763abee4764cd0",
@@ -197182,37 +196433,6 @@
   "verified_on": "2026-11-24"
  },
  {
-  "id": "82bafd03f79d8dd6",
-  "title": "Offshore baseline for the northern Alaska coastal region generated to calculate shoreline change rates coastlines between Point Barrow and Icy Cape for the time period (exposed; sheltered)",
-  "url": "https://catalog.data.gov/dataset/offshore-baseline-for-the-northern-alaska-coastal-region-generated-to-calculate-shore-2012",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "geology"
-  ],
-  "time_start": 1947,
-  "time_end": 2012,
-  "places": [
-   "US",
-   "Alaska",
-   "Beaufort Sea",
-   "Chukchi Sea"
-  ],
-  "language": "en",
-  "format": "ZIP",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/offshore-baseline-for-the-northern-alaska-coastal-region-generated-to-calculate-shore-2012",
-  "verified_on": "2026-11-29"
- },
- {
   "id": "82bebe3092cd0b8d",
   "title": "해양수산부_수치모델을 이용한 과거해황 지도 서비스 [Ministry of Oceans and Fisheries: Past oceanographic condition map service using numerical models]",
   "url": "https://www.data.go.kr/data/15127853/openapi.do",
@@ -228424,36 +227644,6 @@
   "verified_on": "2026-11-24"
  },
  {
-  "id": "86b4ead1d5bc1458",
-  "title": "Offshore baseline for the northern Alaska coastal region generated to calculate shoreline change rates along sheltered coastlines between the Okpilak-Hulahula River Delta and the Colville River Delta for the time period 1947 to 2007",
-  "url": "https://catalog.data.gov/dataset/offshore-baseline-for-the-northern-alaska-coastal-region-generated-to-calculate-shore-2007",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "geology"
-  ],
-  "time_start": 1947,
-  "time_end": 2007,
-  "places": [
-   "US",
-   "Alaska",
-   "Beaufort Sea"
-  ],
-  "language": "en",
-  "format": "ZIP",
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "bulk",
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/offshore-baseline-for-the-northern-alaska-coastal-region-generated-to-calculate-shore-2007",
-  "verified_on": "2026-11-29"
- },
- {
   "id": "86b5023aed0a51a5",
   "title": "Informes de Evento, Instituto Nacional de Salud (INS) Colombia [Event reports, Colombian National Institute of Health]",
   "url": "https://www.ins.gov.co/buscador-eventos/Paginas/Info-Evento.aspx",
@@ -255649,35 +254839,6 @@
   "licence_verdict": "unknown",
   "licence_label": null,
   "licence_evidence_url": "https://catalog.data.gov/dataset/millerton-lake-and-friant-dam-daily-precipitation-inches-time-series-data",
-  "verified_on": "2026-11-29"
- },
- {
-  "id": "8a782c9e3a263594",
-  "title": "Massachusetts: Martha's Vineyard uncertainty table for lidar-derived shorelines used in shoreline change rate calculations for the south coast, with 26 related data sets",
-  "url": "https://doi.org/10.5066/P9O7S72B",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "geology"
-  ],
-  "time_start": 1994,
-  "time_end": null,
-  "places": [
-   "US",
-   "Massachusetts",
-   "New England"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/2010-profile-derived-mean-high-water-shorelines-of-the-north-shore-of-ma-used-in-shoreline",
   "verified_on": "2026-11-29"
  },
  {
@@ -323720,37 +322881,6 @@
   "verified_on": "2026-11-25"
  },
  {
-  "id": "93358f05a027f501",
-  "title": "North Carolina: west coast intersect points used in long-term (LT) and short-term (ST) shoreline change analyses from Cape Fear to the South Carolina border, with 19 related data sets",
-  "url": "https://doi.org/10.5066/P9HYNUNV",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "geology",
-   "hazards"
-  ],
-  "time_start": 2017,
-  "time_end": 2017,
-  "places": [
-   "US",
-   "North Carolina",
-   "South Carolina",
-   "Virginia"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/baseline-for-the-north-carolina-coastal-region-from-cape-lookout-to-cape-fear-ncsouth",
-  "verified_on": "2026-11-29"
- },
- {
   "id": "933751e89ca69a4b",
   "title": "Seismic-Reflection Profiles in SEG-Y Format From Western Rhode Island Sound (1980)",
   "url": "https://catalog.data.gov/dataset/seismic-reflection-profiles-in-seg-y-format-from-western-rhode-island-sound-1980",
@@ -339126,35 +338256,6 @@
   "licence_label": "CC BY 4.0",
   "licence_evidence_url": null,
   "verified_on": "2026-11-24"
- },
- {
-  "id": "9546f2bd3abd3535",
-  "title": "2018 mean high water shoreline of the coast of MA used in shoreline change analysis",
-  "url": "https://doi.org/10.5066/P9O8QA8N",
-  "tier": "A",
-  "kind": "dataset",
-  "topics": [
-   "geology"
-  ],
-  "time_start": 1844,
-  "time_end": 2018,
-  "places": [
-   "US",
-   "Massachusetts",
-   "New England"
-  ],
-  "language": "en",
-  "format": null,
-  "size": null,
-  "access_status": "open",
-  "access_method": [
-   "web"
-  ],
-  "access_reason": null,
-  "licence_verdict": "unknown",
-  "licence_label": null,
-  "licence_evidence_url": "https://catalog.data.gov/dataset/historical-shoreline-positions-for-the-coast-of-ma-from-1844-2014",
-  "verified_on": "2026-11-29"
  },
  {
   "id": "9547a94d3daa62aa",
@@ -400466,5 +399567,928 @@
   "licence_label": null,
   "licence_evidence_url": "https://www.data.go.kr/data/15152544/fileData.do",
   "verified_on": "2026-11-25"
+ },
+ {
+  "id": "9d3fd202931fb757",
+  "title": "NOAA-16 AVHRR Top-of-Atmosphere Reflectance Daily L3 Global 0.05Deg CMG",
+  "url": "https://doi.org/10.5067/AVHRR/N16_AVH02C1.006",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "climate"
+  ],
+  "time_start": 2000,
+  "time_end": 2008,
+  "places": [
+   "global"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "registration",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-16-avhrr-top-of-atmosphere-reflectance-daily-l3-global-0-05deg-cmg",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d4025aca402bf6f",
+  "title": "MODIS/Terra+Aqua BRDF/Albedo White Sky Albedo Band4 Daily L3 Global 30ArcSec CMG V006",
+  "url": "https://doi.org/10.5067/MODIS/MCD43D55.006",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "climate"
+  ],
+  "time_start": 2000,
+  "time_end": 2023,
+  "places": [
+   "global"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/modis-terraaqua-brdf-albedo-white-sky-albedo-band4-daily-l3-global-30arcsec-cmg-v006",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d403cd97a68d40a",
+  "title": "H08085: NOS Hydrographic Survey , Haro Strait, Washington, 1954-06-23",
+  "url": "https://catalog.data.gov/dataset/h08085-nos-hydrographic-survey-haro-strait-washington-1954-06-23",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine",
+   "geology"
+  ],
+  "time_start": 1953,
+  "time_end": 1954,
+  "places": [
+   "US",
+   "Washington"
+  ],
+  "language": "en",
+  "format": "GZIP, TIFF (scanned survey sheet), XYZ, MrSID",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/h08085-nos-hydrographic-survey-haro-strait-washington-1954-06-23",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "9d41ee84456601de",
+  "title": "Habitat point records from 1986 BMNH south-east England littoral chalk & greensand faunal survey",
+  "url": "https://www.data.gov.uk/dataset/c6a7b3c9-cca5-4eea-9791-43a2c0ba2cf2/habitat-point-records-from-1986-bmnh-south-east-england-littoral-chalk-greensand-faunal-survey",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "biology",
+   "marine"
+  ],
+  "time_start": 1986,
+  "time_end": 1986,
+  "places": [
+   "GB",
+   "England"
+  ],
+  "language": "en",
+  "format": "CSV",
+  "size": "10 sites",
+  "access_status": "open",
+  "access_method": [
+   "bulk"
+  ],
+  "access_reason": null,
+  "licence_verdict": "open",
+  "licence_label": null,
+  "licence_evidence_url": "https://www.data.gov.uk/dataset/c6a7b3c9-cca5-4eea-9791-43a2c0ba2cf2/habitat-point-records-from-1986-bmnh-south-east-england-littoral-chalk-greensand-faunal-survey",
+  "verified_on": "2026-11-25"
+ },
+ {
+  "id": "9d42a4e4c49239f2",
+  "title": "HURRICANE AND SEVERE STORM SENTINEL (HS3) GLOBAL HAWK ADVANCED VERTICAL ATMOSPHERIC PROFILING SYSTEM (AVAPS) DROPSONDE SYSTEM V2",
+  "url": "https://doi.org/10.5067/HS3/AVAPS/DROPSONDE/DATA202",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "weather"
+  ],
+  "time_start": 2012,
+  "time_end": 2014,
+  "places": [],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "api",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/hurricane-and-severe-storm-sentinel-hs3-global-hawk-advanced-vertical-atmospheric-profilin",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d4378540a451225",
+  "title": "H07955: NOS Hydrographic Survey , 1952-12-31",
+  "url": "https://catalog.data.gov/dataset/h07955-nos-hydrographic-survey-1952-12-31",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine",
+   "geology"
+  ],
+  "time_start": 1952,
+  "time_end": 1952,
+  "places": [
+   "US",
+   "Virginia"
+  ],
+  "language": "en",
+  "format": "GZIP, TIFF (scanned survey sheet), XYZ, MrSID",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/h07955-nos-hydrographic-survey-1952-12-31",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "9d4395707af4a8a1",
+  "title": "Theses.cz",
+  "url": "https://theses.cz/",
+  "tier": "B",
+  "kind": "catalogue",
+  "topics": [
+   "general"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [],
+  "language": "cs",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-10-26"
+ },
+ {
+  "id": "9d44e462a7fd6b0c",
+  "title": "4th Data Release of Project SWAP (SWAP DR4)",
+  "url": "https://doi.org/10.5281/zenodo.11236890",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "climate",
+   "storms",
+   "weather"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": "CC BY 4.0",
+  "licence_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.11236890",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "9d44fb2d833787f6",
+  "title": "국가유산청_덕수궁중화전및중화문(중화문)_실측모델링 [Korea Heritage Service: 3D measured modeling of Deoksugung Palace Junghwajeon and Junghwamun Gate]",
+  "url": "https://www.data.go.kr/data/15104837/fileData.do",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "culture"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "KR"
+  ],
+  "language": "ko",
+  "format": "FBX",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk"
+  ],
+  "access_reason": null,
+  "licence_verdict": "open",
+  "licence_label": null,
+  "licence_evidence_url": "https://www.data.go.kr/data/15104837/fileData.do",
+  "verified_on": "2026-11-25"
+ },
+ {
+  "id": "9d456ff32e335edc",
+  "title": "Tartu (TAR) Ground-based Vector Magnetic Field (L2) 10.0 s Data",
+  "url": "https://doi.org/10.48322/8cmp-0162",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "geomagnetism"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/tartu-tar-ground-based-vector-magnetic-field-l2-10-0-s-data",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "9d45e712791ef90c",
+  "title": "Copernicus Chlorophyll for the UK shelf 1998 to 2014",
+  "url": "https://www.data.gov.uk/dataset/ba96aef1-85ef-4e0c-beb5-6ca96bd4d997/copernicus-chlorophyll-for-the-uk-shelf-1998-to-2014",
+  "tier": "C",
+  "kind": "dataset",
+  "topics": [
+   "marine"
+  ],
+  "time_start": 1998,
+  "time_end": 2014,
+  "places": [
+   "GB"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-25"
+ },
+ {
+  "id": "9d47c22944f898fe",
+  "title": "Walrus Haulout Audio Recordings Near Point Lay, Alaska, 2024",
+  "url": "https://doi.org/10.5066/P13STFQB",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "biology",
+   "aviation"
+  ],
+  "time_start": 2024,
+  "time_end": 2024,
+  "places": [
+   "US",
+   "Alaska",
+   "Chukchi Sea"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/walrus-haulout-audio-recordings-near-point-lay-alaska-2024",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d4a00fee85ab701",
+  "title": "Derenburger Nachrichten [Derenburg News]",
+  "url": "https://zdb-katalog.de/title.xhtml?idn=1200441826",
+  "tier": "B",
+  "kind": "periodical",
+  "topics": [
+   "general"
+  ],
+  "time_start": 1903,
+  "time_end": 1903,
+  "places": [
+   "DE",
+   "Blankenburg-Derenburg"
+  ],
+  "language": "de",
+  "format": "digitised scans (online viewer)",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": "CC0",
+  "licence_evidence_url": "https://zeitschriftendatenbank.de/ueber-uns/datenlizenz",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "9d4b97cbacb8c2b0",
+  "title": "World Radio History",
+  "url": "https://www.worldradiohistory.com/",
+  "tier": "C",
+  "kind": "archive",
+  "topics": [
+   "general",
+   "radio"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "US",
+   "GB",
+   "Europe",
+   "CA",
+   "Oceania",
+   "Latin America"
+  ],
+  "language": "en",
+  "format": "PDF scans",
+  "size": "140,000 documents, books and magazines (landing page)",
+  "access_status": "open",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-10-27"
+ },
+ {
+  "id": "9d4baa3ae0f1fc98",
+  "title": "2013 Scottish Natural Heritage (SNH) Scottish records of Bonnemaisonia hamifera",
+  "url": "https://www.data.gov.uk/dataset/8ca38c34-21c0-43cd-8ef7-ff14ddf642a7/2013-scottish-natural-heritage-snh-scottish-records-of-bonnemaisonia-hamifera",
+  "tier": "C",
+  "kind": "dataset",
+  "topics": [
+   "biology"
+  ],
+  "time_start": 2013,
+  "time_end": 2013,
+  "places": [
+   "GB",
+   "Scotland"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": null,
+  "verified_on": "2026-11-25"
+ },
+ {
+  "id": "9d4c7cfcb57d31cf",
+  "title": "NASA GHRC DAAC lightning data (LIS/OTD and ISS LIS)",
+  "url": "https://ghrc.nsstc.nasa.gov/",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "lightning",
+   "weather"
+  ],
+  "time_start": 1995,
+  "time_end": null,
+  "places": [],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "open",
+  "licence_label": "US public domain (17 U.S.C. 105)",
+  "licence_evidence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+  "verified_on": "2026-10-27"
+ },
+ {
+  "id": "9d4caebabf61e232",
+  "title": "GPM GROUND VALIDATION PAWNEE RADAR MC3E V1 [Midlatitude Continental Convective Clouds Experiment]",
+  "url": "https://doi.org/10.5067/GPMGV/MC3E/PAWNEE/DATA201",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "weather"
+  ],
+  "time_start": 2011,
+  "time_end": null,
+  "places": [
+   "US",
+   "Oklahoma",
+   "Colorado"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "registration",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/gpm-ground-validation-pawnee-radar-mc3e-v1",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d4cd02c2e9a666c",
+  "title": "NEAR NIS SPECTRA FOR CRUISE4",
+  "url": "https://pds.nasa.gov/ds-view/pds/viewDataset.jsp?dsid=NEAR-A-NIS-2-EDR-CRUISE4-V1.0",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "astronomy"
+  ],
+  "time_start": 1998,
+  "time_end": 2000,
+  "places": [],
+  "language": "en",
+  "format": "FITS",
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/near-nis-spectra-for-cruise4-a1952",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d4e08e97c43839c",
+  "title": "NOAA/WDS Paleoclimatology - Stahle - Nichols Ranch - QUST - ITRDB TX009",
+  "url": "https://www.ncei.noaa.gov/access/paleo-search/study/4908",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "climate"
+  ],
+  "time_start": 1681,
+  "time_end": 1980,
+  "places": [
+   "US",
+   "Texas"
+  ],
+  "language": "en",
+  "format": "text",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-stahle-nichols-ranch-qust-itrdb-tx009",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d4f240379063d96",
+  "title": "NOS Hydrographic Survey , Duxbury Bay and Outer Coast, Massachusetts, (H08164; H08165)",
+  "url": "https://catalog.data.gov/dataset/h08164-nos-hydrographic-survey-duxbury-bay-and-outer-coast-massachusetts-1955-07-20",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine",
+   "geology"
+  ],
+  "time_start": 1954,
+  "time_end": 1955,
+  "places": [
+   "US",
+   "Massachusetts"
+  ],
+  "language": "en",
+  "format": "GZIP, TIFF (scanned survey sheet), XYZ, MrSID",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/h08164-nos-hydrographic-survey-duxbury-bay-and-outer-coast-massachusetts-1955-07-20",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "9d4f7f23ce4d5f70",
+  "title": "H08545: NOS Hydrographic Survey , Flat Point to Taku Point, Alaska, 1960-09-24",
+  "url": "https://catalog.data.gov/dataset/h08545-nos-hydrographic-survey-flat-point-to-taku-point-alaska-1960-09-24",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine",
+   "geology"
+  ],
+  "time_start": 1960,
+  "time_end": 1960,
+  "places": [
+   "US",
+   "Alaska"
+  ],
+  "language": "en",
+  "format": "GZIP, TIFF (scanned survey sheet), XYZ, MrSID",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/h08545-nos-hydrographic-survey-flat-point-to-taku-point-alaska-1960-09-24",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "9d50ae2a560258af",
+  "title": "H01835: NOS Hydrographic Survey",
+  "url": "https://catalog.data.gov/dataset/h01835-nos-hydrographic-survey",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "US",
+   "Maine"
+  ],
+  "language": "en",
+  "format": "GZIP, GeoTIFF",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/h01835-nos-hydrographic-survey",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d51a4dee96f7a1e",
+  "title": "H09940: NOS Hydrographic Survey , Southern Cook Inlet, Alaska, 1981-08-19",
+  "url": "https://catalog.data.gov/dataset/h09940-nos-hydrographic-survey-southern-cook-inlet-alaska-1981-08-19",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine",
+   "geology"
+  ],
+  "time_start": 1981,
+  "time_end": 1981,
+  "places": [
+   "US",
+   "Alaska"
+  ],
+  "language": "en",
+  "format": "GZIP, TIFF (scanned survey sheet), XYZ, MrSID",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/h09940-nos-hydrographic-survey-southern-cook-inlet-alaska-1981-08-19",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "9d524400a69dfc46",
+  "title": "Bathythermograph (MBT) data from G. W. PIERCE in the North Atlantic Ocean from 1976-08-14 to 1976-09-02 (NCEI Accession 7000425)",
+  "url": "https://www.ncei.noaa.gov/archive/accession/7000425",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine"
+  ],
+  "time_start": 1976,
+  "time_end": 1976,
+  "places": [
+   "North Atlantic"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/water-temperature-and-other-data-from-g-w-pierce-from-1976-08-14-to-1976-09-02-ncei-access",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d52b1cc21b0e978",
+  "title": "Dakota Farmers' Leader",
+  "url": "https://zdb-katalog.de/title.xhtml?idn=1414962363",
+  "tier": "B",
+  "kind": "periodical",
+  "topics": [
+   "general"
+  ],
+  "time_start": 1890,
+  "time_end": 1916,
+  "places": [
+   "US",
+   "Canton, S.D."
+  ],
+  "language": "de",
+  "format": "digitised scans (online viewer)",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": "CC0",
+  "licence_evidence_url": "https://zeitschriftendatenbank.de/ueber-uns/datenlizenz",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "9d544c3600536a63",
+  "title": "B00247: NOS Hydrographic Survey , 1990-09-10",
+  "url": "https://www.ngdc.noaa.gov/next-web/orders/create?order=%7B%22items%22:%5B%7B%22dataset%22:%22nos%22,%22groupNames%22:%22B00247%22%7D%5D%7D#/nos",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine"
+  ],
+  "time_start": 1990,
+  "time_end": 1990,
+  "places": [
+   "US"
+  ],
+  "language": "en",
+  "format": "GZIP, XYZ",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/b00247-nos-hydrographic-survey-1990-09-10",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d54c1162bd3da99",
+  "title": "NOAA/WDS Paleoclimatology - Baisan fire data from Mica Mountain - IMPD USRIN001 (57 related data sets)",
+  "url": "https://www.ncei.noaa.gov/access/paleo-search/study/1940",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "climate"
+  ],
+  "time_start": 1354,
+  "time_end": 2003,
+  "places": [
+   "US",
+   "Arizona"
+  ],
+  "language": "en",
+  "format": "text",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-baisan-fire-data-from-mica-mountain-impd-usrin001",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d550cd5bf114c5c",
+  "title": "NOAA/WDS Paleoclimatology - GISP2 - Temperature Reconstruction and Accumulation Data",
+  "url": "https://www.ncei.noaa.gov/access/paleo-search/study/2475",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "climate"
+  ],
+  "time_start": -48031,
+  "time_end": 1855,
+  "places": [
+   "GL"
+  ],
+  "language": "en",
+  "format": "text",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-gisp2-temperature-reconstruction-and-accumulation-data",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d55652e2652b036",
+  "title": "Oregon and Nevada Pronghorn Sheldon-Hart Mountain Migration Corridors, with 9 related data sets",
+  "url": "https://doi.org/10.5066/P1ETBSYE",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "biology"
+  ],
+  "time_start": null,
+  "time_end": null,
+  "places": [
+   "US",
+   "California",
+   "Nevada",
+   "Oregon",
+   "Wyoming"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/oregon-pronghorn-paulina-stopovers",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "9d569ac9907b9b63",
+  "title": "H04863: NOS Hydrographic Survey , 1928-12-31",
+  "url": "https://catalog.data.gov/dataset/h04863-nos-hydrographic-survey-1928-12-31",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine",
+   "geology"
+  ],
+  "time_start": 1928,
+  "time_end": 1928,
+  "places": [
+   "US",
+   "Oregon"
+  ],
+  "language": "en",
+  "format": "GZIP, TIFF (scanned survey sheet), XYZ, MrSID",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "bulk",
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/h04863-nos-hydrographic-survey-1928-12-31",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "9d585fcd3e5abc87",
+  "title": "NOAA/WDS Paleoclimatology - Schmidt - Odenthal Abt. 17 - QURO - ITRDB GERM300",
+  "url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-schmidt-odenthal-abt-17-quro-itrdb-germ300",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "climate"
+  ],
+  "time_start": 1806,
+  "time_end": 1972,
+  "places": [
+   "DE"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-schmidt-odenthal-abt-17-quro-itrdb-germ300",
+  "verified_on": "2026-11-24"
+ },
+ {
+  "id": "9d5873c3374eb518",
+  "title": "Stable hydrogen and oxygen isotopic compositions of precipitation samples from selected Colorado and Utah National Atmospheric Deposition Program (NADP) sites",
+  "url": "https://doi.org/10.5066/P9S5ZTS0",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "weather"
+  ],
+  "time_start": 2001,
+  "time_end": 2022,
+  "places": [
+   "US",
+   "Colorado",
+   "Utah"
+  ],
+  "language": "en",
+  "format": "CSV, XLSX, JPEG",
+  "size": null,
+  "access_status": "open",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/stable-hydrogen-and-oxygen-isotopic-compositions-of-precipitation-samples-from-selected-co",
+  "verified_on": "2026-11-29"
+ },
+ {
+  "id": "9d5951c58be26e0e",
+  "title": "EK500 Water Column Sonar Data Collected During DS0201",
+  "url": "https://catalog.data.gov/dataset/ek500-water-column-sonar-data-collected-during-ds0201",
+  "tier": "A",
+  "kind": "dataset",
+  "topics": [
+   "marine",
+   "biology"
+  ],
+  "time_start": 2002,
+  "time_end": 2002,
+  "places": [
+   "US",
+   "North Pacific",
+   "California"
+  ],
+  "language": "en",
+  "format": null,
+  "size": null,
+  "access_status": "unknown",
+  "access_method": [
+   "web"
+  ],
+  "access_reason": null,
+  "licence_verdict": "unknown",
+  "licence_label": null,
+  "licence_evidence_url": "https://catalog.data.gov/dataset/ek500-water-column-sonar-data-collected-during-ds0201",
+  "verified_on": "2026-11-24"
  }
 ]
