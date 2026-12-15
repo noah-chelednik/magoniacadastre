@@ -247,6 +247,16 @@
     if (!e.parts.length) { return 1; }
     return e.parts.indexOf('?') >= 0 ? 2 : 3;
   }
+  /* among rows of one fit: how near the nearest town the row names lies (towns: [[lat, lon]] from the region file); 0
+     within 50 km, 1 within 150 km, 2 farther or no town placed. The 1 degree square the point lies in can touch several
+     parts of a country, so a part alone does not say a row is local */
+  function nearBand(e, lat, lon) {
+    var best = Infinity;
+    e.towns.forEach(function (t) {
+      if (Array.isArray(t) && finite(t[0]) && finite(t[1])) { best = Math.min(best, distanceKm(lat, lon, t[0], t[1])); }
+    });
+    return best <= 50 ? 0 : (best <= 150 ? 1 : 2);
+  }
   /* the subjects of the records this page weighs (things seen in the sky, and the official and military records of
      them): a row on one of them comes first among rows of the same fit; among them, a row on accounts of
      things seen in the sky first, then the sky and the air themselves, then the official and military records (an
@@ -292,6 +302,7 @@
         start: r[7], end: r[8], language: r[9], tier: r[10], places: Array.isArray(r[11]) ? r[11] : [],
         via: key === null ? [] : [r[12]], region: key, links: [], stations: [], precision: key === null ? 4 : precisionOf(key),
         topics: Array.isArray(r[13]) ? r[13] : [], parts: Array.isArray(r[14]) ? r[14] : [],
+        towns: Array.isArray(r[15]) ? r[15] : [],
         width: lo !== null && hi !== null ? hi - lo : null, lo: lo, hi: hi };
     }
     function addLinks(ent) {
@@ -353,10 +364,12 @@
     /* sources of accounts first (tier B, then C), under their own heading, then the context datasets (tier A) by kind;
        within each group by fit: a tested link for this date first, then how the row's places fit the point (see
        placeFit; among rows with no narrower place, a country before a continent, a hemisphere, the world), then a row
-       on the subjects this page weighs, then the narrowest stated span, then the title */
+       on the subjects this page weighs, then how near the row's town lies (see nearBand), then the narrowest stated
+       span, then the title */
     first.concat(covers, partial, undated).forEach(function (e) {
       e.fit = placeFit(e, parts);
       e.sky = topicRank(e.topics);
+      e.near = finite(lat) && finite(lon) ? nearBand(e, lat, lon) : 2;
     });
     function rank(a, b) {
       var la = a.links.length ? 0 : 1, lb = b.links.length ? 0 : 1;
@@ -364,6 +377,7 @@
       if (a.fit !== b.fit) { return a.fit - b.fit; }
       if (a.precision !== b.precision) { return a.precision - b.precision; }
       if (a.sky !== b.sky) { return a.sky - b.sky; }
+      if (a.near !== b.near) { return a.near - b.near; }
       var wa = a.width === null ? Infinity : a.width, wb = b.width === null ? Infinity : b.width;
       if (wa !== wb) { return wa < wb ? -1 : 1; }
       var ta = String(a.title).toLowerCase(), tb = String(b.title).toLowerCase();
